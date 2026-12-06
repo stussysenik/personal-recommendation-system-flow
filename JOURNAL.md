@@ -21,3 +21,10 @@
 - Decision: create feed-first mock with scenario presets, signal/category sliders, and live reorder.
 - Decision: show impact (`moved up`, `entered`, `hidden`) and per-item "Why for you".
 - Evidence: `docs/mocks/2026-12-06-feed-view/mock.html`, `docs/mocks/2026-12-06-feed-view/shot.png`, `docs/mocks/2026-12-06-feed-view/design.md`.
+
+## 2026-12-06 — Live feed mock
+
+- Context: owner clarified idea as dynamic/programmable feed shaped by algorithms, with real visual content and refreshable grid.
+- Decision: add live-feed mock where a rule chain (source/signal/category/filter) generates and reshapes a refreshable image grid.
+- Decision: keep feed-view mock updated with sample imagery.
+- Evidence: `docs/mocks/2026-12-06-live-feed/mock.html`, `docs/mocks/2026-12-06-live-feed/shot.png`, `docs/mocks/2026-12-06-feed-view/mock.html`.

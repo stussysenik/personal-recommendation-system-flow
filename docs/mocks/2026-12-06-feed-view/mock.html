@@ -32,8 +32,9 @@
     .impact{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin-bottom:12px}
     .impact strong{color:var(--text);font-weight:500}
     .feed{display:grid;gap:8px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 10px 10px 12px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;grid-template-columns:28px 112px 1fr auto;gap:12px;align-items:start}
     .rank{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
+    .thumb{width:112px;height:74px;border-radius:4px;object-fit:cover;background:#ececea;border:1px solid var(--line);display:block}
     .title{font-size:14px;line-height:1.3;font-weight:600;margin:0 0 4px}
     .meta{display:flex;flex-wrap:wrap;gap:6px 10px;color:var(--muted);font-size:11px}
     .reason{margin-top:6px;font-size:11px;color:#3f5f59}
@@ -60,7 +61,8 @@
     .bar{height:6px;background:#ececea;border-radius:3px;overflow:hidden}
     .bar > i{display:block;height:100%;background:#7a9f97}
     .ghost{opacity:.45}
-    @media (max-width:980px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}}
+    @media (max-width:980px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.card{grid-template-columns:28px 96px 1fr}.score{grid-column:4}}
+    @media (max-width:700px){.card{grid-template-columns:1fr}.rank{display:none}.thumb{width:100%;height:160px}}
   </style>
 </head>
 <body>
@@ -78,6 +80,7 @@
           <div>
             <h1 class="feed-title">Your feed</h1>
             <div class="feed-note">Built by your algorithm. Change a rule, the feed moves.</div>
+            <div class="small" style="margin-top:4px">For you: likes in systems/ml, 7 saves, 2 seen items.</div>
           </div>
           <div class="small" id="countText">0 items</div>
         </div>
@@ -136,16 +139,16 @@
   </div>
   <script>
     const ITEMS = [
-      { id:'i1', title:'How ranking works', kind:'Video', source:'ml.school', topic:'ml', likes:12, saves:5, fresh:2, seen:false, reason:'Matches your ml likes' },
-      { id:'i2', title:'Build your own algorithm', kind:'Essay', source:'open.feed', topic:'product', likes:11, saves:7, fresh:4, seen:false, reason:'Saved by people like you' },
-      { id:'i3', title:'Rust for CLI tools', kind:'Article', source:'dev.blog', topic:'systems', likes:8, saves:3, fresh:1, seen:false, reason:'Strong systems signal' },
-      { id:'i4', title:'Collaborative filtering', kind:'Article', source:'recsys.weekly', topic:'ml', likes:10, saves:6, fresh:3, seen:false, reason:'Close to your saves' },
-      { id:'i5', title:'Graph editors in the browser', kind:'Article', source:'ui.patterns', topic:'web', likes:9, saves:5, fresh:5, seen:false, reason:'Related to tools you build' },
-      { id:'i6', title:'Designing dense UIs', kind:'Guide', source:'ui.patterns', topic:'design', likes:5, saves:2, fresh:1, seen:false, reason:'Design topic' },
-      { id:'i7', title:'Vector search basics', kind:'Video', source:'ml.school', topic:'ml', likes:9, saves:3, fresh:6, seen:false, reason:'Popular in ml' },
-      { id:'i8', title:'SQLite internals', kind:'Article', source:'db.notes', topic:'systems', likes:7, saves:4, fresh:0, seen:true, reason:'You already saw this' },
-      { id:'i9', title:'Accessibility checks', kind:'Tool', source:'a11y.tools', topic:'design', likes:6, saves:4, fresh:7, seen:false, reason:'Practical tool' },
-      { id:'i10', title:'Feed fatigue', kind:'Essay', source:'open.feed', topic:'product', likes:3, saves:1, fresh:0, seen:true, reason:'Seen before' }
+      { id:'i1', title:'How ranking works', kind:'Video', source:'ml.school', topic:'ml', likes:12, saves:5, fresh:2, seen:false, reason:'Matches your ml likes', image:'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=320&h=200&q=60', alt:'Code on a screen' },
+      { id:'i2', title:'Build your own algorithm', kind:'Essay', source:'open.feed', topic:'product', likes:11, saves:7, fresh:4, seen:false, reason:'Saved by people like you', image:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=320&h=200&q=60', alt:'People working at laptops' },
+      { id:'i3', title:'Rust for CLI tools', kind:'Article', source:'dev.blog', topic:'systems', likes:8, saves:3, fresh:1, seen:false, reason:'Strong systems signal', image:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&h=200&q=60', alt:'Circuit board' },
+      { id:'i4', title:'Collaborative filtering', kind:'Article', source:'recsys.weekly', topic:'ml', likes:10, saves:6, fresh:3, seen:false, reason:'Close to your saves', image:'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=320&h=200&q=60', alt:'Robot hand' },
+      { id:'i5', title:'Graph editors in the browser', kind:'Article', source:'ui.patterns', topic:'web', likes:9, saves:5, fresh:5, seen:false, reason:'Related to tools you build', image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=320&h=200&q=60', alt:'Charts and graphs on dashboard' },
+      { id:'i6', title:'Designing dense UIs', kind:'Guide', source:'ui.patterns', topic:'design', likes:5, saves:2, fresh:1, seen:false, reason:'Design topic', image:'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=320&h=200&q=60', alt:'Design layout' },
+      { id:'i7', title:'Vector search basics', kind:'Video', source:'ml.school', topic:'ml', likes:9, saves:3, fresh:6, seen:false, reason:'Popular in ml', image:'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=320&h=200&q=60', alt:'Abstract AI visual' },
+      { id:'i8', title:'SQLite internals', kind:'Article', source:'db.notes', topic:'systems', likes:7, saves:4, fresh:0, seen:true, reason:'You already saw this', image:'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=320&h=200&q=60', alt:'Server hardware' },
+      { id:'i9', title:'Accessibility checks', kind:'Tool', source:'a11y.tools', topic:'design', likes:6, saves:4, fresh:7, seen:false, reason:'Practical tool', image:'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=320&h=200&q=60', alt:'Checklist on desk' },
+      { id:'i10', title:'Feed fatigue', kind:'Essay', source:'open.feed', topic:'product', likes:3, saves:1, fresh:0, seen:true, reason:'Seen before', image:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=320&h=200&q=60', alt:'Person looking at phone' }
     ];
     const TOPICS = ['systems','ml','web','design','product'];
     const PRESETS = {
@@ -268,6 +271,7 @@
         card.setAttribute('aria-label', `Rank ${idx+1} ${item.title}`);
         card.innerHTML = `
           <div class="rank">${idx+1}</div>
+          <img class="thumb" src="${esc(item.image)}" alt="${esc(item.alt || item.title)}" loading="lazy">
           <div>
             <h3 class="title">${esc(item.title)}</h3>
             <div class="meta">
@@ -294,6 +298,7 @@
         card.className = 'card ghost';
         card.innerHTML = `
           <div class="rank">–</div>
+          <img class="thumb" src="${esc(item.image)}" alt="${esc(item.alt || item.title)}" loading="lazy">
           <div>
             <h3 class="title">${esc(item.title)}</h3>
             <div class="meta"><span>${esc(item.kind)}</span><span>${esc(item.source)}</span><span>${esc(item.topic)}</span></div>
