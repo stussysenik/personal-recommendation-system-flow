@@ -42,3 +42,10 @@
 - Decision: static multi-page site in `site/` — landing, course, attention lab, builder — sharing one editorial design system.
 - Decision: keep production code dependency-free; sample logic runs in the page.
 - Evidence: `site/index.html`, `site/course/index.html`, `site/lab/index.html`, `site/flow/index.html`, local Playwright run: 4 pages, zero console errors, lab reorders on preset, builder runs 12→5.
+
+## 2026-12-06 — Deploy and private repo
+
+- Live: https://personal-recommendation-system-flow.vercel.app (Vercel production)
+- Repo: https://github.com/stussysenik/personal-recommendation-system-flow (private, `main`)
+- Verified live: `/, /course/, /lab/, /flow/, /favicon.svg, /assets/site.css` all HTTP 200 with expected titles.
+- Verified live interaction: lab preset changes strongest signal `novelty -> depth`; builder run returns 5 rows and 5 trace lines; zero console errors.
