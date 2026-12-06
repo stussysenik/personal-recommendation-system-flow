@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attention Lab</title>
+  <style>
+    :root{--paper:#f4f3ef;--ink:#1b1b18;--muted:#66645f;--rule:#d6d3cb;--surface:#fffefb;--accent:#a33b2a;--soft:#efe9dd;--radius:3px;--font:ui-serif,Georgia,"Times New Roman",serif;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+    button,input,select{font:inherit;color:inherit}
+    button{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius);height:30px;padding:0 10px;cursor:pointer}
+    button:hover{background:#f0eee7}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a33b2a;outline-offset:2px}
+    .masthead{border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:16px;padding:14px 28px}
+    .wordmark{font:600 22px/1 var(--font);letter-spacing:-0.02em}
+    .kicker{font:11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .spacer{flex:1}
+    .issue{font:11px/1 var(--mono);color:var(--muted)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:calc(100vh - 61px)}
+    .feed{padding:28px 28px 60px;max-width:920px}
+    .lede{font:400 13px/1.55 var(--sans);color:var(--muted);max-width:44ch;margin:0 0 24px}
+    .feed-head{display:flex;justify-content:space-between;gap:16px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:0}
+    .feed-title{font:600 34px/1.02 var(--font);letter-spacing:-0.03em;margin:0}
+    .feed-meta{font:10px/1.4 var(--mono);color:var(--muted);text-align:right}
+    .item{display:grid;grid-template-columns:36px 148px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--rule)}
+    .index{font:11px/1.4 var(--mono);color:var(--muted);padding-top:4px}
+    .plate{width:148px;height:100px;object-fit:cover;filter:grayscale(.2) contrast(1.02);border:1px solid var(--rule);display:block}
+    .title{font:600 21px/1.18 var(--font);letter-spacing:-0.015em;margin:0 0 6px}
+    .deck{font:400 13px/1.5 var(--sans);color:#3c3b37;margin:0 0 8px;max-width:52ch}
+    .byline{display:flex;gap:10px;flex-wrap:wrap;font:10px/1.4 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .reason{margin-top:8px;font:11px/1.45 var(--sans);color:var(--accent);max-width:52ch}
+    .gauge{display:flex;align-items:center;gap:6px;margin-top:8px}
+    .track{height:3px;width:120px;background:#e6e3da;position:relative}
+    .track i{position:absolute;inset:0 auto 0 0;background:var(--accent);display:block}
+    .panel{border-left:1px solid var(--rule);background:var(--surface);padding:20px 20px 40px;display:grid;gap:22px;align-content:start}
+    .section{display:grid;gap:10px}
+    .section h2{font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0;border-bottom:1px solid var(--rule);padding-bottom:6px}
+    .control{display:grid;gap:4px}
+    .control label{display:flex;justify-content:space-between;gap:10px;font:12px/1.4 var(--sans)}
+    .control output{font:11px/1.4 var(--mono);color:var(--muted)}
+    input[type=range]{width:100%;accent-color:#a33b2a}
+    .toggle{display:flex;align-items:center;gap:8px;font:12px/1.4 var(--sans)}
+    .toggle input{width:auto;margin:0}
+    .presets{display:flex;gap:6px;flex-wrap:wrap}
+    .preset{height:26px;font-size:11px;padding:0 8px}
+    .preset.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .note{font:11px/1.5 var(--sans);color:var(--muted)}
+    .stat{display:flex;justify-content:space-between;gap:8px;font:11px/1.4 var(--mono);border-bottom:1px dotted var(--rule);padding-bottom:4px}
+    .stat span:first-child{color:var(--muted)}
+    .foot{padding:0 28px 28px;font:10px/1.5 var(--mono);color:var(--muted);border-top:1px solid var(--rule);margin-top:-1px;padding-top:12px}
+    @media (max-width:1000px){.layout{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}}
+    @media (max-width:620px){.item{grid-template-columns:28px 1fr}.plate{display:none}.feed{padding:20px 16px}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark">Attention Lab</div>
+    <div class="kicker">A feed you can read</div>
+    <div class="spacer"></div>
+    <div class="issue" id="issue">Issue 001 · live</div>
+  </header>
+
+  <div class="layout">
+    <main class="feed" aria-label="Personal feed">
+      <p class="lede">Every line below is a decision. The panel at right decides the order, the weight, and what disappears. Change it and watch your attention move.</p>
+      <div class="feed-head">
+        <h1 class="feed-title">Your attention,<br>this morning</h1>
+        <div class="feed-meta" id="meta">8 items<br>rule chain active</div>
+      </div>
+      <div id="feed"></div>
+      <div class="foot">Deterministic sample pool · no tracking · your rules are the only signal</div>
+    </main>
+
+    <aside class="panel" aria-label="Algorithm controls">
+      <section class="section">
+        <h2>Scenario</h2>
+        <div class="presets">
+          <button type="button" class="preset active" data-preset="curious">Curious</button>
+          <button type="button" class="preset" data-preset="focused">Focused</button>
+          <button type="button" class="preset" data-preset="open">Open</button>
+          <button type="button" class="preset" data-preset="quiet">Quiet</button>
+        </div>
+        <p class="note">A scenario is a saved set of choices. You can change any of them.</p>
+      </section>
+
+      <section class="section">
+        <h2>What matters</h2>
+        <div class="control">
+          <label for="novelty">Novelty <output id="noveltyOut">1.0</output></label>
+          <input id="novelty" type="range" min="0" max="2" step="0.1" value="1">
+        </div>
+        <div class="control">
+          <label for="depth">Depth <output id="depthOut">1.0</output></label>
+          <input id="depth" type="range" min="0" max="2" step="0.1" value="1">
+        </div>
+        <div class="control">
+          <label for="social">Social proof <output id="socialOut">0.8</output></label>
+          <input id="social" type="range" min="0" max="2" step="0.1" value="0.8">
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What you want more of</h2>
+        <div class="control">
+          <label for="systems">Systems <output id="systemsOut">1.2</output></label>
+          <input id="systems" type="range" min="0" max="2" step="0.1" value="1.2">
+        </div>
+        <div class="control">
+          <label for="ml">ML <output id="mlOut">1.2</output></label>
+          <input id="ml" type="range" min="0" max="2" step="0.1" value="1.2">
+        </div>
+        <div class="control">
+          <label for="design">Design <output id="designOut">0.8</output></label>
+          <input id="design" type="range" min="0" max="2" step="0.1" value="0.8">
+        </div>
+        <div class="control">
+          <label for="news">News <output id="newsOut">0.6</output></label>
+          <input id="news" type="range" min="0" max="2" step="0.1" value="0.6">
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What to remove</h2>
+        <label class="toggle"><input type="checkbox" id="hideSeen" checked> Hide seen</label>
+        <label class="toggle"><input type="checkbox" id="muteConflict"> Mute conflict</label>
+        <label class="toggle"><input type="checkbox" id="onlyLong"> Only long reads</label>
+      </section>
+
+      <section class="section">
+        <h2>Today</h2>
+        <div class="stat"><span>Items shown</span><span id="shown">0</span></div>
+        <div class="stat"><span>Hidden by rules</span><span id="hidden">0</span></div>
+        <div class="stat"><span>Strongest signal</span><span id="strongest">—</span></div>
+      </section>
+    </aside>
+  </div>
+  <script>
+    const POOL = [
+      {id:'s1',title:'The quiet cost of a fast cache',deck:'Why the fastest systems are the ones you can explain to someone else.',cat:'systems',kind:'Essay',source:'Systems Log',novelty:6,depth:8,social:5,conflict:1,long:true,seen:false,image:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&h=280&q=60',alt:'Circuit board'},
+      {id:'s2',title:'Rust for people who ship',deck:'A practical reading of ownership, without the folklore.',cat:'systems',kind:'Article',source:'Dev Blog',novelty:5,depth:6,social:7,conflict:1,long:true,seen:false,image:'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=400&h=280&q=60',alt:'Code editor'},
+      {id:'m1',title:'How ranking works',deck:'A visual tour of signals, weights, and the order they produce.',cat:'ml',kind:'Video',source:'ML School',novelty:7,depth:6,social:9,conflict:1,long:false,seen:false,image:'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=400&h=280&q=60',alt:'Code on screen'},
+      {id:'m2',title:'Collaborative filtering, plainly',deck:'What a neighborhood means when the neighbors are items.',cat:'ml',kind:'Article',source:'Recsys Weekly',novelty:5,depth:9,social:8,conflict:1,long:true,seen:false,image:'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?auto=format&fit=crop&w=400&h=280&q=60',alt:'Robot hand'},
+      {id:'d1',title:'Designing for attention, not applause',deck:'A control surface is a moral surface. Here is how to hold it.',cat:'design',kind:'Essay',source:'UI Patterns',novelty:9,depth:8,social:6,conflict:2,long:true,seen:false,image:'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=400&h=280&q=60',alt:'Design layout'},
+      {id:'d2',title:'The grid is an argument',deck:'Layout choices carry values. Read them before you copy them.',cat:'design',kind:'Guide',source:'A11y Tools',novelty:8,depth:7,social:4,conflict:1,long:false,seen:false,image:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&h=280&q=60',alt:'Dashboard charts'},
+      {id:'n1',title:'A feed is a public square',deck:'What changes when personalization becomes the default interface of news.',cat:'news',kind:'Essay',source:'Open Feed',novelty:9,depth:9,social:7,conflict:3,long:true,seen:false,image:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=400&h=280&q=60',alt:'Newspapers'},
+      {id:'n2',title:'The story after the alert',deck:'Why the first frame of a crisis is rarely the frame that lasts.',cat:'news',kind:'Report',source:'Signal Lab',novelty:6,depth:8,social:5,conflict:3,long:true,seen:false,image:'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=400&h=280&q=60',alt:'Newsroom'},
+      {id:'n3',title:'Local, but not small',deck:'A report on the feeds that keep a neighborhood informed.',cat:'news',kind:'Piece',source:'City Desk',novelty:7,depth:6,social:6,conflict:1,long:false,seen:true,image:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=400&h=280&q=60',alt:'City street'},
+      {id:'s3',title:'SQLite internals, slowly',deck:'A patient walk through the file that holds a surprising amount of the web.',cat:'systems',kind:'Article',source:'DB Notes',novelty:4,depth:10,social:3,conflict:1,long:true,seen:true,image:'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=400&h=280&q=60',alt:'Server hardware'},
+      {id:'m3',title:'A tiny recommender you can hold',deck:'Build a working feed in one afternoon. Keep it honest.',cat:'ml',kind:'Tool',source:'Lab Tools',novelty:8,depth:5,social:5,conflict:1,long:false,seen:false,image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&h=280&q=60',alt:'Abstract machine learning'},
+      {id:'d3',title:'Color that means something',deck:'A short guide to state, emphasis, and the color you should not use.',cat:'design',kind:'Video',source:'Design Cast',novelty:6,depth:5,social:4,conflict:1,long:false,seen:false,image:'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=400&h=280&q=60',alt:'Abstract color'}
+    ];
+
+    const PRESETS = {
+      curious:{novelty:1.4,depth:0.8,social:0.8,systems:1.0,ml:1.0,design:1.2,news:1.0,hideSeen:true,muteConflict:false,onlyLong:false},
+      focused:{novelty:0.4,depth:1.6,social:0.4,systems:1.6,ml:1.2,design:0.6,news:0.4,hideSeen:true,muteConflict:false,onlyLong:true},
+      open:{novelty:1.2,depth:1.0,social:1.0,systems:1.0,ml:1.0,design:1.0,news:1.2,hideSeen:false,muteConflict:false,onlyLong:false},
+      quiet:{novelty:0.6,depth:1.2,social:0.2,systems:0.8,ml:0.6,design:1.4,news:0.2,hideSeen:true,muteConflict:true,onlyLong:false}
+    };
+
+    const state = {preset:'curious',...structuredClone(PRESETS.curious)};
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+    function weight(cat){return Number(state[cat] ?? 1)}
+    function score(item){
+      if (state.hideSeen && item.seen) return null;
+      if (state.onlyLong && !item.long) return null;
+      if (state.muteConflict && item.conflict >= 3) return null;
+      return (item.novelty * state.novelty) + (item.depth * state.depth) + (item.social * state.social) + (item.conflict * 0.3) + (weight(item.cat) * 3);
+    }
+    function reason(item){
+      const parts=[];
+      if (state.novelty >= 1.2 && item.novelty >= 7) parts.push('novel');
+      if (state.depth >= 1.2 && item.depth >= 8) parts.push('deep');
+      if (state.social >= 1 && item.social >= 7) parts.push('widely saved');
+      if (weight(item.cat) >= 1.2) parts.push(`${item.cat} boosted`);
+      if (!parts.length) parts.push('balanced by your rules');
+      return parts.slice(0,2).join(' · ');
+    }
+
+    function render(){
+      const scored = POOL.map(item => {
+        const s = score(item);
+        return s === null ? null : {...item, _score: Math.round(s*10)/10, _reason: reason(item)};
+      }).filter(Boolean).sort((a,b)=>b._score-a._score);
+      const hidden = POOL.length - scored.length;
+      const shown = Math.min(scored.length, 8);
+      const list = scored.slice(0,8);
+      $('meta').innerHTML = `${list.length} items<br>${hidden} hidden by rules`;
+      $('shown').textContent = String(list.length);
+      $('hidden').textContent = String(hidden);
+      const strongest = ['novelty','depth','social','systems','ml','design','news'].reduce((a,b)=>Number(state[a])>=Number(state[b])?a:b);
+      $('strongest').textContent = strongest;
+      $('feed').innerHTML = list.map((item, i) => `
+        <article class="item">
+          <div class="index">${String(i+1).padStart(2,'0')}</div>
+          <img class="plate" src="${esc(item.image)}" alt="${esc(item.alt)}" loading="lazy">
+          <div>
+            <h2 class="title">${esc(item.title)}</h2>
+            <p class="deck">${esc(item.deck)}</p>
+            <div class="byline"><span>${esc(item.cat)}</span><span>${esc(item.kind)}</span><span>${esc(item.source)}</span></div>
+            <div class="reason">Because: ${esc(item._reason)}</div>
+            <div class="gauge"><div class="track"><i style="width:${Math.min(100, (item._score/40)*100)}%"></i></div><span class="note">${item._score.toFixed(1)}</span></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function sync(){
+      ['novelty','depth','social','systems','ml','design','news'].forEach(id=>{$(`${id}Out`).textContent=Number(state[id]).toFixed(1);$(id).value=state[id]});
+      $('hideSeen').checked=state.hideSeen;$('muteConflict').checked=state.muteConflict;$('onlyLong').checked=state.onlyLong;
+      document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===state.preset));
+    }
+    function applyPreset(name){Object.assign(state,structuredClone(PRESETS[name]),{preset:name});sync();render()}
+    function update(){state.preset='custom';sync();render()}
+
+    ['novelty','depth','social','systems','ml','design','news'].forEach(id=>$(id).addEventListener('input',e=>{state[id]=Number(e.target.value);update()}));
+    $('hideSeen').addEventListener('change',e=>{state.hideSeen=e.target.checked;update()});
+    $('muteConflict').addEventListener('change',e=>{state.muteConflict=e.target.checked;update()});
+    $('onlyLong').addEventListener('change',e=>{state.onlyLong=e.target.checked;update()});
+    document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
+    sync();render();
+  </script>
+</body>
+</html>

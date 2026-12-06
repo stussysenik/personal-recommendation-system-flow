@@ -28,3 +28,10 @@
 - Decision: add live-feed mock where a rule chain (source/signal/category/filter) generates and reshapes a refreshable image grid.
 - Decision: keep feed-view mock updated with sample imagery.
 - Evidence: `docs/mocks/2026-12-06-live-feed/mock.html`, `docs/mocks/2026-12-06-live-feed/shot.png`, `docs/mocks/2026-12-06-feed-view/mock.html`.
+
+## 2026-12-06 — Course + attention lab
+
+- Context: owner asked for university-style course material (syllabus, reading list, educational material) with an interactive component showing how parameters shape daily life, news, and perspective; lean into HCI and design communication.
+- Decision: build `Algorithms of Attention: The HCI of Personal Feeds` as a studio-seminar.
+- Decision: make the interactive piece an editorial "Attention Lab" where parameters rewrite the feed with stated reasons.
+- Evidence: `docs/course/syllabus.md`, `docs/course/readings.md`, `docs/course/materials.md`, `docs/mocks/2026-12-06-attention-lab/mock.html`, `docs/mocks/2026-12-06-attention-lab/shot.png`.
