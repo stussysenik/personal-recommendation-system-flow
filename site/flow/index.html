@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Builder — Flow</title>
+  <meta name="description" content="A node-based editor for personal recommendation. Wire a source, a signal, a score, a filter, a rank, and an output.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .builder-shell {
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr) 288px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .palette { background: var(--surface); border-right: 1px solid var(--rule); }
+    .panel-head {
+      height: 34px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--rule); background: var(--paper);
+      font: 10px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    }
+    .palette-list { padding: 10px; display: flex; flex-direction: column; gap: 14px; }
+    .group-name { font: 10px/1 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 6px; }
+    .palette-item {
+      display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px;
+      background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+      text-align: left; cursor: pointer; font: 12px/1.3 var(--sans); color: var(--ink);
+    }
+    .palette-item:hover { background: var(--paper-deep); }
+    .palette-item .meta { color: var(--muted); font: 10px/1.3 var(--sans); display: block; }
+    .icon {
+      width: 18px; height: 18px; border: 1px solid var(--rule-strong); border-radius: 2px;
+      display: grid; place-items: center; font: 10px/1 var(--mono); color: var(--ink-soft);
+      background: var(--paper); flex: 0 0 18px;
+    }
+    .canvas-wrap {
+      position: relative; min-height: 560px;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 23px, #e9e6de 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, #e9e6de 24px),
+        var(--paper-deep);
+      overflow: hidden;
+    }
+    .canvas-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; z-index: 3;
+      pointer-events: none;
+    }
+    .canvas-top > * { pointer-events: auto; }
+    .chip {
+      height: 26px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--rule);
+      border-radius: var(--radius); font: 10px/1 var(--mono); color: var(--muted);
+    }
+    .chip strong { color: var(--ink); font-weight: 500; }
+    .canvas { position: absolute; inset: 0; user-select: none; touch-action: none; }
+    svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .edge { stroke: #8f8b81; stroke-width: 1.25; fill: none; }
+    .node {
+      position: absolute; width: 188px; background: var(--surface); border: 1px solid var(--rule-strong);
+      border-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: grab;
+    }
+    .node:active { cursor: grabbing; }
+    .node.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 1px 2px rgba(0,0,0,0.05); }
+    .node-head {
+      padding: 7px 8px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 8px;
+      background: #fcfbf7; border-radius: 4px 4px 0 0;
+    }
+    .node-kind { font: 9px/1.2 var(--sans); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .node-name { font: 12px/1.2 var(--sans); font-weight: 600; color: var(--ink); }
+    .node-body { padding: 8px; display: grid; gap: 5px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font: 11px/1.35 var(--sans); }
+    .k { color: var(--muted); }
+    .v { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .v.mono { font-family: var(--mono); font-size: 10px; }
+    .port { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 1px solid #6f6b62; position: absolute; top: 18px; }
+    .port.in { left: -5px; }
+    .port.out { right: -5px; }
+    .port::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--rule); }
+    .badge {
+      display: inline-flex; align-items: center; height: 17px; padding: 0 5px; border-radius: 2px;
+      font: 9px/1 var(--sans); border: 1px solid var(--rule); color: var(--muted); background: var(--paper);
+      white-space: nowrap;
+    }
+    .badge.good { color: var(--good); background: var(--good-soft); border-color: #c6dcd5; }
+    .badge.warn { color: var(--accent); background: var(--accent-soft); border-color: #e5c9c1; }
+    .inspector { background: var(--surface); border-left: 1px solid var(--rule); }
+    .inspector-body { padding: 12px; display: grid; gap: 12px; align-content: start; }
+    .field { display: grid; gap: 4px; }
+    .field label { font: 11px/1.3 var(--sans); color: var(--ink-soft); }
+    .field .hint { font: 10px/1.4 var(--sans); color: var(--muted); }
+    .field input, .field select {
+      height: 28px; padding: 0 8px; border: 1px solid var(--rule); border-radius: var(--radius);
+      background: var(--surface); width: 100%; font: 12px/1 var(--sans); color: var(--ink);
+    }
+    .divider { height: 1px; background: var(--rule); margin: 2px 0; }
+    .small { font: 10px/1.5 var(--sans); color: var(--muted); }
+    .output { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+    .output-head {
+      grid-column: 1 / -1; display: flex; align-items: center; gap: 12px;
+      height: 34px; padding: 0 12px; border-bottom: 1px solid var(--rule); background: var(--paper);
+      font: 10px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    }
+    .output-head .spacer { flex: 1; }
+    .table-wrap { overflow: auto; background: var(--surface); max-height: 240px; }
+    table { width: 100%; border-collapse: collapse; font: 11px/1.4 var(--sans); }
+    th, td { padding: 7px 10px; border-bottom: 1px solid #ece9e1; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--paper); font: 9px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    td.score { font-family: var(--mono); font-size: 10px; }
+    td.why { color: var(--muted); }
+    .trace { background: var(--paper); border-left: 1px solid var(--rule); padding: 12px; max-height: 240px; overflow: auto; }
+    .trace h3 { margin: 0 0 8px; font: 10px/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .trace ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+    .trace li { font: 11px/1.4 var(--sans); color: var(--ink-soft); padding-left: 9px; position: relative; }
+    .trace li::before { content: "·"; position: absolute; left: 0; color: var(--accent); }
+    @media (max-width: 1080px) {
+      .builder-shell { grid-template-columns: 170px minmax(0, 1fr); }
+      .inspector { display: none; }
+    }
+    @media (max-width: 820px) {
+      .builder-shell { grid-template-columns: 1fr; }
+      .palette { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .palette-list { flex-direction: row; flex-wrap: wrap; }
+      .palette-list .group { flex: 1 1 140px; }
+      .canvas-wrap { min-height: 480px; }
+      .output { grid-template-columns: 1fr; }
+      .trace { border-left: 0; border-top: 1px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/" aria-current="page">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <button class="btn" type="button" id="resetBtn">Reset</button>
+      <button class="btn primary" type="button" id="runBtn">Run flow</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <div>
+        <p class="kicker">Open builder · sample engine</p>
+        <h1>Wire your feed</h1>
+        <p>Drag nodes. Select one to change its values. Run the flow to score the sample library and produce a ranked feed. The sample engine runs entirely in this page.</p>
+      </div>
+      <div class="meta">6 primitives · drag · inspect · run<br>No account · no server · no tracking</div>
+    </div>
+
+    <div class="builder-shell">
+      <aside class="palette" aria-label="Node palette">
+        <div class="panel-head"><span>Nodes</span><span id="nodeCount">0</span></div>
+        <div class="palette-list">
+          <div class="group">
+            <p class="group-name">Input</p>
+            <button class="palette-item" type="button" data-add="source"><span class="icon">S</span><span><span>Source</span><span class="meta">Items or feed</span></span></button>
+            <button class="palette-item" type="button" data-add="signal"><span class="icon">~</span><span><span>Signal</span><span class="meta">Likes, saves, time</span></span></button>
+          </div>
+          <div class="group">
+            <p class="group-name">Logic</p>
+            <button class="palette-item" type="button" data-add="score"><span class="icon">f</span><span><span>Score</span><span class="meta">Weight and formula</span></span></button>
+            <button class="palette-item" type="button" data-add="filter"><span class="icon">/</span><span><span>Filter</span><span class="meta">Block or gate</span></span></button>
+            <button class="palette-item" type="button" data-add="rank"><span class="icon">#</span><span><span>Rank</span><span class="meta">Order and limit</span></span></button>
+          </div>
+          <div class="group">
+            <p class="group-name">Result</p>
+            <button class="palette-item" type="button" data-add="output"><span class="icon">O</span><span><span>Output</span><span class="meta">Feed result</span></span></button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="canvas-wrap" aria-label="Flow canvas">
+        <div class="canvas-top">
+          <div class="chip"><strong>Flow</strong> · recommendation-v1</div>
+          <div class="chip">Nodes <strong id="chipNodes">0</strong></div>
+          <div class="chip">Run <strong id="runState">ready</strong></div>
+        </div>
+        <div class="canvas" id="canvas" tabindex="0" aria-label="Canvas. Nodes are draggable.">
+          <svg class="edges" id="edges" aria-hidden="true"></svg>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Inspector">
+        <div class="panel-head"><span>Inspector</span><span id="inspectorKind">none</span></div>
+        <div class="inspector-body" id="inspector">
+          <p class="small">Select a node to see its values.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="output" aria-label="Output">
+      <div class="output-head">
+        <span>Output</span>
+        <span class="spacer"></span>
+        <span id="outputMeta">12 items in / 0 out</span>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Feed results">
+          <thead><tr><th>#</th><th>Item</th><th>Topic</th><th>Score</th><th>Why</th></tr></thead>
+          <tbody id="feedBody"></tbody>
+        </table>
+      </div>
+      <div class="trace">
+        <h3>Run trace</h3>
+        <ul id="traceList"><li>Press Run flow to score the sample library.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Builder · sample engine</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/course/">Course</a>
+    <a href="/lab/">Lab</a>
+  </footer>
+
+  <script>
+    const ITEMS = [
+      { id:'i1', title:'Rust for CLI tools', kind:'Article', topic:'systems', likes:8, saves:3, seen:false, minutes:6 },
+      { id:'i2', title:'How ranking works', kind:'Video', topic:'ml', likes:12, saves:5, seen:false, minutes:9 },
+      { id:'i3', title:'SQLite internals', kind:'Article', topic:'systems', likes:7, saves:4, seen:true, minutes:12 },
+      { id:'i4', title:'Designing dense UIs', kind:'Guide', topic:'design', likes:5, saves:2, seen:false, minutes:4 },
+      { id:'i5', title:'Collaborative filtering', kind:'Article', topic:'ml', likes:10, saves:6, seen:false, minutes:11 },
+      { id:'i6', title:'TypeScript narrowing', kind:'Note', topic:'web', likes:6, saves:2, seen:false, minutes:7 },
+      { id:'i7', title:'Vector search basics', kind:'Video', topic:'ml', likes:9, saves:3, seen:false, minutes:8 },
+      { id:'i8', title:'Build your own algorithm', kind:'Essay', topic:'product', likes:11, saves:7, seen:false, minutes:5 },
+      { id:'i9', title:'Cache invalidation notes', kind:'Note', topic:'systems', likes:4, saves:1, seen:false, minutes:10 },
+      { id:'i10', title:'Accessibility checks', kind:'Tool', topic:'design', likes:6, saves:4, seen:false, minutes:6 },
+      { id:'i11', title:'Graph editors in the browser', kind:'Article', topic:'web', likes:9, saves:5, seen:false, minutes:8 },
+      { id:'i12', title:'Feed fatigue', kind:'Essay', topic:'product', likes:3, saves:1, seen:true, minutes:3 }
+    ];
+
+    const DEFAULTS = {
+      source: { kind:'Source', config:{ source:'library', count:12 } },
+      signal: { kind:'Signal', config:{ signal:'likes', weight:1.0 } },
+      score:  { kind:'Score',  config:{ weight:1.0 } },
+      filter: { kind:'Filter', config:{ hideSeen:true } },
+      rank:   { kind:'Rank',   config:{ by:'score', limit:5 } },
+      output: { kind:'Output', config:{ channel:'feed' } }
+    };
+
+    let nodes = [];
+    let edges = [];
+    let selectedId = null;
+    let nextId = 1;
+    let lastRun = null;
+    let drag = null;
+
+    const canvas = document.getElementById('canvas');
+    const edgesSvg = document.getElementById('edges');
+    const inspector = document.getElementById('inspector');
+    const inspectorKind = document.getElementById('inspectorKind');
+    const feedBody = document.getElementById('feedBody');
+    const traceList = document.getElementById('traceList');
+    const outputMeta = document.getElementById('outputMeta');
+    const runState = document.getElementById('runState');
+    const chipNodes = document.getElementById('chipNodes');
+    const nodeCount = document.getElementById('nodeCount');
+
+    const uid = () => 'n' + (nextId++);
+    const nodeById = id => nodes.find(n => n.id === id);
+    const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+    function seed() {
+      nodes = [
+        { id: uid(), type:'source', ...structuredClone(DEFAULTS.source), label:'Library', x:36, y:72 },
+        { id: uid(), type:'signal', ...structuredClone(DEFAULTS.signal), label:'Likes signal', x:36, y:262 },
+        { id: uid(), type:'score',  ...structuredClone(DEFAULTS.score),  label:'Score', x:300, y:120 },
+        { id: uid(), type:'filter', ...structuredClone(DEFAULTS.filter), label:'Hide seen', x:560, y:120 },
+        { id: uid(), type:'rank',   ...structuredClone(DEFAULTS.rank),   label:'Top 5', x:806, y:120 },
+        { id: uid(), type:'output', ...structuredClone(DEFAULTS.output), label:'Feed', x:1052, y:132 }
+      ];
+      edges = [
+        { from:nodes[0].id, to:nodes[2].id },
+        { from:nodes[1].id, to:nodes[2].id },
+        { from:nodes[2].id, to:nodes[3].id },
+        { from:nodes[3].id, to:nodes[4].id },
+        { from:nodes[4].id, to:nodes[5].id }
+      ];
+      selectedId = nodes[2].id;
+      run();
+      render();
+    }
+
+    function addNode(type) {
+      const n = { id: uid(), type, ...structuredClone(DEFAULTS[type]), label: type[0].toUpperCase()+type.slice(1), x: 140 + (nodes.length * 22) % 260, y: 120 + (nodes.length * 26) % 240 };
+      nodes.push(n);
+      selectedId = n.id;
+      render();
+    }
+
+    function configRows(n) {
+      const c = n.config;
+      if (n.type === 'source') return [['Source', c.source], ['Items', String(c.count)]];
+      if (n.type === 'signal') return [['Signal', c.signal], ['Weight', String(c.weight)]];
+      if (n.type === 'score')  return [['Like weight', String(c.weight)]];
+      if (n.type === 'filter') return [['Hide seen', c.hideSeen ? 'yes' : 'no']];
+      if (n.type === 'rank')   return [['Sort by', c.by], ['Limit', String(c.limit)]];
+      if (n.type === 'output') return [['Channel', c.channel], ['Mode', 'preview']];
+      return [];
+    }
+
+    function render() {
+      nodeCount.textContent = String(nodes.length);
+      chipNodes.textContent = String(nodes.length);
+      [...canvas.querySelectorAll('.node')].forEach(el => el.remove());
+      for (const n of nodes) {
+        const el = document.createElement('div');
+        el.className = 'node' + (n.id === selectedId ? ' selected' : '');
+        el.style.left = n.x + 'px';
+        el.style.top = n.y + 'px';
+        el.tabIndex = 0;
+        el.dataset.id = n.id;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', n.kind + ' node ' + n.label);
+        el.setAttribute('aria-pressed', n.id === selectedId ? 'true' : 'false');
+        const inPort = (n.type === 'score') ? '<span class="port in" style="top:24px" aria-hidden="true"></span><span class="port in" style="top:58px" aria-hidden="true"></span>' : (n.type === 'source' || n.type === 'signal') ? '' : '<span class="port in" aria-hidden="true"></span>';
+        const outPort = n.type !== 'output' ? '<span class="port out" aria-hidden="true"></span>' : '';
+        const rows = configRows(n).map(([k,v]) => `<div class="row"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('');
+        const badge = n.type === 'output' ? `<span class="badge good">${lastRun ? lastRun.out.length + ' items' : 'not run'}</span>`
+                    : n.type === 'filter' ? `<span class="badge ${n.config.hideSeen ? 'warn' : ''}">${n.config.hideSeen ? 'active' : 'off'}</span>`
+                    : `<span class="badge">${n.kind}</span>`;
+        el.innerHTML = `
+          ${inPort}${outPort}
+          <div class="node-head">
+            <span class="icon">${iconFor(n.type)}</span>
+            <div style="min-width:0">
+              <div class="node-name">${esc(n.label)}</div>
+              <div class="node-kind">${n.kind}</div>
+            </div>
+            <div style="margin-left:auto">${badge}</div>
+          </div>
+          <div class="node-body">${rows}</div>
+        `;
+        el.addEventListener('pointerdown', onNodePointerDown);
+        el.addEventListener('click', e => { e.stopPropagation(); select(n.id); });
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.id); }
+        });
+        canvas.appendChild(el);
+      }
+      drawEdges();
+      renderInspector();
+    }
+
+    function iconFor(type) {
+      return ({ source:'S', signal:'~', score:'f', filter:'/', rank:'#', output:'O' })[type] || '?';
+    }
+
+    function portPos(n, side, other) {
+      if (side === 'out') return { x: n.x + 188, y: n.y + 23 };
+      if (n.type === 'score' && other && other.type === 'signal') return { x: n.x, y: n.y + 62 };
+      return { x: n.x, y: n.y + 23 };
+    }
+
+    function drawEdges() {
+      const rect = canvas.getBoundingClientRect();
+      edgesSvg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+      let out = '';
+      for (const e of edges) {
+        const a = nodeById(e.from); const b = nodeById(e.to);
+        if (!a || !b) continue;
+        const from = portPos(a, 'out', b);
+        const to = portPos(b, 'in', a);
+        const dx = Math.max(40, Math.abs(to.x - from.x) * 0.45);
+        out += `<path class="edge" d="M ${from.x} ${from.y} C ${from.x + dx} ${from.y}, ${to.x - dx} ${to.y}, ${to.x} ${to.y}" />`;
+      }
+      edgesSvg.innerHTML = out;
+    }
+
+    function select(id) { selectedId = id; render(); }
+
+    function onNodePointerDown(e) {
+      if (e.button !== 0) return;
+      const id = e.currentTarget.dataset.id;
+      const n = nodeById(id);
+      if (!n) return;
+      select(id);
+      drag = { id, startX: e.clientX, startY: e.clientY, baseX: n.x, baseY: n.y };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      e.currentTarget.addEventListener('pointermove', onNodePointerMove);
+      e.currentTarget.addEventListener('pointerup', onNodePointerUp, { once: true });
+    }
+    function onNodePointerMove(e) {
+      if (!drag) return;
+      const n = nodeById(drag.id);
+      if (!n) return;
+      n.x = Math.max(8, Math.round(drag.baseX + (e.clientX - drag.startX)));
+      n.y = Math.max(52, Math.round(drag.baseY + (e.clientY - drag.startY)));
+      const el = canvas.querySelector(`.node[data-id="${drag.id}"]`);
+      if (el) { el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; }
+      drawEdges();
+    }
+    function onNodePointerUp(e) {
+      if (e.currentTarget) e.currentTarget.removeEventListener('pointermove', onNodePointerMove);
+      drag = null;
+    }
+
+    function renderInspector() {
+      const n = nodeById(selectedId);
+      if (!n) {
+        inspectorKind.textContent = 'none';
+        inspector.innerHTML = '<p class="small">Select a node to see its values.</p>';
+        return;
+      }
+      inspectorKind.textContent = n.kind.toLowerCase();
+      let fields = '';
+      if (n.type === 'source') {
+        fields = `<div class="field"><label for="cfgCount">Items in library</label><input id="cfgCount" type="number" min="1" max="12" value="${n.config.count}"><div class="hint">Sample data is fixed at 12 items.</div></div>`;
+      } else if (n.type === 'signal') {
+        fields = `
+          <div class="field"><label for="cfgSignal">Signal</label>
+            <select id="cfgSignal">
+              <option value="likes" ${n.config.signal==='likes'?'selected':''}>Likes</option>
+              <option value="saves" ${n.config.signal==='saves'?'selected':''}>Saves</option>
+              <option value="minutes" ${n.config.signal==='minutes'?'selected':''}>Reading minutes</option>
+            </select></div>
+          <div class="field"><label for="cfgWeight">Weight</label><input id="cfgWeight" type="number" step="0.1" min="0" max="5" value="${n.config.weight}"></div>`;
+      } else if (n.type === 'score') {
+        fields = `<div class="field"><label for="cfgWeight">Likes weight</label><input id="cfgWeight" type="number" step="0.1" min="0" max="5" value="${n.config.weight}"><div class="hint">Score = likes × weight + signal × weight + saves × 0.5 − seen penalty.</div></div>`;
+      } else if (n.type === 'filter') {
+        fields = `<div class="field"><label for="cfgHideSeen">Hide seen</label><select id="cfgHideSeen"><option value="yes" ${n.config.hideSeen?'selected':''}>Yes</option><option value="no" ${!n.config.hideSeen?'selected':''}>No</option></select></div>`;
+      } else if (n.type === 'rank') {
+        fields = `
+          <div class="field"><label for="cfgBy">Sort by</label>
+            <select id="cfgBy">
+              <option value="score" ${n.config.by==='score'?'selected':''}>Score</option>
+              <option value="likes" ${n.config.by==='likes'?'selected':''}>Likes</option>
+              <option value="saves" ${n.config.by==='saves'?'selected':''}>Saves</option>
+            </select></div>
+          <div class="field"><label for="cfgLimit">Limit</label><input id="cfgLimit" type="number" min="1" max="12" value="${n.config.limit}"></div>`;
+      } else if (n.type === 'output') {
+        fields = `<div class="field"><label for="cfgChannel">Channel</label><select id="cfgChannel"><option value="feed" ${n.config.channel==='feed'?'selected':''}>Feed</option><option value="digest" ${n.config.channel==='digest'?'selected':''}>Digest</option></select></div>`;
+      }
+      inspector.innerHTML = `
+        <div class="field"><label for="nodeName">Name</label><input id="nodeName" type="text" value="${esc(n.label)}"></div>
+        <div class="field"><label>Type</label><div class="small">${n.kind} node</div></div>
+        <div class="divider"></div>
+        ${fields}
+        <div class="divider"></div>
+        <div class="small">Changes apply when you press Run flow.</div>
+      `;
+      bindInspector(n);
+    }
+
+    function bindInspector(n) {
+      const name = document.getElementById('nodeName');
+      if (name) name.addEventListener('input', e => { n.label = e.target.value; syncNodeLabel(n); });
+      const cfgCount = document.getElementById('cfgCount');
+      if (cfgCount) cfgCount.addEventListener('input', e => { n.config.count = Number(e.target.value || 12); });
+      const cfgSignal = document.getElementById('cfgSignal');
+      if (cfgSignal) cfgSignal.addEventListener('change', e => { n.config.signal = e.target.value; });
+      const cfgWeight = document.getElementById('cfgWeight');
+      if (cfgWeight) cfgWeight.addEventListener('input', e => { n.config.weight = Number(e.target.value || 0); });
+      const cfgHideSeen = document.getElementById('cfgHideSeen');
+      if (cfgHideSeen) cfgHideSeen.addEventListener('change', e => { n.config.hideSeen = e.target.value === 'yes'; render(); });
+      const cfgBy = document.getElementById('cfgBy');
+      if (cfgBy) cfgBy.addEventListener('change', e => { n.config.by = e.target.value; });
+      const cfgLimit = document.getElementById('cfgLimit');
+      if (cfgLimit) cfgLimit.addEventListener('input', e => { n.config.limit = Math.max(1, Math.min(12, Number(e.target.value || 1))); });
+      const cfgChannel = document.getElementById('cfgChannel');
+      if (cfgChannel) cfgChannel.addEventListener('change', e => { n.config.channel = e.target.value; });
+    }
+
+    function syncNodeLabel(n) {
+      const el = canvas.querySelector(`.node[data-id="${n.id}"] .node-name`);
+      if (el) el.textContent = n.label;
+    }
+
+    function run() {
+      const sourceNode = nodes.find(n => n.type === 'source') || { config:{ count:12 } };
+      const signalNode = nodes.find(n => n.type === 'signal') || { config:{ signal:'likes', weight:1 } };
+      const scoreNode = nodes.find(n => n.type === 'score') || { config:{ weight:1 } };
+      const filterNode = nodes.find(n => n.type === 'filter') || { config:{ hideSeen:true } };
+      const rankNode = nodes.find(n => n.type === 'rank') || { config:{ by:'score', limit:5 } };
+
+      const count = Math.max(1, Math.min(ITEMS.length, Number(sourceNode.config.count || ITEMS.length)));
+      let items = ITEMS.slice(0, count).map(item => ({ ...item }));
+      const inputCount = items.length;
+
+      const signal = signalNode.config.signal || 'likes';
+      const signalWeight = Number(signalNode.config.weight ?? 1);
+      const likeWeight = Number(scoreNode.config.weight ?? 1);
+      items = items.map(item => {
+        const signalValue = Number(item[signal] || 0);
+        const score = (Number(item.likes || 0) * likeWeight) + (signalValue * signalWeight) + (Number(item.saves || 0) * 0.5) - (item.seen ? 2 : 0);
+        const why = [
+          `likes ${item.likes} × ${likeWeight}`,
+          `${signal} ${signalValue} × ${signalWeight}`,
+          `saves ${item.saves} × 0.5`
+        ];
+        if (item.seen) why.push('seen −2');
+        return { ...item, score: Math.round(score * 10) / 10, why };
+      });
+
+      let filteredOut = 0;
+      if (filterNode.config.hideSeen) {
+        const before = items.length;
+        items = items.filter(i => !i.seen);
+        filteredOut = before - items.length;
+      }
+
+      const by = rankNode.config.by || 'score';
+      items.sort((a,b) => Number(b[by] || 0) - Number(a[by] || 0) || a.title.localeCompare(b.title));
+      const limit = Math.max(1, Math.min(12, Number(rankNode.config.limit || 5)));
+      const out = items.slice(0, limit);
+
+      lastRun = { inputCount, filteredOut, out, signal, signalWeight, likeWeight, limit };
+      runState.textContent = 'done';
+      outputMeta.textContent = `${inputCount} items in / ${out.length} out`;
+
+      feedBody.innerHTML = out.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(item.title)}</td>
+          <td>${esc(item.topic)}</td>
+          <td class="score">${item.score.toFixed(1)}</td>
+          <td class="why">${esc(item.why.slice(0, 2).join(', '))}</td>
+        </tr>
+      `).join('');
+
+      traceList.innerHTML = [
+        `Signal: ${signal} (weight ${signalWeight})`,
+        `Score: likes × ${likeWeight} + ${signal} × ${signalWeight} + saves × 0.5`,
+        `Filter: hide seen removed ${filteredOut} item(s)`,
+        `Rank: ${by} desc, limit ${limit}`,
+        `Result: ${out.length} items from ${inputCount}`
+      ].map(line => `<li>${esc(line)}</li>`).join('');
+
+      const outputEl = canvas.querySelector('.node .badge.good');
+      if (outputEl) outputEl.textContent = out.length + ' items';
+      drawEdges();
+    }
+
+    document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addNode(btn.dataset.add)));
+    document.getElementById('runBtn').addEventListener('click', () => {
+      runState.textContent = 'running';
+      setTimeout(() => { run(); render(); }, 60);
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => { nextId = 1; seed(); });
+    canvas.addEventListener('click', e => { if (e.target === canvas || e.target === edgesSvg) { /* keep selection */ } });
+    window.addEventListener('resize', drawEdges);
+    seed();
+  </script>
+</body>
+</html>

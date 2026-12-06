@@ -35,3 +35,10 @@
 - Decision: build `Algorithms of Attention: The HCI of Personal Feeds` as a studio-seminar.
 - Decision: make the interactive piece an editorial "Attention Lab" where parameters rewrite the feed with stated reasons.
 - Evidence: `docs/course/syllabus.md`, `docs/course/readings.md`, `docs/course/materials.md`, `docs/mocks/2026-12-06-attention-lab/mock.html`, `docs/mocks/2026-12-06-attention-lab/shot.png`.
+
+## 2026-12-06 — Product site
+
+- Context: owner asked to finish the product, package everything into one website, deploy it, and create a private repo.
+- Decision: static multi-page site in `site/` — landing, course, attention lab, builder — sharing one editorial design system.
+- Decision: keep production code dependency-free; sample logic runs in the page.
+- Evidence: `site/index.html`, `site/course/index.html`, `site/lab/index.html`, `site/flow/index.html`, local Playwright run: 4 pages, zero console errors, lab reorders on preset, builder runs 12→5.
