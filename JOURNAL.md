@@ -14,3 +14,10 @@
 - Decision: add "Your flow" vs "No algorithm" compare, "Your signals" panel, and impact line showing moved/hidden items.
 - Decision: make output items concrete (type/source/topic/score/why for you) so algorithm influence is visible.
 - Evidence: `docs/mocks/2026-12-06-flow-mock/mock.html`, `docs/mocks/2026-12-06-flow-mock/shot.png`, `docs/mocks/2026-12-06-flow-mock/design.md`.
+
+## 2026-12-06 — Feed perspective mock
+
+- Context: owner asked for another version that speaks from the feed and shows live effect on real items/categories.
+- Decision: create feed-first mock with scenario presets, signal/category sliders, and live reorder.
+- Decision: show impact (`moved up`, `entered`, `hidden`) and per-item "Why for you".
+- Evidence: `docs/mocks/2026-12-06-feed-view/mock.html`, `docs/mocks/2026-12-06-feed-view/shot.png`, `docs/mocks/2026-12-06-feed-view/design.md`.

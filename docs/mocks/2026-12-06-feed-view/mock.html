@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow feed mock</title>
+  <style>
+    :root {
+      --bg:#f6f6f4; --surface:#fff; --surface2:#fbfbfa; --line:#d9d9d6; --line2:#bdbdb9;
+      --text:#1c1c1a; --muted:#666663; --accent:#2f6f62; --accentbg:#edf5f3; --warnbg:#fbf3ee; --warn:#8a4a24;
+      --radius:4px; --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+      --mono:ui-monospace,"SF Mono",Menlo,monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:12px/1.4 var(--font)}
+    button,input,select{font:inherit;color:inherit}
+    button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);height:24px;padding:0 8px;cursor:pointer}
+    button:hover{background:#f2f2f0}
+    button:focus-visible,input:focus-visible,.card:focus-visible,.preset:focus-visible{outline:2px solid #8aaea7;outline-offset:1px}
+    .app{min-height:100%;display:grid;grid-template-rows:40px 1fr}
+    .top{display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+    .brand{font-size:14px;font-weight:600}
+    .sub{color:var(--muted)}
+    .spacer{flex:1}
+    .live{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+    .feed-col{padding:16px 20px;overflow:auto}
+    .feed-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}
+    .feed-title{font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-0.01em;margin:0}
+    .feed-note{color:var(--muted);font-size:12px;margin-top:4px}
+    .impact{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);margin-bottom:12px}
+    .impact strong{color:var(--text);font-weight:500}
+    .feed{display:grid;gap:8px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 10px 10px 12px;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start}
+    .rank{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
+    .title{font-size:14px;line-height:1.3;font-weight:600;margin:0 0 4px}
+    .meta{display:flex;flex-wrap:wrap;gap:6px 10px;color:var(--muted);font-size:11px}
+    .reason{margin-top:6px;font-size:11px;color:#3f5f59}
+    .tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border:1px solid var(--line);border-radius:3px;background:#fafaf9;color:var(--muted);font-size:10px}
+    .tag.up{color:var(--accent);background:var(--accentbg);border-color:#cfe0db}
+    .tag.down{color:var(--warn);background:var(--warnbg);border-color:#ead7ca}
+    .score{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px;min-width:42px;text-align:right}
+    .side{border-left:1px solid var(--line);background:var(--surface);padding:12px;overflow:auto;display:grid;gap:14px;align-content:start}
+    .section{display:grid;gap:8px}
+    .section h2{margin:0;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+    .presets{display:flex;flex-wrap:wrap;gap:6px}
+    .preset.active{background:#1f1f1d;color:#fff;border-color:#1f1f1d}
+    .control{display:grid;gap:4px}
+    .control label{font-size:11px;color:#444442;display:flex;justify-content:space-between;gap:8px}
+    .control label span{color:var(--muted);font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;accent-color:#4a7f75}
+    .row{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px}
+    .row .k{color:#444442}
+    .toggle{display:flex;align-items:center;gap:8px;font-size:11px;color:#444442}
+    .small{font-size:10px;color:var(--muted)}
+    .divider{height:1px;background:var(--line)}
+    .cats{display:grid;gap:6px}
+    .cat{display:grid;grid-template-columns:64px 1fr 28px;gap:8px;align-items:center;font-size:11px}
+    .bar{height:6px;background:#ececea;border-radius:3px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:#7a9f97}
+    .ghost{opacity:.45}
+    @media (max-width:980px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">Flow</div>
+      <div class="sub">personal feed</div>
+      <div class="spacer"></div>
+      <div class="live" aria-live="polite"><span class="dot"></span><span id="liveText">Live</span></div>
+      <button type="button" id="resetBtn">Reset</button>
+    </header>
+    <div class="main">
+      <main class="feed-col" aria-label="Feed">
+        <div class="feed-head">
+          <div>
+            <h1 class="feed-title">Your feed</h1>
+            <div class="feed-note">Built by your algorithm. Change a rule, the feed moves.</div>
+          </div>
+          <div class="small" id="countText">0 items</div>
+        </div>
+        <div class="impact" id="impact" aria-live="polite"></div>
+        <div class="feed" id="feed" aria-label="Recommended items"></div>
+      </main>
+      <aside class="side" aria-label="Algorithm controls">
+        <div class="section">
+          <h2>Scenario</h2>
+          <div class="presets" id="presets">
+            <button type="button" class="preset active" data-preset="balanced">Balanced</button>
+            <button type="button" class="preset" data-preset="deep">Deep work</button>
+            <button type="button" class="preset" data-preset="discovery">Discovery</button>
+            <button type="button" class="preset" data-preset="calm">Calm</button>
+          </div>
+          <div class="small">Presets are saved rule sets. You can still tweak them.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <h2>Signals</h2>
+          <div class="control">
+            <label for="likesW">Likes weight <span id="likesWVal"></span></label>
+            <input id="likesW" type="range" min="0" max="3" step="0.1" value="1.0">
+          </div>
+          <div class="control">
+            <label for="savesW">Saves weight <span id="savesWVal"></span></label>
+            <input id="savesW" type="range" min="0" max="3" step="0.1" value="0.8">
+          </div>
+          <div class="control">
+            <label for="freshW">Freshness weight <span id="freshWVal"></span></label>
+            <input id="freshW" type="range" min="0" max="3" step="0.1" value="0.3">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <h2>Categories</h2>
+          <div class="cats" id="cats"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <h2>Filters</h2>
+          <label class="toggle"><input type="checkbox" id="hideSeen" checked> Hide seen items</label>
+          <label class="toggle"><input type="checkbox" id="muteProduct"> Mute topic: product</label>
+          <div class="control">
+            <label for="limit">Feed size <span id="limitVal"></span></label>
+            <input id="limit" type="range" min="3" max="10" step="1" value="6">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <h2>What changed</h2>
+          <div class="small" id="changeList">No changes yet.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const ITEMS = [
+      { id:'i1', title:'How ranking works', kind:'Video', source:'ml.school', topic:'ml', likes:12, saves:5, fresh:2, seen:false, reason:'Matches your ml likes' },
+      { id:'i2', title:'Build your own algorithm', kind:'Essay', source:'open.feed', topic:'product', likes:11, saves:7, fresh:4, seen:false, reason:'Saved by people like you' },
+      { id:'i3', title:'Rust for CLI tools', kind:'Article', source:'dev.blog', topic:'systems', likes:8, saves:3, fresh:1, seen:false, reason:'Strong systems signal' },
+      { id:'i4', title:'Collaborative filtering', kind:'Article', source:'recsys.weekly', topic:'ml', likes:10, saves:6, fresh:3, seen:false, reason:'Close to your saves' },
+      { id:'i5', title:'Graph editors in the browser', kind:'Article', source:'ui.patterns', topic:'web', likes:9, saves:5, fresh:5, seen:false, reason:'Related to tools you build' },
+      { id:'i6', title:'Designing dense UIs', kind:'Guide', source:'ui.patterns', topic:'design', likes:5, saves:2, fresh:1, seen:false, reason:'Design topic' },
+      { id:'i7', title:'Vector search basics', kind:'Video', source:'ml.school', topic:'ml', likes:9, saves:3, fresh:6, seen:false, reason:'Popular in ml' },
+      { id:'i8', title:'SQLite internals', kind:'Article', source:'db.notes', topic:'systems', likes:7, saves:4, fresh:0, seen:true, reason:'You already saw this' },
+      { id:'i9', title:'Accessibility checks', kind:'Tool', source:'a11y.tools', topic:'design', likes:6, saves:4, fresh:7, seen:false, reason:'Practical tool' },
+      { id:'i10', title:'Feed fatigue', kind:'Essay', source:'open.feed', topic:'product', likes:3, saves:1, fresh:0, seen:true, reason:'Seen before' }
+    ];
+    const TOPICS = ['systems','ml','web','design','product'];
+    const PRESETS = {
+      balanced:  { likesW:1.0, savesW:0.8, freshW:0.3, hideSeen:true, muteProduct:false, limit:6, cat:{systems:1.2,ml:1.2,web:1.0,design:0.8,product:0.8} },
+      deep:      { likesW:0.8, savesW:1.6, freshW:0.1, hideSeen:true, muteProduct:true,  limit:5, cat:{systems:1.6,ml:1.4,web:0.8,design:0.6,product:0.2} },
+      discovery: { likesW:0.8, savesW:0.6, freshW:1.8, hideSeen:false,muteProduct:false, limit:8, cat:{systems:1.0,ml:1.0,web:1.2,design:1.2,product:1.2} },
+      calm:      { likesW:0.6, savesW:1.2, freshW:0.0, hideSeen:true, muteProduct:true,  limit:4, cat:{systems:1.0,ml:0.8,web:0.6,design:1.4,product:0.1} }
+    };
+
+    const state = { preset:'balanced', ...structuredClone(PRESETS.balanced) };
+    let prevIds = [];
+
+    const feedEl = document.getElementById('feed');
+    const impactEl = document.getElementById('impact');
+    const catsEl = document.getElementById('cats');
+    const changeList = document.getElementById('changeList');
+
+    function $(id){ return document.getElementById(id); }
+    function esc(s){ return String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+    function buildCats() {
+      catsEl.innerHTML = '';
+      TOPICS.forEach(topic => {
+        const row = document.createElement('div');
+        row.className = 'cat';
+        row.innerHTML = `
+          <label for="cat_${topic}">${topic}</label>
+          <input id="cat_${topic}" type="range" min="0" max="2" step="0.1" value="${state.cat[topic]}">
+          <span class="small" id="cat_${topic}_v">${state.cat[topic].toFixed(1)}</span>
+        `;
+        row.querySelector('input').addEventListener('input', (e) => {
+          state.cat[topic] = Number(e.target.value);
+          state.preset = 'custom';
+          syncPresetButtons();
+          render();
+        });
+        catsEl.appendChild(row);
+      });
+    }
+
+    function syncControls() {
+      $('likesW').value = state.likesW; $('likesWVal').textContent = Number(state.likesW).toFixed(1);
+      $('savesW').value = state.savesW; $('savesWVal').textContent = Number(state.savesW).toFixed(1);
+      $('freshW').value = state.freshW; $('freshWVal').textContent = Number(state.freshW).toFixed(1);
+      $('hideSeen').checked = state.hideSeen;
+      $('muteProduct').checked = state.muteProduct;
+      $('limit').value = state.limit; $('limitVal').textContent = String(state.limit);
+      TOPICS.forEach(t => {
+        const i = $('cat_'+t), v = $('cat_'+t+'_v');
+        if (i) i.value = state.cat[t];
+        if (v) v.textContent = Number(state.cat[t]).toFixed(1);
+      });
+    }
+
+    function syncPresetButtons() {
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === state.preset);
+      });
+    }
+
+    function scoreItem(item) {
+      const topicW = Number(state.cat[item.topic] ?? 1);
+      const muted = state.muteProduct && item.topic === 'product';
+      const base = (item.likes * state.likesW) + (item.saves * state.savesW) + (item.fresh * state.freshW);
+      const score = muted ? -999 : base * topicW;
+      return { ...item, score: Math.round(score * 10) / 10, topicW, muted };
+    }
+
+    function reasonFor(item) {
+      if (item.muted) return 'Muted by rule: product topic';
+      if (item.seen && !state.hideSeen) return 'Seen before, still shown because hide-seen is off';
+      const parts = [];
+      if (state.cat[item.topic] >= 1.3) parts.push(`${item.topic} boosted`);
+      if (state.savesW >= 1.2 && item.saves >= 4) parts.push('high saves match');
+      if (state.freshW >= 1.2 && item.fresh >= 5) parts.push('fresh item');
+      if (state.likesW >= 1.0 && item.likes >= 9) parts.push('strong likes signal');
+      if (!parts.length) parts.push('balanced by your rules');
+      return parts.slice(0,2).join(', ');
+    }
+
+    function render() {
+      syncControls();
+      const all = ITEMS.map(scoreItem);
+      const hidden = [];
+      let visible = all.filter(item => {
+        if (state.hideSeen && item.seen) { hidden.push(item.title + ' (seen)'); return false; }
+        if (item.muted) { hidden.push(item.title + ' (muted)'); return false; }
+        return true;
+      });
+      visible.sort((a,b) => b.score - a.score || a.title.localeCompare(b.title));
+      const out = visible.slice(0, state.limit);
+      const prev = prevIds;
+      const next = out.map(i => i.id);
+      const movedUp = out.filter((item, idx) => {
+        const p = prev.indexOf(item.id);
+        return p !== -1 && p > idx;
+      }).map(i => i.title);
+      const entered = out.filter(i => !prev.includes(i.id)).map(i => i.title);
+      prevIds = next;
+
+      $('countText').textContent = `${out.length} shown / ${ITEMS.length} total`;
+      const changes = [];
+      if (movedUp.length) changes.push(`Moved up: ${movedUp.slice(0,2).join(', ')}`);
+      if (entered.length) changes.push(`Entered feed: ${entered.slice(0,2).join(', ')}`);
+      if (hidden.length) changes.push(`Hidden: ${hidden.slice(0,2).join(', ')}`);
+      impactEl.innerHTML = `<strong>${esc(state.preset === 'custom' ? 'Custom rules' : state.preset)}</strong> · ${out.length} items shown. ${changes.length ? esc(changes.join('. ')) + '.' : 'Adjust a rule to see live change.'}`;
+      changeList.textContent = changes.length ? changes.join('. ') + '.' : 'No changes yet.';
+
+      feedEl.innerHTML = '';
+      out.forEach((item, idx) => {
+        const prevIndex = prev.indexOf(item.id);
+        const delta = prevIndex === -1 ? 'new' : (prevIndex > idx ? 'up' : (prevIndex < idx ? 'down' : 'same'));
+        const badge = delta === 'new' ? '<span class="tag up">new</span>'
+                    : delta === 'up' ? '<span class="tag up">moved up</span>'
+                    : delta === 'down' ? '<span class="tag down">moved down</span>'
+                    : '<span class="tag">steady</span>';
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.setAttribute('aria-label', `Rank ${idx+1} ${item.title}`);
+        card.innerHTML = `
+          <div class="rank">${idx+1}</div>
+          <div>
+            <h3 class="title">${esc(item.title)}</h3>
+            <div class="meta">
+              <span>${esc(item.kind)}</span>
+              <span>${esc(item.source)}</span>
+              <span>${esc(item.topic)}</span>
+              <span>likes ${item.likes}</span>
+              <span>saves ${item.saves}</span>
+            </div>
+            <div class="reason">Why for you: ${esc(reasonFor(item))}</div>
+          </div>
+          <div style="display:grid;gap:6px;justify-items:end;">
+            ${badge}
+            <div class="score">${item.score.toFixed(1)}</div>
+          </div>
+        `;
+        feedEl.appendChild(card);
+      });
+
+      // show hidden items faintly as context
+      const hiddenItems = all.filter(item => state.hideSeen && item.seen || item.muted);
+      hiddenItems.slice(0,2).forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card ghost';
+        card.innerHTML = `
+          <div class="rank">–</div>
+          <div>
+            <h3 class="title">${esc(item.title)}</h3>
+            <div class="meta"><span>${esc(item.kind)}</span><span>${esc(item.source)}</span><span>${esc(item.topic)}</span></div>
+            <div class="reason">Hidden: ${esc(item.muted ? 'muted by topic rule' : 'seen before')}</div>
+          </div>
+          <div style="display:grid;gap:6px;justify-items:end;"><span class="tag">hidden</span><div class="score">${item.score.toFixed(1)}</div></div>
+        `;
+        feedEl.appendChild(card);
+      });
+    }
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      state.preset = name;
+      state.likesW = p.likesW; state.savesW = p.savesW; state.freshW = p.freshW;
+      state.hideSeen = p.hideSeen; state.muteProduct = p.muteProduct; state.limit = p.limit;
+      state.cat = { ...p.cat };
+      syncPresetButtons();
+      render();
+    }
+
+    ['likesW','savesW','freshW','limit'].forEach(id => {
+      $(id).addEventListener('input', (e) => {
+        state[id] = Number(e.target.value);
+        state.preset = 'custom';
+        syncPresetButtons();
+        render();
+      });
+    });
+    $('hideSeen').addEventListener('change', e => { state.hideSeen = e.target.checked; state.preset='custom'; syncPresetButtons(); render(); });
+    $('muteProduct').addEventListener('change', e => { state.muteProduct = e.target.checked; state.preset='custom'; syncPresetButtons(); render(); });
+    document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+    $('resetBtn').addEventListener('click', () => { prevIds = []; applyPreset('balanced'); });
+
+    buildCats();
+    applyPreset('balanced');
+  </script>
+</body>
+</html>
