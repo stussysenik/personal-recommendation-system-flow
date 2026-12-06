@@ -169,6 +169,12 @@
         <span class="dot live" id="statusDot"></span>
         <span id="statusText">Sample data</span>
       </div>
+      <label class="small" for="compareMode" style="display:flex;align-items:center;gap:6px;color:var(--muted);">View
+        <select id="compareMode" style="width:140px;height:24px;">
+          <option value="flow" selected>Your flow</option>
+          <option value="raw">No algorithm</option>
+        </select>
+      </label>
       <button type="button" id="resetBtn" title="Reset to sample flow">Reset</button>
       <button type="button" class="primary" id="runBtn" title="Run flow">Run</button>
     </header>
@@ -213,6 +219,15 @@
               <span><span>Output</span><span class="meta">Feed result</span></span>
             </button>
           </div>
+          <div class="group">
+            <div class="group-name">Your signals</div>
+            <div style="padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);display:grid;gap:4px;">
+              <div class="row"><span class="k">Likes</span><span class="v">systems, ml</span></div>
+              <div class="row"><span class="k">Saves</span><span class="v">7 items</span></div>
+              <div class="row"><span class="k">Seen</span><span class="v">2 hidden</span></div>
+              <div class="small">Signals feed the algorithm.</div>
+            </div>
+          </div>
         </div>
       </aside>
 
@@ -251,14 +266,16 @@
       </div>
       <div class="output-body">
         <div class="table-wrap" id="outputTableWrap">
+          <div style="padding:6px 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);background:#fcfcfb;" id="impactLine">Flow active. Your signals change this order.</div>
           <table aria-label="Feed results">
             <thead>
               <tr>
                 <th>#</th>
                 <th>Item</th>
+                <th>Type</th>
                 <th>Topic</th>
                 <th>Score</th>
-                <th>Why</th>
+                <th>Why for you</th>
               </tr>
             </thead>
             <tbody id="feedBody"></tbody>
@@ -273,18 +290,18 @@
   </div>
   <script>
     const ITEMS = [
-      { id: 'i1', title: 'Rust for CLI tools', topic: 'systems', likes: 8, saves: 3, seen: false, minutes: 6 },
-      { id: 'i2', title: 'How ranking works', topic: 'ml', likes: 12, saves: 5, seen: false, minutes: 9 },
-      { id: 'i3', title: 'SQLite internals', topic: 'systems', likes: 7, saves: 4, seen: true, minutes: 12 },
-      { id: 'i4', title: 'Designing dense UIs', topic: 'design', likes: 5, saves: 2, seen: false, minutes: 4 },
-      { id: 'i5', title: 'Collaborative filtering', topic: 'ml', likes: 10, saves: 6, seen: false, minutes: 11 },
-      { id: 'i6', title: 'TypeScript narrowing', topic: 'web', likes: 6, saves: 2, seen: false, minutes: 7 },
-      { id: 'i7', title: 'Vector search basics', topic: 'ml', likes: 9, saves: 3, seen: false, minutes: 8 },
-      { id: 'i8', title: 'Personal algorithms', topic: 'product', likes: 11, saves: 7, seen: false, minutes: 5 },
-      { id: 'i9', title: 'Cache invalidation notes', topic: 'systems', likes: 4, saves: 1, seen: false, minutes: 10 },
-      { id: 'i10', title: 'Accessibility checks', topic: 'design', likes: 6, saves: 4, seen: false, minutes: 6 },
-      { id: 'i11', title: 'Graph editors', topic: 'web', likes: 9, saves: 5, seen: false, minutes: 8 },
-      { id: 'i12', title: 'Feed fatigue', topic: 'product', likes: 3, saves: 1, seen: true, minutes: 3 }
+      { id: 'i1', title: 'Rust for CLI tools', kind: 'Article', by: 'dev.blog', topic: 'systems', likes: 8, saves: 3, seen: false, minutes: 6 },
+      { id: 'i2', title: 'How ranking works', kind: 'Video', by: 'ml.school', topic: 'ml', likes: 12, saves: 5, seen: false, minutes: 9 },
+      { id: 'i3', title: 'SQLite internals', kind: 'Article', by: 'db.notes', topic: 'systems', likes: 7, saves: 4, seen: true, minutes: 12 },
+      { id: 'i4', title: 'Designing dense UIs', kind: 'Guide', by: 'ui.patterns', topic: 'design', likes: 5, saves: 2, seen: false, minutes: 4 },
+      { id: 'i5', title: 'Collaborative filtering', kind: 'Article', by: 'recsys.weekly', topic: 'ml', likes: 10, saves: 6, seen: false, minutes: 11 },
+      { id: 'i6', title: 'TypeScript narrowing', kind: 'Note', by: 'ts.daily', topic: 'web', likes: 6, saves: 2, seen: false, minutes: 7 },
+      { id: 'i7', title: 'Vector search basics', kind: 'Video', by: 'ml.school', topic: 'ml', likes: 9, saves: 3, seen: false, minutes: 8 },
+      { id: 'i8', title: 'Build your own algorithm', kind: 'Essay', by: 'open.feed', topic: 'product', likes: 11, saves: 7, seen: false, minutes: 5 },
+      { id: 'i9', title: 'Cache invalidation notes', kind: 'Note', by: 'systems.log', topic: 'systems', likes: 4, saves: 1, seen: false, minutes: 10 },
+      { id: 'i10', title: 'Accessibility checks', kind: 'Tool', by: 'a11y.tools', topic: 'design', likes: 6, saves: 4, seen: false, minutes: 6 },
+      { id: 'i11', title: 'Graph editors in the browser', kind: 'Article', by: 'ui.patterns', topic: 'web', likes: 9, saves: 5, seen: false, minutes: 8 },
+      { id: 'i12', title: 'Feed fatigue', kind: 'Essay', by: 'open.feed', topic: 'product', likes: 3, saves: 1, seen: true, minutes: 3 }
     ];
 
     const DEFAULTS = {
@@ -592,43 +609,55 @@
       const scoreNode = nodes.find(n => n.type === 'score') || { config: { weight: 1 } };
       const filterNode = nodes.find(n => n.type === 'filter') || { config: { hideSeen: true } };
       const rankNode = nodes.find(n => n.type === 'rank') || { config: { by: 'score', limit: 5 } };
+      const compare = document.getElementById('compareMode').value;
 
       const count = Math.max(1, Math.min(ITEMS.length, Number(sourceNode.config.count || ITEMS.length)));
-      let items = ITEMS.slice(0, count).map(item => ({ ...item }));
-      const inputCount = items.length;
+      let base = ITEMS.slice(0, count).map(item => ({ ...item }));
+      const inputCount = base.length;
 
       const signal = signalNode.config.signal || 'likes';
       const signalWeight = Number(signalNode.config.weight ?? 1);
       const likeWeight = Number(scoreNode.config.weight ?? 1);
-      items = items.map(item => {
+      const scored = base.map(item => {
         const signalValue = Number(item[signal] || 0);
         const score = (Number(item.likes || 0) * likeWeight) + (signalValue * signalWeight) + (Number(item.saves || 0) * 0.5) - (item.seen ? 2 : 0);
         const why = [];
-        why.push(`likes ${item.likes} x ${likeWeight}`);
-        why.push(`${signal} ${signalValue} x ${signalWeight}`);
-        why.push(`saves ${item.saves} x 0.5`);
-        if (item.seen) why.push('seen penalty -2');
+        if (item.likes >= 8) why.push(`you tend to like ${item.topic}`);
+        if (item.saves >= 4) why.push(`saved often`);
+        why.push(`${signal} signal ${signalValue} x ${signalWeight}`);
+        if (item.seen) why.push('seen before');
         return { ...item, score: Math.round(score * 10) / 10, why };
       });
 
+      const raw = scored.slice().sort((a,b) => ITEMS.findIndex(i=>i.id===a.id) - ITEMS.findIndex(i=>i.id===b.id));
+      let items = scored.slice();
       let filteredOut = 0;
-      if (filterNode.config.hideSeen) {
-        const before = items.length;
-        items = items.filter(i => !i.seen);
-        filteredOut = before - items.length;
+      if (compare === 'flow') {
+        if (filterNode.config.hideSeen) {
+          const before = items.length;
+          items = items.filter(i => !i.seen);
+          filteredOut = before - items.length;
+        }
+        const by = rankNode.config.by || 'score';
+        items.sort((a,b) => Number(b[by] || 0) - Number(a[by] || 0) || a.title.localeCompare(b.title));
+      } else {
+        items = raw;
       }
 
-      const by = rankNode.config.by || 'score';
-      items.sort((a,b) => Number(b[by] || 0) - Number(a[by] || 0) || a.title.localeCompare(b.title));
-      const limit = Math.max(1, Math.min(20, Number(rankNode.config.limit || 5)));
+      const limit = compare === 'flow' ? Math.max(1, Math.min(20, Number(rankNode.config.limit || 5))) : count;
       const out = items.slice(0, limit);
+      const rawTop = raw.slice(0, limit).map(i=>i.id);
+      const movedUp = out.filter((item, idx) => {
+        const rawIdx = raw.findIndex(r => r.id === item.id);
+        return rawIdx > idx;
+      }).length;
+      const hidden = raw.filter(i => !out.find(o => o.id === i.id)).slice(0, 3).map(i => i.title);
 
-      lastRun = { inputCount, filteredOut, out, signal, signalWeight, likeWeight, limit };
-      runState.textContent = 'done';
-      outputMeta.textContent = `${inputCount} items in / ${out.length} out`;
+      lastRun = { inputCount, filteredOut, out, signal, signalWeight, likeWeight, limit, compare, movedUp, hidden, rawTop };
+      runState.textContent = compare === 'flow' ? 'flow' : 'raw';
+      outputMeta.textContent = compare === 'flow' ? `${inputCount} items in / ${out.length} out` : `${inputCount} items (no algorithm)`;
       renderOutput();
       drawEdges();
-      // refresh badges
       [...canvas.querySelectorAll('.node')].forEach(el => {
         const n = nodeById(el.dataset.id);
         if (n && n.type === 'output') {
@@ -641,25 +670,40 @@
     function renderOutput() {
       feedBody.innerHTML = '';
       if (!lastRun) return;
+      const impact = document.getElementById('impactLine');
+      if (lastRun.compare === 'flow') {
+        const hidden = lastRun.hidden.length ? ` Hidden: ${lastRun.hidden.join(', ')}.` : '';
+        impact.textContent = `Your flow moved ${lastRun.movedUp} item(s) up and removed ${lastRun.filteredOut} seen item(s).${hidden}`;
+      } else {
+        impact.textContent = 'No algorithm. Items shown in original order. Switch to "Your flow" to see influence.';
+      }
       lastRun.out.forEach((item, idx) => {
         const tr = document.createElement('tr');
-        const why = item.why.slice(0, 2).join(', ');
+        const why = lastRun.compare === 'flow'
+          ? item.why.slice(0, 2).join(', ')
+          : 'original order';
         tr.innerHTML = `
           <td>${idx + 1}</td>
-          <td>${escapeHtml(item.title)}</td>
+          <td>${escapeHtml(item.title)} <span class="muted" style="font-size:10px">· ${escapeHtml(item.by || '')}</span></td>
+          <td>${escapeHtml(item.kind || '')}</td>
           <td>${escapeHtml(item.topic)}</td>
-          <td class="score">${item.score.toFixed(1)}</td>
+          <td class="score">${lastRun.compare === 'flow' ? item.score.toFixed(1) : '—'}</td>
           <td class="muted">${escapeHtml(why)}</td>
         `;
         feedBody.appendChild(tr);
       });
       whyList.innerHTML = '';
-      const lines = [
-        `Signal: ${lastRun.signal} (weight ${lastRun.signalWeight})`,
+      const lines = lastRun.compare === 'flow' ? [
+        `Signal used: ${lastRun.signal} (weight ${lastRun.signalWeight})`,
         `Score: likes x ${lastRun.likeWeight} + ${lastRun.signal} x ${lastRun.signalWeight} + saves x 0.5`,
         `Filter: hide seen removed ${lastRun.filteredOut} item(s)`,
         `Rank: score desc, limit ${lastRun.limit}`,
-        `Result: ${lastRun.out.length} items from ${lastRun.inputCount}`
+        `Impact: ${lastRun.movedUp} item(s) moved up vs original order`
+      ] : [
+        'No algorithm selected.',
+        'Items are in source order.',
+        'No signal, score, filter, or rank applied.',
+        'Switch to "Your flow" to compare.'
       ];
       for (const line of lines) {
         const li = document.createElement('li');
@@ -676,6 +720,7 @@
       runState.textContent = 'running';
       window.setTimeout(() => { run(); render(); }, 60);
     });
+    document.getElementById('compareMode').addEventListener('change', () => { run(); render(); });
     document.getElementById('resetBtn').addEventListener('click', () => { nextId = 1; seed(); });
 
     // tabs

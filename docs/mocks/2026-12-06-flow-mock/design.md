@@ -7,11 +7,12 @@
 - The same graph is both the explanation and the executable logic.
 
 ## 2. User sees
-- Top bar: workspace name, data status, Reset, Run.
-- Left panel: node palette grouped by Input, Logic, Result.
+- Top bar: workspace name, data status, view mode (`Your flow` / `No algorithm`), Reset, Run.
+- Left panel: node palette and "Your signals" (likes, saves, seen).
 - Center canvas: draggable nodes connected by edges.
 - Right panel: inspector for the selected node values.
-- Bottom panel: Feed result table and "Why this order" trace.
+- Bottom panel: feed results (real items with type/source/topic/score) and "Why this order" trace.
+- Impact line: how many items moved up, what was hidden.
 
 ## 3. UI/UX and accessibility
 - Neutral tool voice: nouns, values, short commands.
@@ -20,5 +21,5 @@
 - Every node has a visible label, type, and key values.
 - Keyboard: nodes and controls are focusable; visible focus outline.
 - Semantics: labels, table headers, tab roles, live status text.
-- Feedback: Run updates output count, row order, and trace explanation.
-- Pick-up-and-play: mock loads with a working sample graph and sample data.
+- Feedback: Run/view change updates order, score, impact line, and trace.
+- Pick-up-and-play: sample graph preloaded; compare shows algorithm influence directly.
