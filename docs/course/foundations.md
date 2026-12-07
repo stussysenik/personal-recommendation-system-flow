@@ -257,7 +257,7 @@ always flatters its own assumptions.
 
 1. A test has 2% prevalence, 95% sensitivity, 90% specificity. What is `p(disease | positive)`? *(≈ 0.162)*
 2. For `A = [[2, 0], [0, 1]]`, what is the best rank-1 approximation? *([[2, 0], [0, 0]])*
-3. A ranking returns relevance `[0, 1, 3]`. Compute NDCG@3. *(DCG = 0 + 0.631 + 1.5 = 2.131; ideal `[3,1,0]` = 1.5 + 0.631 = 2.131; NDCG = 1)*
+3. A ranking returns relevance `[0, 1, 3]`. Compute NDCG@3. *(DCG = 0 + 0.631 + 1.5 = 2.131; ideal `[3,1,0]` = 3 + 0.631 = 3.631; NDCG ≈ 0.587)*
 4. With `σ = 0.5` and `Δ = 0.05`, how many users per arm for 80% power? *(≈ 1,600)*
 5. UCB1 with means `[0.5, 0.6]`, counts `[100, 4]`, `t = 104`. Which arm? *(arm 2: 0.6 + sqrt(2 ln 104 / 4) ≈ 0.6 + 1.52 = 2.12 vs 0.5 + 0.30 = 0.80)*
 6. Name one metric that improves while the user experience gets worse. *(watch time with autoplay; click-through with clickbait; retention by removing an exit)*

@@ -134,3 +134,9 @@
 - Fixed: Case 8.4 said remedies were merely "discussed… appeals expected"; the Final Judgment was entered 2025-12-05 and the D.C. Circuit has argument on 2027-01-28. Case 8.5 now records the 2026-09-30 Ninth Circuit argument, still undecided.
 - Recomputed problems: P8.1 (welfare 32 vs feed 20), P8.2 (4; 5), P8.3 (CS 8, PS 10, total 18; PD 20).
 - Evidence: scorecard Round 4 Unit 8 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Foundations verification round
+
+- Verified: the Bayes example (0.167), gradient iterates (0.6, 1.08, 1.464), both SVD examples, the NDCG example (4.262 → 0.913), the kidney-stone Simpson reversal, the power rule (1600), and self-checks 1, 2, 4, 5.
+- Fixed: self-check 3 computed the ideal DCG as 1.5 + 0.631, which places the 3 in third position; the ideal order [3,1,0] gives 3.631, so NDCG ≈ 0.587, not 1.
+- Evidence: scorecard Round 4 Foundations table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

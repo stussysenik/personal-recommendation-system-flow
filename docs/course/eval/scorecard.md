@@ -258,6 +258,19 @@ Unit 8 · Agency, Ethics, and Attention:
 | P8.2 | Recomputed: pays max(4, 3) = 4; at reserve 5 pays 5 | Solvable |
 | P8.3 | Recomputed: CS 8, PS 10, total 18; perfect PD total 20 | Solvable |
 
+Foundations:
+
+| Claim | Check | Result |
+|---|---|---|
+| Bayes worked example | Recomputed: 0.0099 / 0.0594 ≈ 0.167 | Correct |
+| Gradient-descent iterates | Recomputed: 0.6, 1.08, 1.464 | Correct |
+| SVD examples | [[3,0],[0,2]] → 3, 2, error 2; [[1,2],[2,4]] → 5, 0 | Correct |
+| NDCG worked example | Recomputed: 4.262 → 1; [2,3,0] → 3.893/4.262 = 0.913 | Correct |
+| Simpsons paradox kidney stones | Charig et al. rates: 93/87 small, 73/69 large, 78/83 overall | Correct |
+| Power rule | 16σ²/Δ²: 1600 per arm for both examples | Correct |
+| Self-check 3 | Ideal DCG computed as 1.5 + 0.631, i.e. 3 in third position; the ideal order [3,1,0] gives 3.631 and NDCG ≈ 0.587, not 1 | **Corrected** |
+| Self-checks 1, 2, 4, 5 | Recomputed: 0.162; [[2,0],[0,0]]; 1600; arm 2 (2.12 vs 0.80) | Correct |
+
 ## Open gaps (the next rounds)
 
 
