@@ -253,3 +253,12 @@
 - Scorecard: artifact table re-measured (4,962 lines · 53,350 words, with materials and solutions rows added), stale counts updated, P7.3 rows corrected, the gaps table retitled so resolved rows are not listed as open.
 - Rejected one report: the instructors RMSE row is a misconception being corrected, not an error.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Hand-verifying the WEAK citation rows
+
+- Google Books and Semantic Scholar still answer 429 (curl-checked), so the generated citation report could not improve on source availability alone; Crossref, Open Library and arXiv do respond.
+- Hand-checked all 14 WEAK rows against those: 12 are correct entries with partially matching index records (later editions for Russell/Norvig, Norman, Aggarwal, Harper/Konstan, Sutton/Barto; exact titles for LightGCN, Kleinberg et al. arXiv 1609.05807, the statistical-precipice paper arXiv 2108.13264, SNIPS in the NeurIPS 2015 index, Saveski, Stroud).
+- Two real errors fixed: the Dodge IUI 2019 entry now reads Dodge, Liao, Zhang, Bellamy, Dugan, "…Impact Fairness Judgment" (was a different author list and title); Caplan's report title is "Content or Context Moderation? Artisanal, Community-Reliant, and Industrial Approaches".
+- Unit 4's Dodge title aligned with readings.md.
+- COPPA: the FTC page 403s bots; the statute resolves at law.cornell.edu/uscode/text/15/6501 (HTTP 200), recorded in the scorecard.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.

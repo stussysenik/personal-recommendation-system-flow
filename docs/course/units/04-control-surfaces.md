@@ -324,7 +324,7 @@ One page: describe a control you use that you now believe is theater. What evide
 - Ben Shneiderman, *Human-Centered AI* (2022), ch. on control and oversight.
 - F. Maxwell Harper and Joseph Konstan, "The MovieLens Datasets: History and Context" (2015), for how to run a controlled study.
 - Saleema Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019), the 18 guidelines.
-- Jonathan Dodge et al., "Explaining Models: An Empirical Study of How Explanations Impact Justification" (IUI 2019).
+- Jonathan Dodge et al., "Explaining Models: An Empirical Study of How Explanations Impact Fairness Judgment" (IUI 2019).
 - Guy Shani and Asela Gunawardana, "Evaluating Recommendation Systems", in the *Recommender Systems Handbook*, for study and evaluation design.
 
 ## Terms introduced

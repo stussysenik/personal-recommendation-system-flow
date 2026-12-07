@@ -117,6 +117,8 @@ A later run with Google Books and Semantic Scholar rate-limited measured MATCH 9
 
 Re-run of 2026-12-07 after fixing the verifier: a host that answered 429 was marked dead for the rest of the run, so one rate-limit window turned every later lookup into a false NONE (Open Library answers Tufte and Postman when asked alone). The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows. Result: MATCH 114 · WEAK 12 · NONE 10 (Google Books and Semantic Scholar still 429). A later run then crashed on a connect timeout, so the verifier now treats a network failure as a dead host too. The run after both fixes measured MATCH 112 · WEAK 14 · NONE 10; Stroud now matches Open Library as Natalie Jomini Stroud, and the counts move with source availability.
 
+Hand check of the 14 WEAK rows against Crossref, Open Library and arXiv (2026-12-07), while Google Books and Semantic Scholar stayed 429: 12 are correct entries whose index record only matched partially (Russell/Norvig, Norman, Aggarwal, Harper/Konstan and Sutton/Barto are the same works in later editions; LightGCN is He et al. 2020 at Crossref; Kleinberg/Mullainathan/Raghavan is arXiv 1609.05807; the deep-RL-at-the-precipice paper is arXiv 2108.13264; SNIPS appears in the NeurIPS 2015 index; Saveski's author list matches exactly; Stroud is exact; COPPA resolves at Cornell's US Code page, HTTP 200). Two were real errors, fixed below (Dodge, Caplan).
+
 Hand check of the 10 NONE rows against publisher or canonical pages (2026-12-07): Suchman, *Human–Machine Reconfigurations* (Cambridge UP, doi 10.1017/CBO9780511808418); Grudin, *From Tool to Partner* (Springer, doi 10.1007/978-3-031-02218-0); Costanza-Chock, *Design Justice* (MIT Press, 9780262043458); Shneiderman, *Human-Centered AI* (Oxford UP, doi 10.1093/oso/9780192845290.001.0001); Williams and Bizup, *Style*, 12th ed. (Pearson, 9780134080413); Stroud, *Niche News* (Oxford UP, 2011), whose author is Natalie Jomini Stroud, corrected from Talia in `readings.md` and Unit 7; Brignull, *Deceptive Patterns* (deceptive.design); C2PA; and the two Supreme Court cases, the last three already in the tables above. All ten now have an index record or a canonical hand check.
 
 Errors the loop caught and fixed:
@@ -131,6 +133,8 @@ Errors the loop caught and fixed:
 | Wired "AI judge" (Unit 3, readings) | Attributed to Oscar Schwartz on Oregon; the real article is Eric Niiler on Estonia | Corrected author, title, and country in both places |
 | Nandy et al. (Unit 6) | Title and venue did not resolve; the verified paper is the FAccT 2022 recommender study | Corrected to "Achieving Fairness via Post-Processing in Web-Scale Recommender Systems" (FAccT 2022) |
 | *Niche News* (Unit 7, readings) | Author given as Talia Stroud | Corrected to Natalie Jomini Stroud |
+| Dodge et al. (Unit 4, readings) | Author list (Penney, Hilderbrand, Anderson, Burnett) and title ("…Impact Justification") did not match the IUI 2019 record | Corrected to Dodge, Liao, Zhang, Bellamy, Dugan, "…Impact Fairness Judgment" (Crossref) |
+| Caplan (Unit 8, readings) | Title "Content or Context Moderation: Artifact of a System" is not the report's title | Corrected to "Content or Context Moderation? Artisanal, Community-Reliant, and Industrial Approaches" (Data & Society, 2018) |
 
 Official documents, checked by URL (all resolve):
 
@@ -140,7 +144,7 @@ Official documents, checked by URL (all resolve):
 | Digital Services Act (Reg. 2022/2065) | `https://eur-lex.europa.eu/eli/reg/2022/2065/oj` HTTP 200 |
 | AI Act (Reg. 2024/1689) | `https://eur-lex.europa.eu/eli/reg/2024/1689/oj` HTTP 200 |
 | ACM Code of Ethics (2018) | `https://www.acm.org/code-of-ethics`, §1–§4 read |
-| COPPA rule | `https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa` |
+| COPPA rule | FTC page answers bots with 403; the statute resolves at `https://www.law.cornell.edu/uscode/text/15/6501` HTTP 200 |
 | C2PA specifications | `https://c2pa.org/specifications/` HTTP 200 |
 | *Moody v. NetChoice* | 603 U.S. 707 (2024), slip op. 22-277 |
 | *Murthy v. Missouri* | 603 U.S. 43 (2024), slip op. 23-411 |

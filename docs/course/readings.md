@@ -121,7 +121,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Jonathan Herlocker, Joseph Konstan, John Riedl, "Explaining Collaborative Filtering Recommendations" (CSCW 2000). Early evidence on what explanations do and do not change.
 - Mike Ananny, Kate Crawford, "Seeing Without Knowing: Limitations of the Transparency Ideal" (*New Media & Society*, 2018). Transparency is not scrutability.
 - Sandra Wachter, Brent Mittelstadt, Chris Russell, "Counterfactual Explanations Without Opening the Black Box" (*Harvard Journal of Law & Technology*, 2018). The actionable form.
-- Jonathan Dodge, Sean Penney, Claudia Hilderbrand, Andrew Anderson, Margaret Burnett, "Explaining Models: An Empirical Study of How Explanations Impact Justification" (IUI 2019). Evidence that explanations can mislead.
+- Jonathan Dodge, Q. Vera Liao, Yunfeng Zhang, Rachel K. E. Bellamy, Casey Dugan, "Explaining Models: An Empirical Study of How Explanations Impact Fairness Judgment" (IUI 2019). Evidence that explanations can mislead.
 
 **Audits and law**
 
@@ -206,7 +206,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Arvind Narayanan, Sayash Kapoor, *AI Snake Oil* (2024), the generative-AI chapters. What the technology can and cannot do.
 - C2PA, *Content Credentials* specification (v1.x–2.x), the overview. Provenance as a signed manifest; tamper-evident, not tamper-proof.
 - European Union, AI Act, Article 50. Transparency duties for AI-generated content and deepfakes (recommender disclosures are DSA Article 27).
-- Robyn Caplan, "Content or Context Moderation: Artifact of a System" (Data & Society, 2018). The moderation labor model.
+- Robyn Caplan, "Content or Context Moderation? Artisanal, Community-Reliant, and Industrial Approaches" (Data & Society, 2018). The moderation labor model.
 - Renée DiResta, *Invisible Rulers* (2024). The synthetic-influence ecosystem.
 - Kate Starbird, "Examining the Alternative Media Ecosystem" (also in Unit 6) for the methodology of reading a pool.
 
