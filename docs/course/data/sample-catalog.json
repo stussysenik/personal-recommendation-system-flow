@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "description": "20-item sample catalog for the Algorithms of Attention studios. Mixed media; text fields support TF-IDF, genres support content similarity, and ids join to interactions.json.",
+  "items": [
+    { "id": "i01", "title": "Arrival", "creator": "Denis Villeneuve", "year": 2016, "kind": "film", "genres": ["science fiction", "drama"], "description": "A linguist learns an alien language and finds that language reshapes her experience of time." },
+    { "id": "i02", "title": "Blade Runner 2049", "creator": "Denis Villeneuve", "year": 2017, "kind": "film", "genres": ["science fiction", "noir"], "description": "A replicant blade runner uncovers a secret that questions what memory and identity mean." },
+    { "id": "i03", "title": "Ex Machina", "creator": "Alex Garland", "year": 2014, "kind": "film", "genres": ["science fiction", "thriller"], "description": "A programmer is invited to test an android and becomes entangled in her manipulation and his own." },
+    { "id": "i04", "title": "The Matrix", "creator": "Lana and Lilly Wachowski", "year": 1999, "kind": "film", "genres": ["science fiction", "action"], "description": "A hacker discovers that reality is a simulation and must choose between comfort and freedom." },
+    { "id": "i05", "title": "Spirited Away", "creator": "Hayao Miyazaki", "year": 2001, "kind": "film", "genres": ["animation", "fantasy"], "description": "A girl enters a spirit world bathhouse, works to free her parents, and grows in courage." },
+    { "id": "i06", "title": "Everything Everywhere All at Once", "creator": "Daniel Kwan and Daniel Scheinert", "year": 2022, "kind": "film", "genres": ["science fiction", "comedy", "drama"], "description": "A laundromat owner fights across the multiverse and reconciles with her family." },
+    { "id": "i07", "title": "Moneyball", "creator": "Bennett Miller", "year": 2011, "kind": "film", "genres": ["drama", "sport"], "description": "A baseball manager bets on statistical evaluation against the scouts' intuition." },
+    { "id": "i08", "title": "Designing Data-Intensive Applications", "creator": "Martin Kleppmann", "year": 2017, "kind": "book", "genres": ["engineering", "systems"], "description": "How distributed systems store, replicate, and process data, and why reliability is hard." },
+    { "id": "i09", "title": "Thinking, Fast and Slow", "creator": "Daniel Kahneman", "year": 2011, "kind": "book", "genres": ["psychology", "decision making"], "description": "Two modes of thought, the heuristics that guide judgment, and the biases that follow." },
+    { "id": "i10", "title": "The Design of Everyday Things", "creator": "Don Norman", "year": 2013, "kind": "book", "genres": ["design", "psychology"], "description": "Affordances, signifiers, feedback, and human error as the mirror of bad design." },
+    { "id": "i11", "title": "Weapons of Math Destruction", "creator": "Cathy O'Neil", "year": 2016, "kind": "book", "genres": ["ethics", "technology"], "description": "Opaque scoring models shape opportunity and amplify inequality when nobody audits them." },
+    { "id": "i12", "title": "Algorithms of Oppression", "creator": "Safiya Umoja Noble", "year": 2018, "kind": "book", "genres": ["ethics", "technology", "race and gender"], "description": "Search engines rank according to commercial interests and reproduce race and gender stereotypes." },
+    { "id": "i13", "title": "Bit by Bit", "creator": "Matthew J. Salganik", "year": 2018, "kind": "book", "genres": ["research methods", "ethics"], "description": "Doing social research with digital data: experiments, big data, and their ethical costs." },
+    { "id": "i14", "title": "Blonde", "creator": "Frank Ocean", "year": 2016, "kind": "album", "genres": ["R&B", "alternative"], "description": "Sparse, memory-soaked songs about love, loss, and growing up." },
+    { "id": "i15", "title": "In Rainbows", "creator": "Radiohead", "year": 2007, "kind": "album", "genres": ["art rock", "electronic"], "description": "Warm electronic rock released pay-what-you-want, an early experiment in distribution." },
+    { "id": "i16", "title": "Discovery", "creator": "Daft Punk", "year": 2001, "kind": "album", "genres": ["house", "disco", "electronic"], "description": "Filtered disco-house that treats the dance floor as a machine for joy." },
+    { "id": "i17", "title": "To Pimp a Butterfly", "creator": "Kendrick Lamar", "year": 2015, "kind": "album", "genres": ["hip hop", "jazz"], "description": "Jazz-inflected rap about fame, race, self-hatred, and love." },
+    { "id": "i18", "title": "Hard Fork", "creator": "Kevin Roose and Casey Newton", "year": 2020, "kind": "podcast", "genres": ["technology", "news"], "description": "Weekly tech news and skeptical interviews about the companies shaping them." },
+    { "id": "i19", "title": "99% Invisible", "creator": "Roman Mars", "year": 2010, "kind": "podcast", "genres": ["design", "architecture"], "description": "Short stories about the invisible design of everyday things and built environments." },
+    { "id": "i20", "title": "The Ezra Klein Show", "creator": "Ezra Klein", "year": 2018, "kind": "podcast", "genres": ["policy", "interviews"], "description": "Long-form conversations about policy, media, and how institutions actually work." }
+  ]
+}

@@ -89,3 +89,10 @@
 - Verified: PBM/cascade/DBN definitions, the IPS worked example (5 and 1.0), the IPS proof and ESS, the Beta update (0.308), the DP definition and mechanisms, and the core references.
 - Errors caught: an unsourced "skip within 20 seconds" threshold (softened to early skips) and "2023 European Commission audits" (the Commission does not audit; DSA audits are independent and began in 2024) rewritten as DSA transparency reports and Commission proceedings.
 - Evidence: scorecard Round 4 Unit 2 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 3 verification round
+
+- Verified: item-item example (0.816/0.5/0.816, score 1.316), MF/ALS/implicit-ALS and the Gram trick, the BPR worked step (0.475), Eckart-Young, log-Q, LambdaRank, and the Netflix Prize dataset facts.
+- Fixed: P3.2 was underspecified (no initial biases, so no unique answer); it now gives b_u = 1.5, b_i = 1 and says "simultaneous step".
+- Fixed: Studio 3 pointed at `site/course/data/sample-catalog.json` and an interaction log that did not exist anywhere. Added `docs/course/data/sample-catalog.json` (20 items) and `interactions.json` (50 events, 10 users, per-user time order) and made `scripts/build-course.mjs` copy them to the site.
+- Evidence: data check OK (20 items, 50 events, 20/20 items rated); `node scripts/verify-curriculum.mjs` OK; `site/course/data/` now ships both files.

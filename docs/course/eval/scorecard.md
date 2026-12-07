@@ -171,8 +171,22 @@ Unit 2 · Signals and Feedback:
 | Spotify "skips especially within the first 20 seconds" | No source for the threshold exists in the course | **Unsourced number, softened to "early skips"** |
 | TikTok "2023 European Commission audits" | The Commission does not audit; DSA audits are independent and began in 2024 | **Reworded to DSA transparency reports and Commission proceedings** |
 | Problem sets P2.1–P2.3, P2.6 | Recomputed: IPS 0.6 vs 0.25; ESS ≈ 625 of 800; cascade decay; posterior 0.308 | Solvable and correct |
+Unit 3 · The Shape of Personalization:
+
+| Claim | Check | Result |
+|---|---|---|
+| Item-item worked example | Recomputed cosines 0.816 / 0.5 / 0.816; score 1.316 | Correct |
+| MF, ALS, implicit ALS, Gram trick | Derived each update; matches Hu–Koren–Volinsky 2008 | Correct |
+| BPR loss and worked step | Recomputed σ(0.5) = 0.622, loss 0.475, gradient scale 0.378 | Correct |
+| Eckart–Young, sampled-softmax log-Q, LambdaRank | Standard results, stated correctly | Correct |
+| Netflix Prize facts (100M ratings, 480k users, 17,770 movies, $1M, 10%) | Known published dataset values | Correct |
+| P3.2 | Initial biases never given, so the SGD step had no unique answer | **Added `b_u = 1.5`, `b_i = 1`, and "simultaneous step"** |
+| Studio data files | `site/course/data/` did not exist anywhere in the repo | **Created `docs/course/data/sample-catalog.json` (20 items) and `interactions.json` (50 events, 10 users, temporal order) and made the builder copy them** |
+| P3.7 NDCG | Recomputed: DCG 3.931, ideal 4.762, NDCG@4 = 0.825 | Solvable |
 
 ## Open gaps (the next rounds)
+
+
 
 | Gap | Why it is still open | Next probe |
 |---|---|---|

@@ -322,12 +322,12 @@ What they do not change: the need for evaluation, the position bias in the logs,
 
 ## Studio 3 · Rule chain + scoring notebook
 
-**Brief.** Build a small recommender over the course's 20-item sample catalog (in `site/course/data/sample-catalog.json` once the site is built), with two scorers, and defend one recommendation.
+**Brief.** Build a small recommender over the course's 20-item sample catalog (`site/course/data/sample-catalog.json`; source `docs/course/data/sample-catalog.json`), with two scorers, and defend one recommendation.
 
 **Constraints.**
 
 - One content-based scorer (TF-IDF or embedding cosine).
-- One collaborative scorer (item-item or MF trained on the provided interaction log).
+- One collaborative scorer (item-item or MF trained on the provided interaction log, `site/course/data/interactions.json`).
 - A combined ranker with one weight you can change.
 - Precision@5 and NDCG@5 on a temporal split, with a popularity baseline.
 - A one-paragraph explanation of one recommendation, in the user's terms, that cites the signals.
@@ -344,7 +344,7 @@ What they do not change: the need for evaluation, the position bias in the logs,
 
 **P3.1 (Item-item, compute).** For the matrix in §3.3, compute `sim(1,2)`, `sim(1,3)`, `sim(2,3)` with cosine, then score `i1` for a user who liked `i2` and `i3`.
 
-**P3.2 (MF, compute).** One observed rating `r = 5`, prediction `x·y + b_u + b_i = 3.5`, `η = 0.05`, `λ = 0.1`, `x = [0.5, 1]`, `y = [1, 0.5]`. Do one SGD step for `x`, `y`, `b_u`, `b_i`.
+**P3.2 (MF, compute).** One observed rating `r = 5`, prediction `x·y + b_u + b_i = 3.5`, with `x = [0.5, 1]`, `y = [1, 0.5]`, `b_u = 1.5`, `b_i = 1`, `η = 0.05`, `λ = 0.1`. Do one simultaneous SGD step (compute the error first, then update `x`, `y`, `b_u`, `b_i` from the old values).
 
 **P3.3 (ALS, derive).** Starting from the implicit-feedback objective, derive `x_u = (YᵀC^uY + λI)⁻¹YᵀC^up_u`. Then show the Gram trick.
 

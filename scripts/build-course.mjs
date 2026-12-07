@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders docs/course markdown into static pages under site/course.
 // Zero dependencies by design; see docs/course/README.md.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -346,5 +346,10 @@ for (const doc of DOCS) {
     }),
   );
   written++;
+}
+// Course data (sample catalog, interaction log) ships with the site so the
+// studio briefs can point at a real file instead of a promise.
+if (existsSync(join(SRC, "data"))) {
+  cpSync(join(SRC, "data"), join(OUT, "data"), { recursive: true });
 }
 console.log(`built ${written} course pages into site/course/`);
