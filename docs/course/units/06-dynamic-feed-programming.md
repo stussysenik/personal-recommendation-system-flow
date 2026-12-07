@@ -8,7 +8,7 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Refreshable feed |
 | Prerequisites | Units 3 and 5; `foundations.md` §10 |
-| Assessment | Studio 6, Problem Set 3 (first half) |
+| Assessment | Studio 6, Problem Set 3 (second half) |
 
 ## Overview
 

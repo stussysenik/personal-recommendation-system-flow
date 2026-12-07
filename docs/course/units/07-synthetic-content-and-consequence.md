@@ -8,7 +8,7 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Pool simulation + consequence memo |
 | Prerequisites | Units 1–6 |
-| Assessment | Studio 7, Problem Set 3 (second half) |
+| Assessment | Studio 7, Problem Set 4 (first half) |
 
 ## Overview
 

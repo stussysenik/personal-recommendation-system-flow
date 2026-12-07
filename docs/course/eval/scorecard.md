@@ -325,6 +325,16 @@ Instructors:
 | Data pointer | `site/course/data/` exists after the build (copied from `docs/course/data/`) | Correct |
 | Lecture prep, variants, AI and human-subjects policy | Consistent with `syllabus.md` and the unit pages | Correct |
 
+Syllabus:
+
+| Claim | Check | Result |
+|---|---|---|
+| Format, workload, materials, license | Consistent with `instructors.md` and the readings | Correct |
+| CLO-1–10 | Each maps to a unit strand | Correct |
+| Assessment weights | 20 + 25 + 15 + 10 + 30 = 100 | Correct |
+| Schedule length | "Sixteen weeks, two weeks per unit" contradicted the table, which gives Units 7–8 one week each | **Corrected** |
+| Problem-set due dates | Syllabus said PS1–2 at week 9 and PS3–4 at week 14; instructors has PS1 due week 4, and the unit rows split PS1 over U1–2 and PS3 over U6–7 | **Normalized to the stated rule (two units per set): PS1 = U1–2 (wk 4), PS2 = U3–4 (wk 9), PS3 = U5–6 (wk 13), PS4 = U7–8 (wk 15); U3, U6, U7 rows corrected** |
+
 ## Open gaps (the next rounds)
 
 

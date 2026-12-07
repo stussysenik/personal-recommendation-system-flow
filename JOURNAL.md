@@ -174,3 +174,10 @@
 - Verified: the 90-minute lecture shape sums to 90; every unit has exactly five "Seminar discussion" openers (counted mechanically); the data pointer resolves after the build; the variants match the syllabus and the eight-studio structure.
 - Fixed: the weekly-rhythm heading said two weeks per unit for all eight, but the syllabus gives Units 7-8 one week each and puts the midterm in week 9.
 - Evidence: scorecard Round 4 Instructors table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Syllabus verification round
+
+- Verified: format/workload/materials, CLO-1–10, assessment weights (20+25+15+10+30 = 100), and the midterm/finals anchors.
+- Fixed: "two weeks per unit" is false for Units 7-8, which get one week each.
+- Fixed: problem-set due dates disagreed across syllabus, instructors and unit pages. Normalized to the stated rule "two units per set": PS1 = U1-2 (wk 4), PS2 = U3-4 (wk 9), PS3 = U5-6 (wk 13), PS4 = U7-8 (wk 15); the U3, U6 and U7 assessment rows now match.
+- Evidence: scorecard Round 4 Syllabus table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

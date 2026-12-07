@@ -8,7 +8,7 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Rule chain + scoring notebook |
 | Prerequisites | Unit 2; `foundations.md` §3–5, §7 |
-| Assessment | Studio 3, Problem Set 1 (with Unit 2) |
+| Assessment | Studio 3, Problem Set 2 (first half) |
 
 ## Overview
 

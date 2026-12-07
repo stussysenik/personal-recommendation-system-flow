@@ -61,21 +61,21 @@ By the end of the course a student can:
 
 ## Schedule
 
-Sixteen weeks, two weeks per unit. The midterm sits after Unit 4; the final
-project defense is in finals week. A 10-week quarter pacing is in
+Sixteen weeks: Units 1–6 run two weeks each and Units 7–8 one week each. The
+midterm sits after Unit 4; the final project defense is in finals week. A 10-week quarter pacing is in
 `instructors.md`.
 
 | Week | Unit | Seminar focus | Studio | Due |
 |---|---|---|---|---|
 | 1–2 | 1 Attention as interface | The feed as designed object; attention economics; presentation effects | Feed teardown | Studio 1 |
-| 3–4 | 2 Signals and feedback | Explicit and implicit feedback; click models; position bias; consent | Signal inventory + event schema | Studio 2 |
+| 3–4 | 2 Signals and feedback | Explicit and implicit feedback; click models; position bias; consent | Signal inventory + event schema | Studio 2, PS 1 |
 | 5–6 | 3 The shape of personalization | Content-based, collaborative, matrix factorization, two-tower retrieval, ranking losses | Rule chain + scoring notebook | Studio 3 |
 | 7–8 | 4 Control surfaces | Gulfs, direct manipulation, explanations, scrutability, sensitivity | Parameter lab | Studio 4 |
-| 9 | Midterm | Feed critique | Critique lab | Problem Set 1–2, midterm |
+| 9 | Midterm | Feed critique | Critique lab | Problem Set 2, midterm |
 | 10–11 | 5 Metrics and meaning | Offline metrics, A/B testing, counterfactual evaluation, Goodhart, welfare | Metric audit | Studio 5 |
-| 12–13 | 6 Dynamic feed programming | State, slates, MMR, bandits, RL, off-policy evaluation, serving | Refreshable feed | Studio 6 |
-| 14 | 7 Synthetic content and consequence | Content pools, generative media, provenance, amplification, audit evidence | Pool simulation + consequence memo | Studio 7, Problem Set 3–4 |
-| 15 | 8 Agency, ethics, and attention | Normative frameworks, governance, manipulation, professional ethics | Design position + defense | Studio 8 |
+| 12–13 | 6 Dynamic feed programming | State, slates, MMR, bandits, RL, off-policy evaluation, serving | Refreshable feed | Studio 6, PS 3 |
+| 14 | 7 Synthetic content and consequence | Content pools, generative media, provenance, amplification, audit evidence | Pool simulation + consequence memo | Studio 7 |
+| 15 | 8 Agency, ethics, and attention | Normative frameworks, governance, manipulation, professional ethics | Design position + defense | Studio 8, PS 4 |
 | 16 / finals | Project | Open studio and critiques | Final defense | Final project |
 
 ## Assessment
