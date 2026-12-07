@@ -191,7 +191,7 @@ The Laplace mechanism adds `Lap(Δ/ε)` noise for sensitivity `Δ`. DP-SGD clips
 
 **Public record.** Spotify's engineering blog describes collaborative filtering and NLP over playlists, word2vec-style embedding of tracks, and deep models for podcast and music recommendation. Subscribers can inspect a "taste profile" from the privacy settings.
 
-**Signals.** Streams, completion, skips (especially within the first 20 seconds), saves, playlist adds, repeats, follows, time of day.
+**Signals.** Streams, completion, skips (early skips are the loudest), saves, playlist adds, repeats, follows, time of day.
 
 **Design lesson.** A skip is ambiguous: the wrong song or the right song at the wrong moment. Contextual signals (time, device, activity) carry much of the meaning. The interface offers a small number of high-intent actions (save, add to playlist) that are worth more than many low-intent ones.
 
@@ -201,7 +201,7 @@ The Laplace mechanism adds `Lap(Δ/ε)` noise for sensitivity `Δ`. DP-SGD clips
 
 **What it is.** Short vertical video with a For You page.
 
-**Public record.** TikTok's own statements describe signals including likes, comments, shares, follows, watch completion, replays, skips, and device/language context. The 2022–2024 DSA transparency materials and the 2023 European Commission audits add regulator-visible claims.
+**Public record.** TikTok's own statements describe signals including likes, comments, shares, follows, watch completion, replays, skips, and device/language context. DSA transparency reports and the European Commission's proceedings under the DSA add regulator-visible claims.
 
 **Signals.** Completion and rewatch are stronger than clicks, because the unit is short and the cost of a skip is low.
 

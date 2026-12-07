@@ -158,6 +158,20 @@ Unit 1 · Attention as Interface:
 
 Propagated fix: the same 2023 claim appeared in `units/04-control-surfaces.md` Case 4.3 and was corrected there; Unit 4's other claims are not yet verified.
 
+Unit 2 · Signals and Feedback:
+
+| Claim | Check | Result |
+|---|---|---|
+| PBM, cascade, DBN definitions | Recomputed cascade with `r = 0.5`: 0.5, 0.25, 0.125; matches Craswell 2008 and Chapelle & Zhang 2009 | Correct |
+| IPS worked example | Recomputed: `1/0.2 = 5`; `(20/100)/0.2 = 1.0` | Correct |
+| IPS proof, variance, ESS | Recomputed the expectation identity and `(Σw)²/Σw²` | Correct |
+| Beta–Bernoulli update | Recomputed: `Beta(2,8)` → two saves, one skip → `Beta(4,9)`, mean 0.308 | Correct |
+| Differential privacy, Laplace, DP-SGD | Standard definitions | Correct |
+| Core references (Joachims 2005, Craswell 2008, Chapelle 2009, Nissenbaum 2009, Barocas & Selbst 2016, Narayanan & Shmatikov 2008, Linden 2003) | Bibliographic records and known venues | Correct |
+| Spotify "skips especially within the first 20 seconds" | No source for the threshold exists in the course | **Unsourced number, softened to "early skips"** |
+| TikTok "2023 European Commission audits" | The Commission does not audit; DSA audits are independent and began in 2024 | **Reworded to DSA transparency reports and Commission proceedings** |
+| Problem sets P2.1–P2.3, P2.6 | Recomputed: IPS 0.6 vs 0.25; ESS ≈ 625 of 800; cascade decay; posterior 0.308 | Solvable and correct |
+
 ## Open gaps (the next rounds)
 
 | Gap | Why it is still open | Next probe |

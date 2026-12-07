@@ -82,3 +82,10 @@
 - Error caught: Instagram's Following/For You tabs were dated 2023; TechCrunch 2022-03-23 shows chronological Following and Favorites launched March 2022, and "For you" is the later Home header label. The same claim in `units/04-control-surfaces.md` Case 4.3 was corrected too.
 - Also fixed: an "unknown" that was actually documented (whether Following is ranked) was replaced with a real unknown (Home-feed weights).
 - Evidence: all Unit 1 formulas and examples recomputed correct (PBM, 1.285 vs 1.192, 8% vs 55%); scorecard Round 4 records the per-claim table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 2 verification round
+
+- Context: same per-unit pass; Unit 2 is the click-model and privacy unit, so its formulas and its signal claims both matter.
+- Verified: PBM/cascade/DBN definitions, the IPS worked example (5 and 1.0), the IPS proof and ESS, the Beta update (0.308), the DP definition and mechanisms, and the core references.
+- Errors caught: an unsourced "skip within 20 seconds" threshold (softened to early skips) and "2023 European Commission audits" (the Commission does not audit; DSA audits are independent and began in 2024) rewritten as DSA transparency reports and Commission proceedings.
+- Evidence: scorecard Round 4 Unit 2 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

@@ -104,12 +104,12 @@ P(c_p = 1) = e_p · r_{i_p} · P(examine p)</code></pre>
 <h3 id="case-21-spotify-streams-skips-saves-playlists">Case 2.1 · Spotify: streams, skips, saves, playlists</h3>
 <p><strong>What it is.</strong> Music and podcasts, with several recommender surfaces (home, radio, Discover Weekly, autoplay).</p>
 <p><strong>Public record.</strong> Spotify's engineering blog describes collaborative filtering and NLP over playlists, word2vec-style embedding of tracks, and deep models for podcast and music recommendation. Subscribers can inspect a "taste profile" from the privacy settings.</p>
-<p><strong>Signals.</strong> Streams, completion, skips (especially within the first 20 seconds), saves, playlist adds, repeats, follows, time of day.</p>
+<p><strong>Signals.</strong> Streams, completion, skips (early skips are the loudest), saves, playlist adds, repeats, follows, time of day.</p>
 <p><strong>Design lesson.</strong> A skip is ambiguous: the wrong song or the right song at the wrong moment. Contextual signals (time, device, activity) carry much of the meaning. The interface offers a small number of high-intent actions (save, add to playlist) that are worth more than many low-intent ones.</p>
 <p><strong>What we do not know.</strong> The current model, the weights, and how much the taste-profile view reflects the production model. Treat the blog as a description of a moment.</p>
 <h3 id="case-22-tiktok-the-completion-loop">Case 2.2 · TikTok: the completion loop</h3>
 <p><strong>What it is.</strong> Short vertical video with a For You page.</p>
-<p><strong>Public record.</strong> TikTok's own statements describe signals including likes, comments, shares, follows, watch completion, replays, skips, and device/language context. The 2022–2024 DSA transparency materials and the 2023 European Commission audits add regulator-visible claims.</p>
+<p><strong>Public record.</strong> TikTok's own statements describe signals including likes, comments, shares, follows, watch completion, replays, skips, and device/language context. DSA transparency reports and the European Commission's proceedings under the DSA add regulator-visible claims.</p>
 <p><strong>Signals.</strong> Completion and rewatch are stronger than clicks, because the unit is short and the cost of a skip is low.</p>
 <p><strong>Design lesson.</strong> The feedback loop is tight: every swipe is a label, and the interface makes the label nearly free. The system's data advantage is the density of the loop, not a single model.</p>
 <p><strong>What we do not know.</strong> Weights, training data, the effect of the "not interested" control. The company's descriptions are corporate statements; independent audits are limited by black-box access.</p>
