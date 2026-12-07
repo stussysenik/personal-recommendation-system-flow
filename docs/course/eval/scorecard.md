@@ -281,6 +281,15 @@ Readings:
 | *Style* (12th ed.) | The 12th edition has two authors (Williams and Bizup) | **Added Joseph Bizup** |
 | AI Act Article 50 entry | Attributed recommender disclosures to it (DSA Article 27 owns those) | **Reworded, with the DSA pointer** |
 
+Casebook:
+
+| Claim | Check | Result |
+|---|---|---|
+| Netflix Prize facts (100M ratings, 480k users, 17,770 movies, $1M, 10%) | Known dataset values; BellKor's Pragmatic Chaos; dataset withdrawn after the 2009 attack; second contest cancelled after an FTC inquiry | Correct |
+| YouTube 2016, Facebook MSI, Twitter release, Amazon 2003, Discover Weekly 2015 | Match the papers, announcements, and repo | Correct |
+| Case 5 TikTok | "not interested" called the only explicit brake; hide, block, report, and topic controls also exist | **Reworded to "main explicit brake"** |
+| Case 10 Google antitrust | "Remedies phase followed… appeals were expected"; the Final Judgment was entered 2025-12-05 and argument is set for 2027-01-28 | **Updated** |
+
 ## Open gaps (the next rounds)
 
 

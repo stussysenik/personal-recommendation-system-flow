@@ -148,3 +148,10 @@
 - Fixed: "Jeff Ullman" → Jeffrey Ullman; the 12th edition of Style is by Williams and Bizup.
 - Fixed: the AI Act Article 50 entry attributed recommender disclosures to the AI Act; they are DSA Article 27.
 - Evidence: scorecard Round 4 Readings table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Casebook verification round
+
+- Verified: the Netflix Prize facts, the YouTube 2016 paper, the Facebook MSI timeline, the Twitter release, the Amazon 2003 authors, Discover Weekly's 2015 launch, and the two conflicting YouTube audits.
+- Fixed: Case 10 repeated the stale Google remedies status; it now records the 2025-12-05 Final Judgment and the 2027-01-28 D.C. Circuit argument.
+- Fixed: Case 5 called "not interested" TikTok's only explicit brake; hide, block, report, and topic controls also exist, so it is the main one.
+- Evidence: scorecard Round 4 Casebook table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

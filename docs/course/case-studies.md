@@ -139,7 +139,7 @@ millions of videos -> candidate generation (hundreds) -> ranking (tens) -> top p
 **Three lenses.**
 
 - *Technical:* the loop's density, not a single model, is the data advantage. Completion and rewatch are strong labels because the unit is short.
-- *HCI:* the interface makes the label nearly free. That is good feedback design and an efficient extraction of attention. The "not interested" control is the only explicit brake.
+- *HCI:* the interface makes the label nearly free. That is good feedback design and an efficient extraction of attention. The "not interested" control is the main explicit brake, alongside hide, block, and report.
 - *Social/ethical:* a system that can model a person's state minute by minute raises the manipulation question (Unit 8) more sharply than a weekly playlist does. The regulator's problem is that the evidence is inside a black box.
 
 **Design lesson.** Feedback cost determines learning speed. Reducing the cost of a signal is a product decision with an ethical shadow.
@@ -242,7 +242,7 @@ millions of videos -> candidate generation (hundreds) -> ranking (tens) -> top p
 
 **What it is.** A U.S. Department of Justice case about default distribution agreements, not about the ranking algorithm.
 
-**Documented.** In 2024 the district court found Google liable for maintaining a monopoly in general search services. The remedies phase followed in 2025, with data sharing and contract restrictions under discussion. Appeals were expected. The record includes payments for default placement and evidence about quality.
+**Documented.** In 2024 the district court found Google liable for maintaining a monopoly in general search services. A Final Judgment in December 2025 ordered data sharing and limits on distribution deals, without a Chrome sale or a ban on default payments; Google appealed, and the D.C. Circuit has argument scheduled for January 2027. The record includes payments for default placement and evidence about quality.
 
 **Mechanism.** Defaults as the most powerful control; scale as a data and quality advantage; the auction and revenue-sharing deals.
 
