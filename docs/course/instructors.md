@@ -40,6 +40,19 @@ Used in every unit:
 
 Write the claim of the lecture on the board at the start and leave it there. The students should be able to say what the lecture was arguing.
 
+## Teaching this for the first time
+
+The shortest path that is still the course:
+
+1. **Teach Units 1–2 first, then Problem Set 1.** Unit 1 (`units/01-attention-as-interface.md`) sets the frame: attention is the interface. Unit 2 (`units/02-signals-and-feedback.md`) gives the loop that every later unit reuses. Doing PS1 after both, not after each, shows students that the ideas compose.
+2. **Read before you teach:** `syllabus.md`, `voice.md`, `foundations.md`, then the two unit pages. `voice.md` is short and it is what keeps the class discussing rather than listening.
+3. **Do PS1 yourself, all six problems**, before the week you assign it. `solutions.md` is a model answer, not a key: several problems have more than one good answer and the set rewards the argument.
+4. **Pick one case for the first two weeks** from `case-studies.md` and carry it through both units. The same product read twice with different lenses is the habit the course builds.
+5. **One studio, not three.** The first studio should be Studio 1, the feed teardown in `projects.md`: annotate a feed the students already use. They need to see a full loop (question, data, finding, caveat) before the open-ended work starts.
+6. **Assign readings in tiers.** Two core readings per unit, one technical, one design or social. Ten pages read closely beat sixty skimmed.
+
+What not to do in the first run: do not lecture all eight units before the first problem set, do not assign every reading, and do not grade the studio on polish. The course is built so that units 7–8 land only after the earlier machinery exists.
+
 ## Planning the semester
 
 - Week 0: read `syllabus.md`, `voice.md`, `foundations.md`, and the unit you are teaching first.

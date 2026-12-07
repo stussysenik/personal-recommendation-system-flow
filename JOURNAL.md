@@ -231,3 +231,8 @@
 
 - Fixed: a connect timeout to Open Library crashed `scripts/verify-citations.mjs` with an uncaught exception; a network failure is now treated like a dead host (retry, then 60 s cooldown).
 - Evidence: the rerun exited 0 and regenerated `docs/course/eval/citations-report.md` → MATCH 112 · WEAK 14 · NONE 10; Stroud now matches Open Library after the author correction, and all 10 NONE rows are the hand-verified ones.
+
+## 2026-12-07 — First-run instructor brief
+
+- Added: `instructors.md` now has a "Teaching this for the first time" section: teach Units 1–2, then PS1; do PS1 yourself first; carry one case study across both units; start with Studio 1; assign readings in tiers.
+- Reason: the course has no cohort yet, so the next reader is whoever teaches it first; the brief is the one-page path.
