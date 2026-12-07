@@ -137,7 +137,7 @@ Entries: 136 unique works (170 citations, duplicates collapsed) · MATCH 112 · 
 | MATCH | Diane Tang et al., "Overlapping Experiment Infrastructure" (KDD 2010). | Tang, 2010 [Crossref] |
 | MATCH | Preetam Nandy, Cyrus DiCiccio, Divya Venugopalan, Heloise Logan, Kinjal Basu, Noureddine El Karoui, "Achieving Fairness via Post-Processing  | Nandy, 2022 [Crossref] |
 | MATCH | Sinan Aral, *The Hype Machine* (2020), for the business and social layers. | Sinan Aral, 2020 [OpenLibrary] |
-| MATCH | Brendan Nyhan et al., "Like-Changing Effects of Facebook's Algorithm" or the related 2023 *Science* papers, as a set. | Egebark, 2011 [Crossref] (entry says 2023) |
+| MATCH | Brendan Nyhan et al., "Like-minded sources on Facebook are prevalent but not polarizing" (*Nature*, 2023), or the related 2023 *Science* pap | Nyhan, 2023 [Crossref] |
 | MATCH | Solon Barocas, "Data Mining and the Discourse on Discrimination" (2014). | Berendt, 2012 [Crossref] (entry says 2014) |
 | MATCH | Robyn Caplan, "Content or Context Moderation" (Data & Society, 2018). | Caplan, 2018 [Crossref] |
 | MATCH | Neil Postman, *Amusing Ourselves to Death* (1985), ch. 1. | Neil Postman, 1985 [OpenLibrary] |
