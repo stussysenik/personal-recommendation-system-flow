@@ -155,3 +155,10 @@
 - Fixed: Case 10 repeated the stale Google remedies status; it now records the 2025-12-05 Final Judgment and the 2027-01-28 D.C. Circuit argument.
 - Fixed: Case 5 called "not interested" TikTok's only explicit brake; hide, block, report, and topic controls also exist, so it is the main one.
 - Evidence: scorecard Round 4 Casebook table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Exams verification round
+
+- Verified: B1 (1.779 vs 1.192), B2 (IPS 0.2/0.15/0.1/0.1, ESS ≈ 891), B5 (n ≈ 68k, 96% at 120k), B6 (2.0 / 0.8 / 2.78), B7 (arm 2 at 1.959), B8 (A = [0.5, 1.2, 2.5, 3.0], effective items 3.87) and the conceptual Part A items.
+- Fixed: B3 stated r̂ = 2.5 but its parameters gave 0.56; y is now [2.0, 1.5], so r̂ = 2.5 and one SGD step reaches 3.207.
+- Fixed: B4(c) asked Jaccard@2 exactly at the t = 0.5 tie; it now uses t = 0.4 (answer 1/3).
+- Evidence: scorecard Round 4 Exams table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

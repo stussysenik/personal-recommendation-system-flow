@@ -37,7 +37,7 @@ Show your work; partial credit for method.
 - (c) Which slot's naive rate is most misleading, and in which direction?
 - (d) Compute the effective sample size using weights `1/π` and explain what it says about slot 4.
 
-**B3 (matrix factorization, U3).** Observed rating `r = 4`, current prediction `r̂ = 2.5`, `x = [0.6, 0.8]`, `y = [0.5, 0.2]`, `b_u = 0.3`, `b_i = −0.2`, `η = 0.05`, `λ = 0`.
+**B3 (matrix factorization, U3).** Observed rating `r = 4`, current prediction `r̂ = 2.5`, `x = [0.6, 0.8]`, `y = [2.0, 1.5]`, `b_u = 0.3`, `b_i = −0.2`, `η = 0.05`, `λ = 0`.
 - (a) Compute the error `e = r − r̂`.
 - (b) Do one SGD update for `x`, `y`, `b_u`, `b_i`.
 - (c) Recompute the prediction. Did it move toward the target?
@@ -46,7 +46,7 @@ Show your work; partial credit for method.
 **B4 (sensitivity, U4).** Items `i1 = [1, 0]`, `i2 = [0, 1]`, `i3 = [0.7, 0.7]`, and `w = [t, 1 − t]`.
 - (a) Find all pairwise flip points.
 - (b) Give the order in each region.
-- (c) At `t = 0.5`, compute Jaccard@2 between the ranking at `t = 0.5` and at `t = 0.9`.
+- (c) At `t = 0.4`, compute Jaccard@2 between the ranking at `t = 0.4` and at `t = 0.9`.
 - (d) One sentence: does this slider control anything?
 
 ### Part C · Essay (20 points, 400–500 words)

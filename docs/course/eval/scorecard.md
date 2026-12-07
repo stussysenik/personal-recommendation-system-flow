@@ -290,6 +290,20 @@ Casebook:
 | Case 5 TikTok | "not interested" called the only explicit brake; hide, block, report, and topic controls also exist | **Reworded to "main explicit brake"** |
 | Case 10 Google antitrust | "Remedies phase followed… appeals were expected"; the Final Judgment was entered 2025-12-05 and argument is set for 2027-01-28 | **Updated** |
 
+Exams:
+
+| Claim | Check | Result |
+|---|---|---|
+| B1 | Recomputed: forward 1.779, reverse 1.192, gap 0.587 | Correct |
+| B2 | Naive 0.1/0.045/0.015/0.005; IPS 0.2/0.15/0.1/0.1; ESS ≈ 891 at 400 impressions per slot | Correct |
+| B3 | `r̂ = 2.5` contradicted the parameters: `x·y + b_u + b_i` = 0.56 with the old `y = [0.5, 0.2]` | **`y` changed to [2.0, 1.5] (now 2.5; one step gives 3.207)** |
+| B4 | (c) sat exactly on the t = 0.5 tie of i1 and i2, so the top-2 was undefined | **Moved to t = 0.4 (Jaccard@2 = 1/3)** |
+| B5 | n ≈ 68k per arm; 120k gives z = 3.75 and power ≈ 96% | Correct |
+| B6 | IPS 2.0, SNIPS 0.8, ESS 2.78 | Correct |
+| B7 | UCB1: arm 2 at 1.959 beats 1.439 and 0.846; Beta means 0.4/0.75/0.556 | Correct |
+| B8 | A = [0.5, 1.2, 2.5, 3.0]; exposure effective items 3.87 | Correct |
+| Part A, essays, grading notes | Conceptual items checked against the unit content; the final's FPR question is consistent with the base-rate material | Correct |
+
 ## Open gaps (the next rounds)
 
 
