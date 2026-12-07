@@ -58,7 +58,7 @@ Design and social science:
 
 - [R3-10] Jonathan Grudin, *From Tool to Partner: The Evolution of Human–Computer Interaction* (2017), ch. 1–2.
 - [R3-11] Taina Bucher, *If…Then*, ch. 1, for the "algorithm" as a socially constructed category.
-- [R3-12] Oscar Schwartz, "Can AI Be a Fair Judge in Court?" (*Wired*, 2019), as a caution on translating a model into a decision.
+- [R3-12] Eric Niiler, "Can AI Be a Fair Judge in Court? Estonia Thinks So" (*Wired*, 2019), as a caution on translating a model into a decision.
 
 Optional:
 

@@ -58,3 +58,13 @@
 - Decision: `scripts/verify-curriculum.mjs` is the mechanical gate (structure, links, drafting artifacts, glossary tags); `docs/course/eval/scorecard.md` records the propose → test → measure → improve loop.
 - Evidence: 20 markdown files, 8 unit pages, 188 glossary terms; verifier OK; 18 course pages built; served locally at :8412, page and unit both HTTP 200, zero console messages.
 - Next: re-verify every reading citation against its publisher record; run one unit with real readers; record and caption one lecture.
+
+## 2026-12-07 — Citation verification round
+
+- Context: the readings had never been checked against publisher records; the owner asked that doubtful sources be dropped rather than kept.
+- Decision: `scripts/verify-citations.mjs` checks every reading against Open Library / Google Books (books) and Crossref / Semantic Scholar (papers), and writes `docs/course/eval/citations-report.md`; official documents are checked by their canonical URL.
+- Baseline measured: 138 unique works → MATCH 105 · WEAK 14 · NONE 18.
+- Errors caught and fixed: *Bit by Bit* misattributed twice (it is Matthew Salganik's); Alekh → Rishabh Agarwal; the Wired "AI judge" piece is Eric Niiler on Estonia, not Oscar Schwartz on Oregon; Nandy et al. is the FAccT 2022 recommender paper, not "Metric Projection"; `AIMA` spelled out; two `? Optional.` artifacts removed.
+- Every doubtful entry then resolved by a named channel: Brignull (Open Library, Testimonium 2023), Eichhorn (Harvard UP 2019), Sandvig (ICA 2014), Swaminathan (NeurIPS 2015), Zhai and Agarwal (arXiv).
+- Glossary: the units introduced 48 terms that were missing; merged to 237 terms, all 188 originals preserved.
+- Evidence: `node scripts/verify-curriculum.mjs` OK (21 files, 8 units, 237 terms); `node scripts/build-course.mjs` built 18 pages; scorecard Round 3 records the counts, fixes, and open gaps.

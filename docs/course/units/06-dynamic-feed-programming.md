@@ -321,9 +321,9 @@ One page: describe a time a product you use seemed to "learn" from you. What sta
 ## Further reading
 
 - Shipra Agrawal and Navin Goyal, "Analysis of Thompson Sampling for the Multi-armed Bandit Problem" (COLT 2012).
-- Alekh Agarwal et al., "Deep Reinforcement Learning at the Edge of the Statistical Precipice" (NeurIPS 2021), for OPE reporting.
+- Rishabh Agarwal et al., "Deep Reinforcement Learning at the Edge of the Statistical Precipice" (NeurIPS 2021), for OPE reporting.
 - Martin Mladenov et al., "Demonstrating Principled Uncertainty Modeling for Recommender Ecosystems with RecSim NG" (RecSys 2020), for simulation environments.
-- Preetam Nandy et al., "Achieving Fairness via Metric Projection" (ICML 2022)? Optional.
+- Preetam Nandy, Cyrus DiCiccio, Divya Venugopalan, Heloise Logan, Kinjal Basu, Noureddine El Karoui, "Achieving Fairness via Post-Processing in Web-Scale Recommender Systems" (FAccT 2022).
 
 ## Terms introduced
 

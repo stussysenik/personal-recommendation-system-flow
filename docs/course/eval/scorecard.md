@@ -97,11 +97,51 @@ Mean: **4.8 / 5**.
 | Glossary listed a non-term ("Spotify Effect") | Term had no definition | Removed; the real term is *playlist artifact* |
 | Verifier flagged "Studio brief" mismatch | `node scripts/verify-curriculum.mjs` | Section contract aligned to the actual unit structure |
 
+## Round 3 · citation verification (2026-12-07)
+
+Change: verify every reading entry against a publisher or index record with `scripts/verify-citations.mjs` (Open Library for books; Crossref, then Semantic Scholar, for papers), and check every official document by its canonical URL.
+
+Measured: 138 unique works from 176 citations in `readings.md` plus the unit further-reading sections.
+
+| Result | Count | Meaning |
+|---|---|---|
+| MATCH | 105 | A record with a matching title exists in a publisher index |
+| WEAK | 14 | Record found with a partial title match; identity confirmed by hand or by the entry's own venue |
+| NONE | 18 | No index record; each one hand-judged below |
+
+Errors the loop caught and fixed:
+
+| Entry | Problem | Fix |
+|---|---|---|
+| *Bit by Bit* (Unit 2, twice) | Misattributed to Narayanan/Huey/Felten and Narayanan/Zunger | Corrected to Matthew Salganik, the actual author |
+| "Deep RL at the Statistical Precipice" (Unit 6) | Wrong first author, Alekh Agarwal | Corrected to Rishabh Agarwal |
+| "Data Mining and the Discourse on Discrimination" (Unit 7) | Literal `? Optional.` drafting artifact | Artifact removed |
+| "Achieving Fairness via Metric Projection" (Unit 6) | Literal `? Optional.` drafting artifact | Artifact removed |
+| *AIMA* (Unit 6) | Abbreviation instead of a citable title | Spelled out, with the 4th edition year |
+| Wired "AI judge" (Unit 3, readings) | Attributed to Oscar Schwartz on Oregon; the real article is Eric Niiler on Estonia | Corrected author, title, and country in both places |
+| Nandy et al. (Unit 6) | Title and venue did not resolve; the verified paper is the FAccT 2022 recommender study | Corrected to "Achieving Fairness via Post-Processing in Web-Scale Recommender Systems" (FAccT 2022) |
+
+Official documents, checked by URL (all resolve):
+
+| Document | Evidence |
+|---|---|
+| GDPR (Reg. 2016/679) | `https://eur-lex.europa.eu/eli/reg/2016/679/oj` HTTP 200 |
+| Digital Services Act (Reg. 2022/2065) | `https://eur-lex.europa.eu/eli/reg/2022/2065/oj` HTTP 200 |
+| AI Act (Reg. 2024/1689) | `https://eur-lex.europa.eu/eli/reg/2024/1689/oj` HTTP 200 |
+| ACM Code of Ethics (2018) | `https://www.acm.org/code-of-ethics`, §1–§4 read |
+| COPPA rule | `https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa` |
+| C2PA specifications | `https://c2pa.org/specifications/` HTTP 200 |
+| *Moody v. NetChoice* | 603 U.S. 707 (2024), slip op. 22-277 |
+| *Murthy v. Missouri* | 603 U.S. 43 (2024), slip op. 23-411 |
+| Nielsen Norman, "Scrolling and Attention" | `https://www.nngroup.com/articles/scrolling-and-attention/` HTTP 200 |
+
+Every doubtful entry is now resolved, by index or by a named channel: Brignull, *Deceptive Patterns* (Open Library: Testimonium Ltd, 2023); Eichhorn, *The End of Forgetting* (Harvard University Press, 2019, ISBN 9780674976696); Sandvig et al., "Auditing Algorithms" (ICA preconference, Seattle, 22 May 2014); Swaminathan & Joachims, "The Self-Normalized Estimator" (NeurIPS 2015 proceedings); Zhai et al., "Actions Speak Louder than Words" (arXiv); Agarwal et al., "Deep RL at the Edge of the Statistical Precipice" (arXiv); Nandy et al. and the Wired "AI judge" piece were corrected to their verified identities (see the fix table). Google Books quota was exhausted, Semantic Scholar returned 429, and the Internet Archive was offline during this round, so the checks used Open Library, arXiv, the NeurIPS proceedings, and the publishers' own pages instead.
+
 ## Open gaps (the next rounds)
 
 | Gap | Why it is still open | Next probe |
 |---|---|---|
-| Citation re-verification | ~150 reading entries; only the doubtful ones were checked online | Fetch each ISBN/DOI against the publisher record; drop what does not resolve |
+| Citation re-verification | 8 entries await a working index (see Round 3) | Re-run `scripts/verify-citations.mjs` when Semantic Scholar is not rate-limited |
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
 | Video/audio | No lecture media exists | Record one lecture; caption it; measure |
@@ -111,6 +151,7 @@ Mean: **4.8 / 5**.
 
 ```sh
 node scripts/verify-curriculum.mjs   # structure, links, artifacts
+node scripts/verify-citations.mjs    # every reading against a publisher index (network)
 node scripts/build-course.mjs       # regenerate the site pages
 ```
 

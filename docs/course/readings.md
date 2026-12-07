@@ -72,7 +72,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Arvind Narayanan, Vitaly Shmatikov, "Robust De-anonymization of Large Sparse Datasets" (IEEE S&P 2008). The Netflix Prize attack; read it next to the Prize case study.
 - Paul Ohm, "Broken Promises of Privacy: Responding to the Surprising Failure of Anonymization" (*UCLA Law Review*, 2010). The legal argument that follows the technical one.
 - Kate Crawford, danah boyd, "Critical Questions for Big Data" (*Information, Communication & Society*, 2012). Six questions worth keeping.
-- Arvind Narayanan, Joanna Huey, Edward Felten, *Bit by Bit: Social Research in the Digital Age* (2018, free), the privacy chapter.
+- Matthew Salganik, *Bit by Bit: Social Research in the Digital Age* (2018, free), the privacy chapter.
 
 ## Unit 3 · The Shape of Personalization
 
@@ -101,7 +101,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Design and society**
 
 - Jonathan Grudin, *From Tool to Partner: The Evolution of Human–Computer Interaction* (2017), ch. 1–2. Where the interface tradition came from.
-- Oscar Schwartz, "Can AI Be a Fair Judge in Court? Oregon Asks" (*Wired*, 2019). A caution on translating a model into a decision.
+- Eric Niiler, "Can AI Be a Fair Judge in Court? Estonia Thinks So" (*Wired*, 2019). A caution on translating a model into a decision.
 
 **Reference**
 
@@ -162,7 +162,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Core**
 
 - Richard Bellman, *Dynamic Programming* (1957), ch. 1. The principle of optimality, from the source.
-- Stuart Russell, Peter Norvig, *AIMA*, ch. 17. MDPs, value iteration, policy iteration.
+- Stuart Russell, Peter Norvig, *Artificial Intelligence: A Modern Approach* (4th ed. 2020), ch. 17. MDPs, value iteration, policy iteration.
 - Jaime Carbonell, Jade Goldstein, "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries" (SIGIR 1998). The diversity baseline that refuses to die.
 
 **Technical**

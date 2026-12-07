@@ -293,7 +293,7 @@ One page: what did you choose *not* to collect, and what could you learn if you 
 ## Further reading
 
 - Kate Crawford and danah boyd, "Critical Questions for Big Data" (*Information, Communication & Society*, 2012).
-- Arvind Narayanan, Yonatan Zunger, and others, *Bit by Bit* (2018), ch. on privacy, free online.
+- Matthew Salganik, *Bit by Bit: Social Research in the Digital Age* (2018), ch. on privacy, free online.
 - Thorsten Joachims, Adith Swaminathan, Tobias Schnabel, "Unbiased Learning-to-Rank with Biased Feedback" (WSDM 2017).
 - Cynthia Dwork and Aaron Roth, "The Algorithmic Foundations of Differential Privacy" (2014), ch. 2–3 for the formal core.
 
