@@ -195,3 +195,12 @@
 - Fixed: README promised a "generated" comment that the builder never wrote; the builder now emits one on every page.
 - Fixed while checking the output: the syllabus title rendered twice ("Algorithms of Attention · Algorithms of Attention") and table-first pages used "| | |" as their meta description; both are handled in the builder now.
 - Evidence: scorecard Round 4 README table; `node scripts/verify-curriculum.mjs` OK; site rebuilt (18 pages).
+
+## 2026-12-07 — Glossary verification round
+
+- Verified: all 237 entries parsed; every single-unit tag resolves to a mention in that unit; numeric definitions (κ, UCB1, PBM, DP, power, CUPED, implicit ALS, Fitts, flip point, submodular, ESS, effective items) recompute; the legal references (DSA Art. 38, GDPR 2016/679, Section 230, Moody/NetChoice, Murthy) are correct.
+- Fixed: the AI Act entry claimed recommender transparency; that is DSA Art. 27.
+- Fixed: three ordering slips (L, U, W) and three duplicate concepts (greedy guarantee, the gulf pair, inference/inferred attribute); 237 → 235 terms.
+- Fixed: four italic cross-references pointed at undefined terms (LLM judge, dark pattern, consumption, effect); they are now plain text.
+- Fixed: `course-wide` normalized to the documented `all` tag, legend updated.
+- Evidence: scorecard Round 4 Glossary table; `node scripts/verify-curriculum.mjs` OK (235 terms); site rebuilt.

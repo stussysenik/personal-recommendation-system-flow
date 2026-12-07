@@ -1,6 +1,6 @@
 # Glossary
 
-> Every term the course uses, defined once, with the unit where it is introduced. U1–U8 are the units; F is `foundations.md`. Cross-references are in italics.
+> Every term the course uses, defined once, with the unit where it is introduced. U1–U8 are the units; F is `foundations.md`; `all` means used across the course. Cross-references are in italics.
 
 ## A
 
@@ -8,7 +8,7 @@
 **ad library** (U7) · A platform-maintained archive of ads; the main public window into paid distribution.
 **Affordance** (U1) · What an object can do given an actor's capabilities. Distinct from a *signifier*, which tells the actor it can.
 **agent-based simulation** (U7) · Modeling a system as interacting agents with rules; lets you ask what happens to users when the algorithm changes.
-**AI Act** (U8) · EU Regulation 2024/1689: risk-tiered obligations including recommender transparency.
+**AI Act** (U8) · EU Regulation 2024/1689: risk-tiered obligations for AI systems; recommender disclosures are the DSA's (Article 27).
 **Amplification ratio** (U7) · `A(c) = q(c) / p(c)`: the exposure share of content type `c` divided by its pool share. `A > 1` means over-shown.
 **antitrust** (U8) · Competition law; the remedy of structure rather than interface.
 **Approximate nearest neighbor (ANN)** (U3) · A sub-linear search for the closest vectors, trading exactness for speed. *HNSW* and IVF-PQ are common indexes.
@@ -43,7 +43,7 @@
 **Click model** (U2) · A probabilistic model of how examination, relevance, and clicks relate in a ranked list.
 **Clickbait gap** (U2) · The gap between click-through and post-click satisfaction; optimizing clicks alone widens it in the wrong direction.
 **code audit** (U4) · Inspection of a system's implementation from the inside, with access; the alternative to a scraping audit.
-**Cohen's κ** (U7) · Chance-corrected agreement, `(a − a_e)/(1 − a_e)`; used to validate an *LLM judge* against humans.
+**Cohen's κ** (U7) · Chance-corrected agreement, `(a − a_e)/(1 − a_e)`; used to validate an automatic judge against humans.
 **Cold start** (U3) · The new-user or new-item problem: no interaction history for a collaborative model.
 **Collaborative filtering** (U3) · Recommendation from the behavior of other people (user-user or item-item).
 **commitment device** (U8) · A pre-commitment that binds your future self; a design pattern for attention autonomy.
@@ -63,9 +63,9 @@
 
 ## D
 
-**Data-oriented programming** (course-wide) · Separate code from data; represent state with generic immutable structures.
+**Data-oriented programming** (all) · Separate code from data; represent state with generic immutable structures.
 **datasheet** (U8) · A structured description of a dataset's provenance, composition, and intended use.
-**Deceptive pattern** (U1, U8) · An interface that makes a person do something they would not choose with full information. Also *dark pattern*.
+**Deceptive pattern** (U1, U8) · An interface that makes a person do something they would not choose with full information. Also called a dark pattern.
 **Deep Q-learning (DQN)** (U6) · Q-learning with a neural function approximator and experience replay.
 **Default** (U4, U8) · The option in force without action; the most powerful control because most people never change it.
 **demographic parity** (U5) · A fairness criterion: equal positive rates across groups, regardless of base rates.
@@ -97,7 +97,7 @@
 **Explicit feedback** (U2) · Deliberate judgments: ratings, likes, saves, reports.
 **Exploitation** (U6) · Choosing the action believed best now.
 **Exploration** (U6) · Choosing an action to learn, not only to earn.
-**Exposure** (U7) · What was shown. The first of three evidence layers (*consumption*, *effect*).
+**Exposure** (U7) · What was shown. The first of three evidence layers (consumption, effect).
 **Exposure bias** (U2) · The model learns only from what the old policy showed.
 
 ## F
@@ -122,11 +122,10 @@
 **GDPR** (U8) · EU General Data Protection Regulation (2016/679): lawful basis, transparency, and rights over personal data.
 **Goodhart's law** (U5) · When a measure becomes a target, it ceases to be a good measure.
 **Governance** (U8) · The mechanisms that decide who sets objectives, who audits, and how people exit.
-**greedy guarantee** (U6) · For a submodular objective, greedy selection achieves at least `(1 − 1/e)` of the optimum.
 **Greedy submodular guarantee** (U6) · For monotone submodular `F`, greedy achieves at least `1 − 1/e` of the optimum.
 **Guardrail metric** (U5) · A metric that must not degrade while the primary metric is optimized.
-**Gulf of evaluation / execution** (U4) · Norman's two gaps between intention and action, and between action and understanding.
-**Gulf of execution** (U4) · Norman's gap between what a person wants to do and what the interface lets them do; the counterpart of the gulf of evaluation.
+**Gulf of evaluation** (U4) · Norman's gap between the system's state and the person's understanding of what happened.
+**Gulf of execution** (U4) · Norman's gap between what a person wants to do and what the interface lets them do; its counterpart is the *gulf of evaluation*.
 
 ## H
 
@@ -143,8 +142,7 @@
 **Impression** (U1) · The event that an item was rendered in a slot; the denominator of most engagement metrics.
 **In-batch negatives** (U3) · Using other items in the batch as negatives for a softmax; efficient but biased toward popular items.
 **incremental reversible action** (U4) · Shneiderman's principle: every operation is small, visible, and undoable, so exploration stays cheap.
-**Inference (attribute)** (U2) · A predicted sensitive or personal attribute; powerful, unaccountable, often wrong.
-**inferred attribute** (U2) · A property the system predicts rather than observes (age, income, intent); every inference carries error and a privacy cost.
+**Inferred attribute** (U2) · A property the system predicts rather than observes (age, income, intent); powerful and unaccountable, and every inference carries error and a privacy cost.
 **Interference** (U5) · Treatment of one unit affects outcomes of another; breaks standard A/B independence.
 **Interleaving** (U5) · Mixing two rankers' results to compare them with less traffic.
 **IPS (inverse propensity scoring)** (U2, U5) · Reweighting logged events by `1/π` to estimate a target policy's value.
@@ -168,8 +166,8 @@
 **Liar's dividend** (U7) · The advantage that ubiquitous fakes give to deniers of real evidence.
 **LinUCB** (U6) · A contextual bandit with a ridge-regression mean and an exploration bonus.
 **Listwise loss** (U3) · A loss over the whole ranked list, e.g. softmax over positives and negatives.
-**Long-term holdout** (U5, U6) · A small untouched population measured over a long horizon to catch cumulative effects.
 **Log-Q correction** (U3) · Subtracting `ln q_j` when negatives are sampled with probability `q_j`, to recover the full-softmax logit.
+**Long-term holdout** (U5, U6) · A small untouched population measured over a long horizon to catch cumulative effects.
 **LTV** (U8) · Lifetime value; the business construct that often sits behind retention metrics.
 
 ## M
@@ -286,8 +284,8 @@
 ## U
 
 **UCB1** (U6) · `μ̂_a + sqrt(2 ln t / n_a)`: optimism in the face of uncertainty.
-**Utility matrix** (U3) · Users × items of interactions or ratings, mostly empty.
 **User simulation** (U5, U6) · A model of user behavior used to test policies before deployment; only as good as its assumptions.
+**Utility matrix** (U3) · Users × items of interactions or ratings, mostly empty.
 
 ## V
 
@@ -302,8 +300,8 @@
 
 **Watch time** (U5) · Total minutes viewed; an engagement objective that rewards time, not necessarily value.
 **Watermark** (U7) · A statistical or embedded mark in generated content; fragile to editing, absent for open models.
-**Welfare metric** (U5) · A measure of what is good for people, as opposed to what is good for the platform.
 **Welfare** (U8) · The normative accounting of benefit and harm; utilitarian, capability-based, or otherwise.
+**Welfare metric** (U5) · A measure of what is good for people, as opposed to what is good for the platform.
 **Whistleblowing** (U8) · Disclosing wrongdoing after internal channels fail; protection varies by jurisdiction.
 **Word2vec** (U3) · Predictive embeddings from context; used for item embeddings from playlists or sessions.
 

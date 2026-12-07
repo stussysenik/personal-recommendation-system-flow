@@ -354,6 +354,19 @@ README:
 | Build commands | Both scripts exist and run | Correct |
 | Commit convention example | "deepen unit four" is three words | Correct |
 
+Glossary:
+
+| Claim | Check | Result |
+|---|---|---|
+| Term count and format | Parsed mechanically: every entry one line, `**term** (tag) · definition` | Correct |
+| Unit tags | Three entries used `all` or `course-wide`; the legend documented only F and U1–U8 | **`course-wide` normalized to `all`; legend updated** |
+| Single-unit tags | For every term with one unit tag, the term appears in that unit's page | Correct |
+| Alphabetical order | Three pairs out of order (L: Long-term/Log-Q; U: Utility/User; W: Welfare metric/Welfare) | **Reordered** |
+| Numeric definitions | κ, UCB1, PBM, DP, power, CUPED, implicit ALS, Fitts, flip point, submodular, ESS, effective items | Correct |
+| Legal references | DSA Art. 38, GDPR 2016/679, Section 230, the two 2024 cases all correct; the AI Act entry claimed recommender transparency, which is DSA Art. 27 | **AI Act entry corrected** |
+| Duplicate concepts | `greedy guarantee` vs `Greedy submodular guarantee`; the gulf pair; `Inference (attribute)` vs `inferred attribute` | **Each merged** |
+| Cross-references | Four italic refs pointed at undefined terms (`LLM judge`, `dark pattern`, `consumption`, `effect`) | **Reworded without italics** |
+
 ## Open gaps (the next rounds)
 
 
