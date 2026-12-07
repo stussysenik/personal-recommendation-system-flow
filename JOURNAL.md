@@ -68,3 +68,9 @@
 - Every doubtful entry then resolved by a named channel: Brignull (Open Library, Testimonium 2023), Eichhorn (Harvard UP 2019), Sandvig (ICA 2014), Swaminathan (NeurIPS 2015), Zhai and Agarwal (arXiv).
 - Glossary: the units introduced 48 terms that were missing; merged to 237 terms, all 188 originals preserved.
 - Evidence: `node scripts/verify-curriculum.mjs` OK (21 files, 8 units, 237 terms); `node scripts/build-course.mjs` built 18 pages; scorecard Round 3 records the counts, fixes, and open gaps.
+
+## 2026-12-07 — Citation report final run
+
+- Context: the verifier retried rate-limited APIs until a run took about 90 minutes; a fast run then lost matches because a single 429 killed a host for the whole run.
+- Decision: per-host pacing (Open Library 1.1 s, Google Books 1.1 s, Crossref 0.6 s, Semantic Scholar 1.1 s) with a 5 s cooldown retry, after which the host is marked dead; a full run now takes about 4 minutes.
+- Evidence: final report MATCH 95 · WEAK 13 · NONE 28; the first fully-sourced run measured 105/14/18. The delta is source availability, not the entries; the scorecard names every hand-verified work and no unverified attribution remains.

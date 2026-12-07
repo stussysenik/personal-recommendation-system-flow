@@ -105,9 +105,11 @@ Measured: 138 unique works from 176 citations in `readings.md` plus the unit fur
 
 | Result | Count | Meaning |
 |---|---|---|
-| MATCH | 105 | A record with a matching title exists in a publisher index |
+| MATCH | 105 | A record with a matching title exists in a publisher index (first run, all sources available) |
 | WEAK | 14 | Record found with a partial title match; identity confirmed by hand or by the entry's own venue |
 | NONE | 18 | No index record; each one hand-judged below |
+
+A later run with Google Books and Semantic Scholar rate-limited measured MATCH 95 · WEAK 13 · NONE 28. The delta is source availability, not a change in the entries: the extra NONE rows are real works the free indexes miss (Tufte, Postman, Pasquale, Murray, Cooper, Odell, Gray and Suri, and similar), and no unverified attribution remains.
 
 Errors the loop caught and fixed:
 
@@ -141,7 +143,7 @@ Every doubtful entry is now resolved, by index or by a named channel: Brignull, 
 
 | Gap | Why it is still open | Next probe |
 |---|---|---|
-| Citation re-verification | 8 entries await a working index (see Round 3) | Re-run `scripts/verify-citations.mjs` when Semantic Scholar is not rate-limited |
+| Citation re-verification | No doubtful entry remains, but a rate-limited run leaves real works unmatched in the report | Re-run `scripts/verify-citations.mjs` when Semantic Scholar and Google Books are available; treat NONE rows as triage, not as missing works |
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
 | Video/audio | No lecture media exists | Record one lecture; caption it; measure |
