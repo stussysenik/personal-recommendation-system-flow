@@ -42,7 +42,7 @@ By the end of this unit you can:
 Required:
 
 - [R3-1] Yehuda Koren, Robert Bell, Chris Volinsky, "Matrix Factorization Techniques for Recommender Systems" (*IEEE Computer*, 2009).
-- [R3-2] Jure Leskovec, Anand Rajaraman, Jeff Ullman, *Mining of Massive Datasets*, ch. 9 ("Recommendation Systems"). Free online.
+- [R3-2] Jure Leskovec, Anand Rajaraman, Jeffrey Ullman, *Mining of Massive Datasets*, ch. 9 ("Recommendation Systems"). Free online.
 - [R3-3] Tarleton Gillespie, "The Relevance of Algorithms", in *Media Technologies* (MIT Press, 2014).
 
 Technical:

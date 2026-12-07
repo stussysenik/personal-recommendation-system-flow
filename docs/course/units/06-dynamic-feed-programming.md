@@ -53,7 +53,7 @@ Technical:
 
 Social science:
 
-- [R6-8] Kate Starbird, "Examining the Alternative Media Ecosystem through the Production of Alternative Narratives on Mass Shooting Events" (ICWSM 2017).
+- [R6-8] Kate Starbird, "Examining the Alternative Media Ecosystem Through the Production of Alternative Narratives of Mass Shooting Events on Twitter" (ICWSM 2017).
 - [R6-9] Eytan Bakshy, Solomon Messing, Lada Adamic, "Exposure to Ideologically Diverse News and Opinion on Facebook" (*Science*, 2015).
 - [R6-10] Flaxman, Goel, Rao, "Filter Bubbles, Echo Chambers, and Online News Consumption" (*Public Opinion Quarterly*, 2016).
 

@@ -8,7 +8,7 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Metric audit |
 | Prerequisites | Units 1–4; `foundations.md` §7–9 |
-| Assessment | Studio 5, midterm grade already returned |
+| Assessment | Studio 5, Problem Set 3 (first half) |
 
 ## Overview
 

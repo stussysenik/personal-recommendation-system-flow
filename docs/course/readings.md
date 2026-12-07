@@ -30,7 +30,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Core**
 
 - Don Norman, *The Design of Everyday Things* (rev. 2013), ch. 1–2. Affordances, signifiers, mapping, feedback. The vocabulary the whole course uses. Norman's later ch. 3–4 for feedback and constraints.
-- Taina Bucher, *If…Then: Algorithmic Power and Politics* (Oxford UP, 2018), ch. 2. The "algorithmic imaginary": people act on what they imagine the system knows. Read it against your own teardown.
+- Taina Bucher, *If…Then: Algorithmic Power and Politics* (Oxford UP, 2018), ch. 1–2 (ch. 1 also in Unit 3). The "algorithmic imaginary": people act on what they imagine the system knows. Read it against your own teardown.
 - Herbert A. Simon, "Designing Organizations for an Information-Rich World" (1971), in *Computers, Communications, and the Public Interest*. The original statement that information wealth creates attention poverty.
 
 **Technical**
@@ -79,7 +79,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Core**
 
 - Yehuda Koren, Robert Bell, Chris Volinsky, "Matrix Factorization Techniques for Recommender Systems" (*IEEE Computer*, 2009). The best single paper on why latent factors won.
-- Jure Leskovec, Anand Rajaraman, Jeff Ullman, *Mining of Massive Datasets*, ch. 9. The textbook treatment, including UV decomposition and the Netflix Prize context.
+- Jure Leskovec, Anand Rajaraman, Jeffrey Ullman, *Mining of Massive Datasets*, ch. 9. The textbook treatment, including UV decomposition and the Netflix Prize context.
 - Tarleton Gillespie, "The Relevance of Algorithms" (2014), in *Media Technologies* (MIT Press). The social construction of "the algorithm", useful as a counterweight to your own technical vocabulary.
 
 **Technical**
@@ -129,7 +129,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - European Union, Digital Services Act, Articles 27, 28, 38. Read the articles, not only the commentary.
 - Saleema Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019). Eighteen guidelines, several of them about control and correction.
 - F. Maxwell Harper, Joseph Konstan, "The MovieLens Datasets: History and Context" (*ACM TiiS*, 2015). How a controlled study gets its data.
-- Guy Shani, Asela Gunawardana, "Evaluating Recommendation Systems", in the *Recommender Systems Handbook*. The evaluation-design reference.
+- Guy Shani, Asela Gunawardana, "Evaluating Recommendation Systems", in the *Recommender Systems Handbook* (1st ed., 2011). The evaluation-design reference.
 
 ## Unit 5 · Metrics and Meaning
 
@@ -168,6 +168,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Technical**
 
 - Lihong Li, Wei Chu, John Langford, Robert Schapire, "A Contextual-Bandit Approach to Personalized News Article Recommendation" (WWW 2010). The production bandit paper.
+- Rómer Rosales, Haibin Cheng, Eren Manavoglu, "Post-Click Conversion Modeling and Analysis for Non-Guaranteed Delivery Display Advertising" (WSDM 2012). A production view of the same auction from the advertising side.
 - Peter Auer, Nicolò Cesa-Bianchi, Paul Fischer, "Finite-Time Analysis of the Multiarmed Bandit Problem" (*Machine Learning*, 2002). UCB1 and its regret.
 - Olivier Chapelle, Lihong Li, "An Empirical Evaluation of Thompson Sampling" (NeurIPS 2011). Why sampling works better than it should.
 - Shipra Agrawal, Navin Goyal, "Analysis of Thompson Sampling for the Multi-armed Bandit Problem" (COLT 2012). The regret bound.
@@ -179,7 +180,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 **Social science**
 
-- Kate Starbird, "Examining the Alternative Media Ecosystem through the Production of Alternative Narratives on Mass Shooting Events" (ICWSM 2017). A method for reading an information ecosystem.
+- Kate Starbird, "Examining the Alternative Media Ecosystem Through the Production of Alternative Narratives of Mass Shooting Events on Twitter" (ICWSM 2017). A method for reading an information ecosystem.
 - Eytan Bakshy, Solomon Messing, Lada Adamic, "Exposure to Ideologically Diverse News and Opinion on Facebook" (*Science*, 2015). Decompose exposure into supply, algorithm, and choice.
 - Seth Flaxman, Sharad Goel, Justin Rao, "Filter Bubbles, Echo Chambers, and Online News Consumption" (*Public Opinion Quarterly*, 2016). Choice dominates, and search can widen exposure.
 
@@ -206,7 +207,6 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - C2PA, *Content Credentials* specification (v1.x–2.x), the overview. Provenance as a signed manifest; tamper-evident, not tamper-proof.
 - European Union, AI Act, Article 50. Transparency duties for AI-generated content and deepfakes (recommender disclosures are DSA Article 27).
 - Robyn Caplan, "Content or Context Moderation: Artifact of a System" (Data & Society, 2018). The moderation labor model.
-- Sarah T. Roberts, *Behind the Screen* (2019), ch. 1. The people who do the moderating.
 - Renée DiResta, *Invisible Rulers* (2024). The synthetic-influence ecosystem.
 - Kate Starbird, "Examining the Alternative Media Ecosystem" (also in Unit 6) for the methodology of reading a pool.
 
@@ -224,6 +224,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Batya Friedman, David Hendry, *Value Sensitive Design* (2019), ch. 2. Conceptual, empirical, technical investigations.
 - Daniel Susser, Beate Roessler, Helen Nissenbaum, "Online Manipulation: Hidden Influences in a Digital World" (*Georgetown Law Technology Review*, 2019). A definition that does work.
 - Julie Cohen, *Between Truth and Power* (2019), ch. 1–2. Information capitalism as a legal order.
+- Shoshana Zuboff, *The Age of Surveillance Capitalism* (2019), introduction and ch. 1 (also in Unit 7). Instrumentarian power, in the author's own terms.
 - Elinor Ostrom, *Governing the Commons* (1990), ch. 3. The design principles, which transfer surprisingly well to attention.
 - Martha Nussbaum, *Creating Capabilities* (2011). The capability list, if you want the source for "capability".
 - Amartya Sen, *Development as Freedom* (1999). The capability approach in its own terms.

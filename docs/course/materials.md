@@ -6,7 +6,7 @@
 - Name one thing the feed hides about itself
 
 ## Studio 2 — Build a signal inventory
-- List what enters: content, behavior, time, social signal
+- List what enters: content, explicit, implicit, contextual, social, inferred
 - For each signal, state what it would mean to a person
 - Mark which signals are legible to the user and which are not
 

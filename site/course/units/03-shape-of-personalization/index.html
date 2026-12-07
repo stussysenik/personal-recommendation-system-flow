@@ -49,7 +49,7 @@
 <ul><li>Is collaborative filtering a theory of taste or a compression scheme?</li><li>Why does a model that wins the RMSE prize fail to ship?</li><li>What exactly is a "candidate", and what does it cost to retrieve one?</li><li>When does a sequence model beat a matrix factorization, and when is it just more parameters?</li><li>What does an LLM change about recommendation, and what does it not?</li></ul>
 <h2 id="reading-map">Reading map</h2>
 <p>Required:</p>
-<ul><li>[R3-1] Yehuda Koren, Robert Bell, Chris Volinsky, "Matrix Factorization Techniques for Recommender Systems" (<em>IEEE Computer</em>, 2009).</li><li>[R3-2] Jure Leskovec, Anand Rajaraman, Jeff Ullman, <em>Mining of Massive Datasets</em>, ch. 9 ("Recommendation Systems"). Free online.</li><li>[R3-3] Tarleton Gillespie, "The Relevance of Algorithms", in <em>Media Technologies</em> (MIT Press, 2014).</li></ul>
+<ul><li>[R3-1] Yehuda Koren, Robert Bell, Chris Volinsky, "Matrix Factorization Techniques for Recommender Systems" (<em>IEEE Computer</em>, 2009).</li><li>[R3-2] Jure Leskovec, Anand Rajaraman, Jeffrey Ullman, <em>Mining of Massive Datasets</em>, ch. 9 ("Recommendation Systems"). Free online.</li><li>[R3-3] Tarleton Gillespie, "The Relevance of Algorithms", in <em>Media Technologies</em> (MIT Press, 2014).</li></ul>
 <p>Technical:</p>
 <ul><li>[R3-4] Badrul Sarwar et al., "Item-Based Collaborative Filtering Recommendation Algorithms" (WWW 2001).</li><li>[R3-5] Steffen Rendle et al., "BPR: Bayesian Personalized Ranking from Implicit Feedback" (UAI 2009).</li><li>[R3-6] Paul Covington, Jay Adams, Emre Sargin, "Deep Neural Networks for YouTube Recommendations" (RecSys 2016).</li><li>[R3-7] Xiangnan He et al., "Neural Collaborative Filtering" (WWW 2017).</li><li>[R3-8] Wang-Cheng Kang and Julian McAuley, "Self-Attentive Sequential Recommendation" (ICDM 2018).</li><li>[R3-9] Walid Krichene and Steffen Rendle, "On Sampled Metrics for Item Recommendation" (KDD 2020).</li></ul>
 <p>Design and social science:</p>
@@ -65,7 +65,7 @@
   u3     ?    1    ?    5</code></pre>
 <p>The question "what goes in the <code>?</code>" has four classical answers:</p>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">Family</th><th style="text-align:left">Idea</th><th style="text-align:left">Strength</th><th style="text-align:left">Weakness</th></tr></thead><tbody><tr><td style="text-align:left">Content-based</td><td style="text-align:left">Similar items to what you liked</td><td style="text-align:left">Cold start for items; explainable</td><td style="text-align:left">Over-specializes; needs item features</td></tr><tr><td style="text-align:left">Collaborative</td><td style="text-align:left">Similar people liked it</td><td style="text-align:left">Discovers surprising items</td><td style="text-align:left">Cold start; popularity bias; sparse</td></tr><tr><td style="text-align:left">Hybrid</td><td style="text-align:left">Combine both</td><td style="text-align:left">Practical default</td><td style="text-align:left">More moving parts</td></tr><tr><td style="text-align:left">Learned ranking</td><td style="text-align:left">Optimize the order directly</td><td style="text-align:left">Matches the product metric</td><td style="text-align:left">Needs logs, labels, and care</td></tr></tbody></table></div>
-<p>The rest of the unit builds the third and fourth columns.</p>
+<p>The rest of the unit fills in the strengths and weaknesses.</p>
 <h3 id="32-content-based-from-text-to-vectors">3.2 Content-based: from text to vectors</h3>
 <p>Represent each item by its features. For text, TF-IDF or BM25 (foundations §6); for images, audio, or video, an embedding from a pretrained model. Score with cosine:</p>
 <pre><code>s(u, i) = cos(profile(u), vec(i)),   profile(u) = Σ_{j ∈ liked(u)} w_uj · vec(j)</code></pre>
@@ -114,7 +114,7 @@ b_i ← b_i + η (e_ui − λ b_i)</code></pre>
 <p>BPR says: rank observed items above unobserved ones. It is the Bayesian posterior under a preference likelihood, and it is the cleanest bridge from ratings to ranking.</p>
 <p><strong>Worked step.</strong> <code>x·i = 0.8</code>, <code>x·j = 0.3</code>, so <code>ŝ = 0.5</code>, <code>σ(0.5) = 0.622</code>, loss <code>= 0.475</code>. The gradient scale is <code>1 − 0.622 = 0.378</code>: confident pairs move less. That is the useful property of logistic losses.</p>
 <p><strong>Listwise / softmax.</strong> With one positive and many negatives:</p>
-<pre><code>L = −ln exp(s_i) / Σ_j exp(s_j)</code></pre>
+<pre><code>L = −ln (exp(s_i) / Σ_j exp(s_j))</code></pre>
 <p>Full softmax is expensive over a million items. Sampled softmax replaces the denominator with the positive plus <code>K</code> sampled negatives. The sample distribution matters: if negatives are sampled by popularity, correct with the log-Q correction:</p>
 <pre><code>s'_j = s_j − ln q_j</code></pre>
 <p>where <code>q_j</code> is the probability that <code>j</code> was sampled. Without it, the model learns popularity.</p>
@@ -180,7 +180,7 @@ b_i ← b_i + η (e_ui − λ b_i)</code></pre>
 <p><strong>P3.4 (BPR vs logistic).</strong> Write both losses for the same positive/negative pair. When do they give the same gradient direction? When do they differ?</p>
 <p><strong>P3.5 (Cold start, design).</strong> A new user opens the app with no history. Design three interactions that produce usable signal in under a minute, and state what each one costs the user.</p>
 <p><strong>P3.6 (Sampling bias).</strong> A two-tower model is trained with in-batch negatives on a popular-item-heavy catalog. Explain why it over-recommends popular items and give two fixes.</p>
-<p><strong>P3.7 (NDCG, compute).</strong> Relevance <code>[2, 0, 3, 1]</code> at positions 1–4. Compute NDCG@4. Compare with the ideal order.</p>
+<p><strong>P3.7 (NDCG, compute).</strong> Relevance <code>[2, 0, 3, 1]</code> at positions 1–4. Compute NDCG@4 with linear gain (as defined in <code>foundations.md</code>). Compare with the ideal order.</p>
 <p><strong>P3.8 (Essay, 600 words).</strong> "Collaborative filtering has no theory of taste; it has a theory of co-occurrence." Argue for or against, using one model from this unit and one design consequence.</p>
 <p><strong>Hints.</strong> P3.2: compute <code>e = r − r̂</code> first, then update each parameter with its own gradient. P3.6: think about what a batch of popular items shares.</p>
 <h2 id="seminar-discussion">Seminar discussion</h2>

@@ -83,7 +83,7 @@ Board plan: one column for the formal core, one for the case, one for open quest
 - Images have alt text that states the information, not "image of".
 - Color is never the only carrier of meaning.
 - Math is written in plain text or LaTeX; the plain-text reading is the fallback.
-- Captions for every video; transcripts for every audio.
+- Captions for every video; transcripts for all audio.
 
 ## Before / after
 

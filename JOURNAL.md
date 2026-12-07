@@ -244,3 +244,12 @@
 - Superseded: P3.7 is 0.825 under the linear gain defined in `foundations.md` (the earlier 0.738 used exponential gain); `solutions.md` now computes the linear value and notes the alternative.
 - Added: the ALS glossary entry.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Proofreading pass over the remaining course documents
+
+- Proofread the 13 remaining course documents with read-only subagents; `projects.md` came back clean.
+- Substantive fixes: exams B7 arm means aligned to the Beta posteriors; P7.3 step 3 is full consensus `[0.5, …]` under ε = 0.35 (supersedes the earlier "converges toward 0.5" correction, whose `[0.389, …]` values were the ε = 0.3 update); P8.1 the person's total is 24, not 20; P7.1 category-1 deficit is 0.3; glossary ECE matches foundations' weighted formula; materials Studio 2 lists the six signal kinds.
+- Build: `materials.md` was never rendered; `build-course.mjs` now emits it at `/course/studio-materials/` and the site was rebuilt (20 pages).
+- Scorecard: artifact table re-measured (4,962 lines · 53,350 words, with materials and solutions rows added), stale counts updated, P7.3 rows corrected, the gaps table retitled so resolved rows are not listed as open.
+- Rejected one report: the instructors RMSE row is a misconception being corrected, not an error.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.

@@ -82,7 +82,7 @@
 
 ## E
 
-**ECE** (U5) · Expected calibration error: average |confidence − accuracy| over bins.
+**ECE** (U5) · Expected calibration error: Σ_b (n_b / n) · |accuracy(b) − confidence(b)| over probability bins.
 **Echo chamber** (U7) · A community that makes beliefs resilient to outside correction and produces distrust of outsiders.
 **Eckart–Young** (F) · The truncated SVD is the best rank-`k` approximation in Frobenius norm.
 **Effective number of items** (U7) · `exp(H)` of the exposure distribution; a diversity summary robust to a single outlier.
@@ -133,7 +133,7 @@
 **Habituation** (U6) · Reduced response to repeated content; a long-run effect a short experiment cannot see.
 **Hick–Hyman law** (U1) · Reaction time grows with the log of the number of choices.
 **HNSW** (U3) · Hierarchical navigable small-world graph; a common ANN index.
-**Holdout** (U5, U6) · A population or period kept untouched for long-term measurement.
+**Holdout** (U5, U6) · Data kept out of training or decisions for an unbiased check.
 **Hybrid recommendation** (U3) · Combining content and collaborative signals.
 
 ## I
@@ -197,8 +197,8 @@
 
 ## O
 
-**Offline–online gap** (U5) · The difference between offline metric gains and online outcomes, driven by distribution shift.
 **Off-policy evaluation (OPE)** (U5, U6) · Estimating a target policy's value from logs produced by another policy.
+**Offline–online gap** (U5) · The difference between offline metric gains and online outcomes, driven by distribution shift.
 **Operationalization** (U5) · The exact computation of a proxy: `7-day return rate`, not "retention".
 **Optimistic UI** (U1) · Rendering the expected result before the server confirms; hides latency, not work.
 **Ostrom's principles** (U8) · Design principles for governing commons: boundaries, fit, collective choice, monitoring, graduated sanctions, conflict resolution, rights, nesting.

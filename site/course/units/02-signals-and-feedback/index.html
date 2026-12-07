@@ -49,7 +49,7 @@
 <ul><li>Which signals would a person endorse if they saw exactly how they were used?</li><li>When does a behavior measure the person, and when does it measure the interface?</li><li>Can a system learn relevance from clicks without randomizing anything?</li><li>What is the difference between a useful inference and a creepy one?</li></ul>
 <h2 id="reading-map">Reading map</h2>
 <p>Required:</p>
-<ul><li>[R2-1] Lucy Suchman, <em>Human–Machine Reconfigurations</em>, ch. 3. Plans and situated action: behavior is an artifact of the situation.</li><li>[R2-2] Kate Crawford, <em>Atlas of AI</em>, ch. 3 ("Data"). Data is not a natural resource; it is made.</li><li>[R2-3] Ben Shneiderman, "Human-Centered AI: Reliable, Safe and Trustworthy" (2020) or <em>Human-Centered AI</em> (2022), ch. 1–2.</li></ul>
+<ul><li>[R2-1] Lucy Suchman, <em>Human–Machine Reconfigurations</em>, ch. 3. Plans and situated action: behavior is an artifact of the situation.</li><li>[R2-2] Kate Crawford, <em>Atlas of AI</em>, ch. 3 ("Data"). Data is not a natural resource; it is made.</li><li>[R2-3] Ben Shneiderman, "Human-Centered Artificial Intelligence: Reliable, Safe and Trustworthy" (2020) or <em>Human-Centered AI</em> (2022), ch. 1–2.</li></ul>
 <p>Technical:</p>
 <ul><li>[R2-4] Thorsten Joachims et al., "Accurately Interpreting Clickthrough Data as Implicit Feedback" (SIGIR 2005).</li><li>[R2-5] Nick Craswell et al., "An Experimental Comparison of Click Position-Bias Models" (WSDM 2008).</li><li>[R2-6] Olivier Chapelle and Ya Zhang, "A Dynamic Bayesian Network Click Model for Web Search Ranking" (WWW 2009).</li></ul>
 <p>Design, ethics, privacy:</p>
@@ -68,12 +68,12 @@
 <p><strong>Position-based model (PBM).</strong></p>
 <pre><code>P(c = 1 | i, p) = e_p · r_i</code></pre>
 <p><strong>Cascade model.</strong> The person examines items in order and stops after a click:</p>
-<pre><code>P(examine p) = Π_{q &lt; p} (1 − c_q · r_{i_q})
-P(c_p = 1) = e_p · r_{i_p} · P(examine p)</code></pre>
+<pre><code>P(examine p) = Π_{q &lt; p} (1 − r_{i_q})
+P(c_p = 1) = r_{i_p} · P(examine p)</code></pre>
 <p><strong>Dynamic Bayesian network (DBN).</strong> Examination depends on the previous examination and click, with parameters estimated by expectation–maximization. Chapelle and Zhang's result: the cascade family fits web search click logs better than PBM in their data. Your interface may differ; test.</p>
 <p>Why the models matter: each one encodes an assumption about what a person does after a click. A feed with infinite scroll and no page breaks behaves more like a cascade than a search results page. State the assumption, then fit.</p>
 <h3 id="24-correcting-position-bias-with-inverse-propensity-scoring">2.4 Correcting position bias with inverse propensity scoring</h3>
-<p>If the logging policy shows item <code>i</code> at position <code>p</code> with probability <code>π_p</code>, then:</p>
+<p>If position <code>p</code> is examined with probability <code>π_p</code> (the propensity), then:</p>
 <pre><code>IPS estimate of relevance:  r̂_i = (1/n) Σ_t  c_t(i) / π_{p_t(i)}</code></pre>
 <p>Unbiasedness: <code>E[c / π_p] = (π_p r_i) / π_p = r_i</code> when <code>π_p &gt; 0</code> for every position where the item can appear.</p>
 <p><strong>Worked example.</strong> Four slots with propensities <code>[0.4, 0.3, 0.2, 0.1]</code>. An item shown at slot 3 receives a click. Its IPS contribution is <code>1 / 0.2 = 5</code>. Across 100 impressions at slot 3 with 20 clicks: <code>(20/100) / 0.2 = 1.0</code>, which is the estimate of relevance. The single-click estimate <code>5</code> is unbiased but useless alone; variance is the price.</p>
@@ -91,7 +91,7 @@ P(c_p = 1) = e_p · r_{i_p} · P(examine p)</code></pre>
 <p>A model is not a mirror of the world. It is a participant.</p>
 <h3 id="27-privacy-and-consent">2.7 Privacy and consent</h3>
 <p><strong>Contextual integrity</strong> (Nissenbaum): a flow of information is private when it matches the norms of the context. "My friend saw my like" may violate a norm even if I posted publicly in another context.</p>
-<p><strong>Re-identification.</strong> The Netflix Prize dataset was released as anonymous ratings with scrambled ids. Narayanan and Shmatikov matched it against public IMDb ratings and identified users. Removing names is not anonymization.</p>
+<p><strong>Re-identification.</strong> The Netflix Prize dataset was released as anonymous ratings with scrambled ids. Narayanan and Shmatikov matched it against public IMDb ratings and identified users. Removing names is not anonymization. The older guarantee, <strong>k-anonymity</strong>, requires each record to be indistinguishable from at least <code>k − 1</code> others on the released quasi-identifiers; it fails under homogeneity and background knowledge, which is why differential privacy is the stronger statement.</p>
 <p><strong>Differential privacy.</strong> A randomized mechanism <code>M</code> is <code>(ε, δ)</code>-DP if for neighboring datasets <code>D, D'</code> and all outputs <code>S</code>:</p>
 <pre><code>P[M(D) ∈ S] ≤ e^ε P[M(D') ∈ S] + δ</code></pre>
 <p>The Laplace mechanism adds <code>Lap(Δ/ε)</code> noise for sensitivity <code>Δ</code>. DP-SGD clips per-example gradients and adds Gaussian noise. For recommendations, DP protects the interaction matrix during training, at a measurable cost in utility. That cost is a budget decision, not a binary.</p>
@@ -100,7 +100,7 @@ P(c_p = 1) = e_p · r_{i_p} · P(examine p)</code></pre>
 <p><strong>Definition (propensity).</strong> <code>π(a | x) = P(logging policy takes action a in context x)</code>. With <code>π(a | x) &gt; 0</code> wherever the evaluation policy acts, IPS is unbiased for the evaluation policy's value. <em>Proof:</em> <code>E_{a ~ π}[ (π_e(a|x)/π(a|x)) r(x,a) ] = Σ_a π(a|x) · (π_e(a|x)/π(a|x)) · r(x,a) = Σ_a π_e(a|x) r(x,a) = V(π_e)</code>. ∎</p>
 <p><strong>Variance.</strong> <code>Var(IPS) = (1/n) Var(π_e r / π)</code>. It explodes as <code>π → 0</code>. The effective sample size is roughly <code>(Σ w)² / Σ w²</code> with <code>w = π_e / π</code>.</p>
 <p><strong>Bayesian preference update.</strong> With a <code>Beta(α, β)</code> prior over "likes this category", a like updates to <code>(α+1, β)</code> and a skip to <code>(α, β+1)</code>. The posterior mean is <code>(α + likes) / (α + β + likes + skips)</code>. The prior is a regularizer and a statement about how much one action should move belief.</p>
-<p><strong>Label decomposition.</strong> An observed click is <code>c = e · r · u</code> (examined, relevant, clicked-anyway). The best you can identify from logs depends on which factors you assume.</p>
+<p><strong>Label decomposition.</strong> An observed click is <code>c = e · (r + (1 − r) · u)</code> (examined, and then either relevant or clicked anyway). The best you can identify from logs depends on which factors you assume.</p>
 <h2 id="applied-case-studies">Applied case studies</h2>
 <h3 id="case-21-spotify-streams-skips-saves-playlists">Case 2.1 · Spotify: streams, skips, saves, playlists</h3>
 <p><strong>What it is.</strong> Music and podcasts, with several recommender surfaces (home, radio, Discover Weekly, autoplay).</p>

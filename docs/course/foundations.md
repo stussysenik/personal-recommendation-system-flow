@@ -34,7 +34,7 @@ beliefs about a person:
 p(θ | data) ∝ p(data | θ) p(θ)
 ```
 
-**Worked example.** A spam filter flags 1% prevalence spam, catches 99% of
+**Worked example.** A spam filter runs on mail that is 1% spam, catches 99% of
 spam, and falsely flags 5% of non-spam. The probability a flagged message is
 spam:
 
@@ -103,9 +103,7 @@ wastes the session.
 mini-batch estimate. Unbiased but noisy; the noise is what lets it escape
 bad regions and what makes the learning-rate schedule matter.
 
-**Regularization.** `L + λ‖θ‖²` penalizes complexity. In recommendation it
-also handles the implicit-feedback case where unobserved pairs are not
-negative examples but missing data.
+**Regularization.** `L + λ‖θ‖²` penalizes complexity and shrinks the parameters. In recommendation it is the shrinkage term; the implicit-feedback case, where unobserved pairs are missing rather than negative, is handled by confidence weighting (Unit 3), not by `λ`.
 
 ## 6. Information retrieval
 
@@ -172,7 +170,7 @@ detectable effect `Δ = 0.02`, `n ≈ 1600` per arm.
 - Interference: one user's feed affects another's (social products); cluster randomization.
 - Novelty and primacy: the first week is not the steady state.
 - Survivorship: users who leave stop contributing to the metric.
-- CUPED: use a pre-period covariate to reduce variance without bias.
+- Unexplained variance: CUPED uses a pre-period covariate to reduce variance without bias.
 
 **Long-term holdouts** measure effects that a four-week test cannot see.
 Keep one untouched population for a quarter and compare it to the fully launched population.
@@ -218,6 +216,7 @@ harmful to explore (a recommendation can cost a person, not just a click).
 ## 11. Learning theory, in practice
 
 - **Bias–variance.** Expected error = bias² + variance + irreducible noise. More capacity lowers bias and raises variance.
+- **Capacity and VC dimension.** Capacity is how varied a hypothesis class's fits can be; VC dimension is the largest set of points it can shatter. Both feed generalization bounds, which are informative but loose.
 - **Generalization.** Train on past, validate on the next period, test on a held-out future. A random split of interactions leaks the future into the past.
 - **Leakage.** Features computed with the label, items that appear in both train and test with their future interactions, or normalization fitted on the test set. The most common failure in student projects.
 - **Distribution shift.** Users, items, and culture drift. A model that wins offline can lose online because the offline data came from the old policy.

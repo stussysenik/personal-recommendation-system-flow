@@ -91,10 +91,10 @@ Open notes. The final is comprehensive, weighted toward Units 5–8.
 - (c) Compute ESS.
 - (d) Which would you report, and what would you warn about?
 
-**B7 (bandit, U6).** Three arms with means `[0.4, 0.55, 0.5]`, counts `[40, 4, 9]`, `t = 53`.
+**B7 (bandit, U6).** Three arms with means `[0.4, 0.75, 5/9]`, counts `[40, 4, 9]`, `t = 53`.
 - (a) Compute the UCB1 indices.
 - (b) Which arm is chosen?
-- (c) For Beta–Bernoulli posteriors `Beta(16, 24)`, `Beta(3, 1)`, `Beta(5, 4)`, compute means and variances. Which arm would a Thompson sample most plausibly pick, and why is that not the same as UCB?
+- (c) For Beta–Bernoulli posteriors `Beta(16, 24)`, `Beta(3, 1)`, `Beta(5, 4)`, compute means and variances. Which arm would a Thompson sample most plausibly pick, and how does the sampling step differ from UCB's optimism bonus even when both pick the same arm?
 - (d) State one ethical constraint you would put on exploration in a personal feed.
 
 **B8 (amplification, U7).** Pool shares `[0.6, 0.25, 0.1, 0.05]`; exposure shares `[0.3, 0.3, 0.25, 0.15]`.

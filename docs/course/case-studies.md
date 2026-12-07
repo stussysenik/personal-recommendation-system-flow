@@ -88,7 +88,7 @@ millions of videos -> candidate generation (hundreds) -> ranking (tens) -> top p
 
 **What it is.** The feed that normalized the algorithmic timeline, and a later, publicly announced change of objective.
 
-**Documented.** News Feed launched in 2006. Engineers described EdgeRank (affinity, weight, time decay) around 2010. In January 2018, Zuckerberg announced a shift toward "meaningful social interactions" and away from public content. The 2021 "Facebook Files" reported internal research, including teen well-being material and concerns about engagement-based ranking. Academic follow-ups (e.g., the 2023 *Science* feed experiments) found modest effects on attitudes and measurable effects on what people saw.
+**Documented.** News Feed launched in 2006. Engineers described EdgeRank (affinity, weight, time decay) around 2010. In January 2018, Zuckerberg announced a shift toward "meaningful social interactions" and away from public content. The 2021 "Facebook Files" reported internal research, including teen well-being material and concerns about engagement-based ranking. Academic follow-ups (e.g., the 2023 *Science* feed experiments) found little detectable change in political attitudes and measurable effects on what people saw.
 
 **Mechanism.** A ranked list of units (posts, stories, later reels) scored by predicted engagement, with distribution and recency features, subject to filters and integrity systems.
 

@@ -59,18 +59,20 @@ Resulting artifacts (all under `docs/course/`):
 | Artifact | Lines | Role |
 |---|---|---|
 | `units/01–08` | 2,567 | Eight complete unit pages |
-| `foundations.md` | 263 | Math/methods reference with worked examples |
-| `readings.md` | 260 | Annotated, tiered, verified list |
+| `foundations.md` | 262 | Math/methods reference with worked examples |
+| `readings.md` | 261 | Annotated, tiered, verified list |
 | `case-studies.md` | 285 | Ten cases with one analysis method |
 | `syllabus.md` | 124 | Schedule, 10 CLOs, assessment, policies |
-| `voice.md` | 110 | Writing and teaching contract |
+| `voice.md` | 103 | Writing and teaching contract |
 | `exams.md` | 133 | Midterm + final with grading notes |
 | `projects.md` | 113 | Eight studios + final project |
-| `instructors.md` | 127 | Pacing, misconceptions, variants |
-| `glossary.md` | 263 | 130+ terms, each tagged to its unit |
-| `README.md` | 56 | Map of the course source |
+| `instructors.md` | 140 | Pacing, misconceptions, variants |
+| `glossary.md` | 311 | 130+ terms, each tagged to its unit |
+| `materials.md` | 41 | Studio worksheets and materials |
+| `solutions.md` | 563 | Worked solutions for all 59 problems |
+| `README.md` | 59 | Map of the course source |
 
-Total: **4,342 lines · 43,839 words** (`wc -l`, `wc -w` on 2026-12-07).
+Total: **4,962 lines · 53,350 words** (`wc -l`, `wc -w` on 2026-12-07).
 
 | # | Criterion | Score | Evidence |
 |---|---|---|---|
@@ -81,7 +83,7 @@ Total: **4,342 lines · 43,839 words** (`wc -l`, `wc -w` on 2026-12-07).
 | 5 | Applied cases | 5 | Ten cases: Netflix Prize, YouTube, Facebook, Twitter/X, TikTok, Amazon, Spotify, Instagram, YouTube audit dispute, Google antitrust; documented/inferred/unknown separated |
 | 6 | Practice | 5 | Eight studios with briefs and rubrics; problem sets with hints; final project with milestones |
 | 7 | Assessment | 5 | Midterm and final with computations, essays, grading notes, integrity policy |
-| 8 | Structure | 5 | `node scripts/verify-curriculum.mjs` passes: 18 markdown files, 8 units, every required section present, no dead links, no drafting artifacts |
+| 8 | Structure | 5 | `node scripts/verify-curriculum.mjs` passes: 22 markdown files, 8 units, 236 glossary terms, every required section present, no dead links, no drafting artifacts |
 | 9 | Accessibility | 4 | Alt text, captions, contrast, alternative formats stated; no recorded video yet to caption |
 | 10 | Honesty | 5 | Three-layer rule (durable/dated/open); each case states its unknown; syllabus makes no affiliation claim |
 
@@ -109,7 +111,9 @@ Measured: 138 unique works from 176 citations in `readings.md` plus the unit fur
 | WEAK | 14 | Record found with a partial title match; identity confirmed by hand or by the entry's own venue |
 | NONE | 18 | No index record; each one hand-judged below |
 
-A later run with Google Books and Semantic Scholar rate-limited measured MATCH 95 · WEAK 13 · NONE 28. The delta is source availability, not a change in the entries: the extra NONE rows are real works the free indexes miss (Tufte, Postman, Pasquale, Murray, Cooper, Odell, Gray and Suri, and similar), and no unverified attribution remains.
+The three rows sum to 137, one short of the 138 counted in that first run; the later runs quoted below supersede these counts.
+
+A later run with Google Books and Semantic Scholar rate-limited measured MATCH 95 · WEAK 13 · NONE 28. The delta is source availability, not a change in the entries: the extra NONE rows were mostly real works the free indexes miss (Pasquale, Murray, Cooper, Odell, Gray and Suri, and similar), though Tufte and Postman turned out to be dead-host artifacts (next paragraph), and no unverified attribution remains.
 
 Re-run of 2026-12-07 after fixing the verifier: a host that answered 429 was marked dead for the rest of the run, so one rate-limit window turned every later lookup into a false NONE (Open Library answers Tufte and Postman when asked alone). The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows. Result: MATCH 114 · WEAK 12 · NONE 10 (Google Books and Semantic Scholar still 429). A later run then crashed on a connect timeout, so the verifier now treats a network failure as a dead host too. The run after both fixes measured MATCH 112 · WEAK 14 · NONE 10; Stroud now matches Open Library as Natalie Jomini Stroud, and the counts move with source availability.
 
@@ -161,7 +165,7 @@ Unit 1 · Attention as Interface:
 | Instagram Following/For You "introduced in 2023" | TechCrunch 2022-03-23: Following and Favorites launched March 2022; "For you" is the later header label | **Wrong date and tab names, fixed** |
 | Instagram "how much of Following is ranked" listed as unknown | Following and Favorites are chronological in Instagram's own description | Rewritten to a real unknown (Home-feed weights) |
 
-Propagated fix: the same 2023 claim appeared in `units/04-control-surfaces.md` Case 4.3 and was corrected there; Unit 4's other claims are not yet verified.
+Propagated fix: the same 2023 claim appeared in `units/04-control-surfaces.md` Case 4.3 and was corrected there; Unit 4's other claims are verified in the Round 4 block below.
 
 Unit 2 · Signals and Feedback:
 
@@ -176,6 +180,7 @@ Unit 2 · Signals and Feedback:
 | Spotify "skips especially within the first 20 seconds" | No source for the threshold exists in the course | **Unsourced number, softened to "early skips"** |
 | TikTok "2023 European Commission audits" | The Commission does not audit; DSA audits are independent and began in 2024 | **Reworded to DSA transparency reports and Commission proceedings** |
 | Problem sets P2.1–P2.3, P2.6 | Recomputed: IPS 0.6 vs 0.25; ESS ≈ 625 of 800; cascade decay; posterior 0.308 | Solvable and correct |
+
 Unit 3 · The Shape of Personalization:
 
 | Claim | Check | Result |
@@ -243,7 +248,7 @@ Unit 7 · Synthetic Content and Consequence:
 | Roose 2019 "Rabbit Hole" documentary | No such documentary; his 2019 work was NYT reporting | **Reworded to "reporting on a YouTube radicalization path"** |
 | P7.1 | Recomputed: A = [0.4, 1.0, 4.0, 1.0]; category 3 amplified 4×; category 1 suppressed to 0.4 | Solvable |
 | P7.2 | Recomputed: exp(H) = 2.23 vs 2.95 | Solvable |
-| P7.3 | Two synchronous steps give [0.4, 0.35, 0.5, 0.65, 0.6]; two clusters | Solvable |
+| P7.3 | Two synchronous steps give [1/3, 1/3, 0.5, 2/3, 2/3]; no stable clusters at two steps, and step 3 is full consensus | Solvable |
 | P7.4 | Infeasible: 90/100 agreement with 60% and 55% marginals needs a half item (both+ = 52.5) | **Judge marginal changed to 54% (both+ = 52, κ ≈ 0.80)** |
 
 Unit 8 · Agency, Ethics, and Attention:
@@ -271,7 +276,7 @@ Foundations:
 | Gradient-descent iterates | Recomputed: 0.6, 1.08, 1.464 | Correct |
 | SVD examples | [[3,0],[0,2]] → 3, 2, error 2; [[1,2],[2,4]] → 5, 0 | Correct |
 | NDCG worked example | Recomputed: 4.262 → 1; [2,3,0] → 3.893/4.262 = 0.913 | Correct |
-| Simpsons paradox kidney stones | Charig et al. rates: 93/87 small, 73/69 large, 78/83 overall | Correct |
+| Simpson's paradox kidney stones | Charig et al. rates: 93/87 small, 73/69 large, 78/83 overall | Correct |
 | Power rule | 16σ²/Δ²: 1600 per arm for both examples | Correct |
 | Self-check 3 | Ideal DCG computed as 1.5 + 0.631, i.e. 3 in third position; the ideal order [3,1,0] gives 3.631 and NDCG ≈ 0.587, not 1 | **Corrected** |
 | Self-checks 1, 2, 4, 5 | Recomputed: 0.162; [[2,0],[0,0]]; 1600; arm 2 (2.12 vs 0.80) | Correct |
@@ -305,7 +310,7 @@ Exams:
 | B4 | (c) sat exactly on the t = 0.5 tie of i1 and i2, so the top-2 was undefined | **Moved to t = 0.4 (Jaccard@2 = 1/3)** |
 | B5 | n ≈ 68k per arm; 120k gives z = 3.75 and power ≈ 96% | Correct |
 | B6 | IPS 2.0, SNIPS 0.8, ESS 2.78 | Correct |
-| B7 | UCB1: arm 2 at 1.959 beats 1.439 and 0.846; Beta means 0.4/0.75/0.556 | Correct |
+| B7 | UCB1: arm 2 at 2.159 beats 1.495 and 0.846; Beta means 0.4/0.75/0.556 | Correct after aligning the arm means with the posteriors |
 | B8 | A = [0.5, 1.2, 2.5, 3.0]; exposure effective items 3.87 | Correct |
 | Part A, essays, grading notes | Conceptual items checked against the unit content; the final's FPR question is consistent with the base-rate material | Correct |
 
@@ -353,7 +358,7 @@ README:
 | Claim | Check | Result |
 |---|---|---|
 | File table | `materials.md` and `data/` were missing from it | **Rows added** |
-| "Generated pages carry a comment saying so" | The builder wrote no such comment | **Builder now emits one on all 18 pages** |
+| "Generated pages carry a comment saying so" | The builder wrote no such comment | **Builder now emits one on all 20 pages** |
 | Page titles | The syllabus rendered "Algorithms of Attention · Algorithms of Attention" | **Builder no longer appends the site name when the title is the site name** |
 | Meta description | Table-first pages got `\| \| \|` as their description | **Builder now skips table lines** |
 | Build commands | Both scripts exist and run | Correct |
@@ -379,7 +384,7 @@ Solutions (`solutions.md`):
 | Coverage | Every problem label in the 8 units has a matching solution: 59/59, parsed mechanically | Correct |
 | Arithmetic spot-checks | P1.1 1.664 vs 1.588; P2.6 0.308; P3.2 3.8197; P4.1 flip points 3/7, 1/2, 2/3; P5.1 190,000 and 0.54; P5.3 1.5/1.0; P5.4 0.15/0.775 and 0.378; P6.3 arm 4; P7.2 2.230/2.946; P7.4 0.797; P8.1 32 vs 20 | Correct |
 | P1.2 grouping | Group 3 → `log₂(4)`, item 4 → `log₂(5)`; `b`-term delta 0.093 s | Correct; the doubled intercept is now stated |
-| P7.3 bounded confidence | Steps 1–2 recomputed by hand; a claimed consensus at step 3 was false (step 3 is `[0.389, 0.389, 0.5, 0.611, 0.611]`) | **Corrected to "converges toward 0.5"** |
+| P7.3 bounded confidence | Steps 1–2 recomputed by hand; the earlier step-3 values [0.389, …] were the ε = 0.3 update, not ε = 0.35 | **Corrected: step 3 under ε = 0.35 is [0.5, …], full consensus** |
 | P8.1 feed allocation | "All five hours: 20" contradicted the marginal table (the fifth hour is 0 for the feed) | **Corrected: first four hours, 20** |
 | P6.2 submodularity | The table checked only equal-size sets; three singleton-vs-pair inequalities were missing | **Added: 12 ≥ 9 in all three** |
 | P8.4 DSA row | The special-category ad ban is Art 26(3); minors are Art 28(2), not 28(1) | **Corrected** |
@@ -391,17 +396,15 @@ Session tooling:
 |---|---|---|
 | Auto-compaction is enabled | `~/.config/opencode/opencode.json`: `compaction.auto = true`, `buffer = 20000`, `keep.tokens = 20000` | Correct: on, with a 20k buffer and 20k kept tokens |
 
-## Open gaps (the next rounds)
+## Gaps and status
 
-
-
-| Gap | Why it is still open | Next probe |
+| Gap | Status | Next probe |
 |---|---|---|
 | Document verification | Resolved: Round 4 now covers the 8 units and the 10 remaining course documents | Re-verify a document whenever it is edited |
 | Citation re-verification | Closed by hand: all 10 NONE rows are verified against publisher or canonical pages, and one author name was corrected | Re-run `scripts/verify-citations.mjs` when the indexes respond, to refresh the automated match rate |
-| Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
+| Student testing | Open: no cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
-| Video/audio | No lecture media exists | Record one lecture; caption it; measure |
+| Video/audio | Open: no lecture media exists | Record one lecture; caption it; measure |
 | Problem-set solutions | Resolved: `solutions.md` has one worked solution for each of the 59 problems | Re-check an answer whenever its unit problem changes |
 
 ## How to rerun the loop

@@ -418,7 +418,7 @@ The strongest counter-case is that users want relevance, not a science experimen
 - Category 3: `0.4/0.1 = 4.0` (most amplified).
 - Category 4: `0.1/0.1 = 1.0`.
 
-Category 3 is amplified fourfold. To compensate, bring its exposure share back toward its pool share: reduce `q₃` by `0.3` and give that share to category 1, whose `q` is `0.2` below its pool share. That yields `q = [0.5, 0.3, 0.1, 0.1]` and `A = 1` everywhere. Other compensations are possible; the point is that amplification is a relative share, so one category's excess is another's deficit.
+Category 3 is amplified fourfold. To compensate, bring its exposure share back toward its pool share: reduce `q₃` by `0.3` and give that share to category 1, whose `q` is `0.3` below its pool share. That yields `q = [0.5, 0.3, 0.1, 0.1]` and `A = 1` everywhere. Other compensations are possible; the point is that amplification is a relative share, so one category's excess is another's deficit.
 
 **P7.2 (Effective items).** `H = −Σ p ln p`.
 
@@ -432,7 +432,7 @@ The second is more diverse by `0.717` effective items, about 32% more. Both have
 - Step 1: `[0.1, 0.3, 0.5, 0.7, 0.9] → [0.2, 0.3, 0.5, 0.7, 0.8]`.
 - Step 2: `[0.2, 0.3, 0.5, 0.7, 0.8] → [1/3, 1/3, 0.5, 2/3, 2/3]`.
 
-No stable clusters form at two steps. With spacing 0.2 and `ε = 0.35`, the chain stays connected: every agent can see at least its neighbors, so the group keeps converging toward the mean 0.5 rather than splitting. Step 3 gives `[0.389, 0.389, 0.5, 0.611, 0.611]` -- narrower, still one component. Clusters would require a gap larger than `ε`.
+No stable clusters form at two steps. With spacing 0.2 and `ε = 0.35`, the chain stays connected: every agent can see at least its neighbors, so the group keeps converging toward the mean 0.5 rather than splitting. Step 3 gives `[0.5, 0.5, 0.5, 0.5, 0.5]` -- full consensus at the mean, since the step-2 spread (1/3) is under `ε`. Clusters would require a gap larger than `ε`.
 
 **P7.4 (Judge calibration).** Observed agreement `a = 0.90`. Marginals: human positive `0.60`, judge positive `0.54`, so
 
@@ -484,7 +484,7 @@ The strongest counter-case is that users choose their feeds, so the algorithm on
 | 4 | 1 | 5 | alternative |
 | 5 | 0 | 4 | alternative |
 
-Welfare-maximizing: 1 hour feed, 4 hours alternative; total `10 + 7 + 6 + 5 + 4 = 32`. A feed maximizing its own total would take the first four hours and be indifferent to the fifth: `10 + 6 + 3 + 1 = 20`. It captures 20 for itself but lowers the person's total from 32 to 20. That gap is the attention externality.
+Welfare-maximizing: 1 hour feed, 4 hours alternative; total `10 + 7 + 6 + 5 + 4 = 32`. A feed maximizing its own total would take the first four hours and be indifferent to the fifth: `10 + 6 + 3 + 1 = 20`. It captures 20 for itself but lowers the person's total from 32 to 24 (the fifth hour still goes to the alternative, worth 4). That gap is the attention externality.
 
 **P8.2 (Auction).** Bids `[6, 4, 2]`, reserve 3: the winner is bidder 1, who pays `max(4, 3) = 4`; revenue 4. With reserve 5: still bidder 1, pays `max(4, 5) = 5`; revenue 5.
 

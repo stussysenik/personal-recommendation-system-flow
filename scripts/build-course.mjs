@@ -12,8 +12,10 @@ const OUT = join(ROOT, "site/course");
 // Fixed documents, then the units discovered from the folder.
 const FIXED = [
   "syllabus", "voice", "foundations", "readings", "case-studies",
-  "projects", "exams", "instructors", "glossary", "solutions", "README",
+  "projects", "exams", "instructors", "glossary", "solutions", "materials", "README",
 ];
+// Materials is the studio worksheet page; README is the "All materials" index.
+const URLS = { materials: "/course/studio-materials/", README: "/course/materials/" };
 const units = readdirSync(join(SRC, "units"))
   .filter((f) => f.endsWith(".md"))
   .sort();
@@ -22,7 +24,7 @@ const DOCS = [
   ...FIXED.map((name) => ({
     rel: `${name}.md`,
     src: join(SRC, `${name}.md`),
-    url: name === "README" ? "/course/materials/" : `/course/${name}/`,
+    url: URLS[name] ?? `/course/${name}/`,
   })),
   ...units.map((file) => {
     const slug = basename(file, ".md");

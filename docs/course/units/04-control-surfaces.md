@@ -8,7 +8,7 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Parameter lab |
 | Prerequisites | Units 1–3; Norman ch. 1–2 |
-| Assessment | Studio 4, midterm feed critique |
+| Assessment | Studio 4, Problem Set 2 (second half), midterm feed critique |
 
 ## Overview
 

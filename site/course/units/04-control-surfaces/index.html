@@ -37,7 +37,7 @@
       <article class="prose" data-source="units/04-control-surfaces.md">
         <h1 id="unit-4-control-surfaces">Unit 4 · Control Surfaces</h1>
 <blockquote><p>A control is a promise: if I change this, something I can see will change. A control that cannot keep that promise is a lie with a slider attached.</p></blockquote>
-<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">7–8</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Parameter lab</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 1–3; Norman ch. 1–2</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 4, midterm feed critique</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">7–8</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Parameter lab</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 1–3; Norman ch. 1–2</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 4, Problem Set 2 (second half), midterm feed critique</td></tr></tbody></table></div>
 <h2 id="overview">Overview</h2>
 <p>This unit is the hinge of the course: the model meets the person. We study the interface elements through which a user can inspect, understand, and steer a recommender, and we test them honestly. Most personalization interfaces fail in one of three ways: the control changes nothing visible, the explanation is decorative, or the default is the only real choice.</p>
 <p>The technical content is sensitivity analysis. If a control changes a weight, does the ranking change? By how much? Which items flip, and at what threshold? A control whose range never crosses a decision boundary is theater. A control whose effect is non-monotonic is confusing unless the preview shows it. We will compute both.</p>
@@ -109,10 +109,10 @@ i2 = i3   at t = 3/7 ≈ 0.429</code></pre>
 <p><strong>Proposition 1 (margin bound).</strong> If <code>|w·(φ(i) − φ(j))| ≥ m</code> for all adjacent pairs in the top-k and for the pair <code>(k, k+1)</code>, a perturbation <code>Δw</code> with <code>‖Δw‖·max_ij ‖φ(i) − φ(j)‖ &lt; m</code> cannot change the top-k. <em>Proof:</em> the score change is at most <code>‖Δw‖·‖φ(i) − φ(j)‖</code> by Cauchy–Schwarz, which is below the margin. ∎</p>
 <p>Consequence: report the margin. A slider whose entire range produces <code>Δscore &lt; m</code> is inert.</p>
 <p><strong>Counterfactual explanation as optimization.</strong></p>
-<pre><code>min_δ ‖δ‖  subject to  s(i + δ) &gt; s(j + δ) + margin</code></pre>
+<pre><code>min_δ ‖δ‖  subject to  s(i + δ) &gt; s(j) + margin</code></pre>
 <p>For a linear score, the closed form is <code>δ = (margin + s(j) − s(i)) · w / ‖w‖²</code>. It is the nearest point on the separating hyperplane. Two cautions: the nearest counterfactual may be implausible (change an immutable feature), and the explanation is only as faithful as the model.</p>
 <p><strong>Worked counterfactual.</strong> At <code>w = [0.5, 0.5]</code>, <code>i1</code> scores 0.5 and <code>i3</code> scores 0.6. To make <code>i1</code> beat <code>i3</code> with margin 0, move <code>i1</code> by <code>δ = 0.1 · [0.5, 0.5] / 0.5 = [0.1, 0.1]</code>, giving <code>i1 = [1.1, 0.1]</code> with score <code>0.6</code>. Ties are fragile; use a margin.</p>
-<p><strong>Calibration of confidence displays.</strong> If a UI shows "72% match", it must be calibrated on held-out data, or it must say "score" rather than "probability". A probability that is a monotone transform of a score is not a probability.</p>
+<p><strong>Calibration of confidence displays.</strong> If a UI shows "72% match", it must be calibrated on held-out data, or it must say "score" rather than "probability". A monotone transform of a score is not, without calibration, a probability.</p>
 <h2 id="applied-case-studies">Applied case studies</h2>
 <h3 id="case-41-spotifys-taste-profile">Case 4.1 · Spotify's taste profile</h3>
 <p><strong>What it is.</strong> A privacy-page view of inferred music preferences, derived from listening history.</p>
@@ -136,7 +136,7 @@ i2 = i3   at t = 3/7 ≈ 0.429</code></pre>
 <p><strong>What we do not know.</strong> How strongly each correction propagates.</p>
 <h3 id="case-45-the-dsas-non-personalized-option">Case 4.5 · The DSA's non-personalized option</h3>
 <p><strong>What it is.</strong> Article 38 of the EU Digital Services Act requires very large platforms to offer a recommender option that is not based on profiling.</p>
-<p><strong>Public record.</strong> The regulation's text is public. Implementations vary by platform and are audited by the Commission and vetted researchers.</p>
+<p><strong>Public record.</strong> The regulation's text is public. Implementations vary by platform and are supervised by the Commission, independently audited under Art. 37, with data access for vetted researchers under Art. 40.</p>
 <p><strong>Design lesson.</strong> A legal right to an alternative creates a design question: how good is the non-profiled feed? If it is deliberately worse, the "choice" is coerced. Regulation of a control is not regulation of its quality.</p>
 <p><strong>What we do not know.</strong> The comparative quality of the two modes on each platform, and how many people use the alternative.</p>
 <h2 id="studio-4-parameter-lab">Studio 4 · Parameter lab</h2>
