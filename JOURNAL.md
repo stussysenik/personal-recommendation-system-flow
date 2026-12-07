@@ -162,3 +162,9 @@
 - Fixed: B3 stated r̂ = 2.5 but its parameters gave 0.56; y is now [2.0, 1.5], so r̂ = 2.5 and one SGD step reaches 3.207.
 - Fixed: B4(c) asked Jaccard@2 exactly at the t = 0.5 tie; it now uses t = 0.4 (answer 1/3).
 - Evidence: scorecard Round 4 Exams table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Projects verification round
+
+- Verified: milestone weights (100), the final rubric (100), the 10-minute presentation split, eight studios matching the unit pages, and the studio-brief pointer (every unit has a studio section and rubric).
+- Fixed: Track A required at least 30 catalog items while the provided catalog has 20; the floor is now 20.
+- Evidence: scorecard Round 4 Projects table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

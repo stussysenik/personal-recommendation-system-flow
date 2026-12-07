@@ -304,6 +304,17 @@ Exams:
 | B8 | A = [0.5, 1.2, 2.5, 3.0]; exposure effective items 3.87 | Correct |
 | Part A, essays, grading notes | Conceptual items checked against the unit content; the final's FPR question is consistent with the base-rate material | Correct |
 
+Projects:
+
+| Claim | Check | Result |
+|---|---|---|
+| Milestone weights | 5 + 5 + 10 + 10 + 60 + 10 = 100 | Correct |
+| Final rubric weights | 10 + 20 + 25 + 20 + 10 + 10 + 5 = 100 | Correct |
+| Presentation split | 2 + 4 + 2 + 2 = 10 minutes | Correct |
+| Eight studios | The table has exactly 8 rows, one per unit, matching the `## Studio N` sections in the unit pages | Correct |
+| Studio briefs pointer | Every unit page carries a studio section and a rubric | Correct |
+| Track A catalog floor | Required "at least 30 items", but the provided catalog has 20 | **Lowered to 20** |
+
 ## Open gaps (the next rounds)
 
 

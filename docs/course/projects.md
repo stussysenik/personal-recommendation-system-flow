@@ -49,7 +49,7 @@ Design, build, and evaluate a small personal recommendation system, and write an
 
 Pick one in week 6:
 
-**Track A · The feed.** A working feed over a provided or collected catalog (at least 30 items), with candidate generation, ranking, a slate step, controls, and logging. Evaluate with an offline protocol and a small user study.
+**Track A · The feed.** A working feed over a provided or collected catalog (at least 20 items; the course catalog has 20), with candidate generation, ranking, a slate step, controls, and logging. Evaluate with an offline protocol and a small user study.
 
 **Track B · The control.** A deep study of one interaction: a control surface, an explanation panel, an audit tool, or a measurement instrument. Use the course feed or a real product (ethically, with consent and without scraping protected data). Evaluate with a user study and a technical analysis.
 
