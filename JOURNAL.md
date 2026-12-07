@@ -262,3 +262,8 @@
 - Unit 4's Dodge title aligned with readings.md.
 - COPPA: the FTC page 403s bots; the statute resolves at law.cornell.edu/uscode/text/15/6501 (HTTP 200), recorded in the scorecard.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Citation report refreshed
+
+- `node scripts/verify-citations.mjs` completed with Google Books and Semantic Scholar rate-limited throughout (Open Library once): MATCH 115 · WEAK 12 · NONE 10 of 137.
+- The two entries fixed this round (Dodge, Caplan) now match; the remaining WEAK and NONE rows are the hand-checked ones recorded above.
