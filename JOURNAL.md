@@ -168,3 +168,9 @@
 - Verified: milestone weights (100), the final rubric (100), the 10-minute presentation split, eight studios matching the unit pages, and the studio-brief pointer (every unit has a studio section and rubric).
 - Fixed: Track A required at least 30 catalog items while the provided catalog has 20; the floor is now 20.
 - Evidence: scorecard Round 4 Projects table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Instructors verification round
+
+- Verified: the 90-minute lecture shape sums to 90; every unit has exactly five "Seminar discussion" openers (counted mechanically); the data pointer resolves after the build; the variants match the syllabus and the eight-studio structure.
+- Fixed: the weekly-rhythm heading said two weeks per unit for all eight, but the syllabus gives Units 7-8 one week each and puts the midterm in week 9.
+- Evidence: scorecard Round 4 Instructors table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

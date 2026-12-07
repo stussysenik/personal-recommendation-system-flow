@@ -315,6 +315,16 @@ Projects:
 | Studio briefs pointer | Every unit page carries a studio section and a rubric | Correct |
 | Track A catalog floor | Required "at least 30 items", but the provided catalog has 20 | **Lowered to 20** |
 
+Instructors:
+
+| Claim | Check | Result |
+|---|---|---|
+| 90-minute lecture shape | 10 + 20 + 20 + 15 + 15 + 10 = 90 | Correct |
+| Weekly rhythm heading | Said "2 weeks per unit", but the syllabus gives Units 7–8 one week each | **Corrected** |
+| Five openers per unit | Counted mechanically: every unit has exactly 5 in `## Seminar discussion` | Correct |
+| Data pointer | `site/course/data/` exists after the build (copied from `docs/course/data/`) | Correct |
+| Lecture prep, variants, AI and human-subjects policy | Consistent with `syllabus.md` and the unit pages | Correct |
+
 ## Open gaps (the next rounds)
 
 

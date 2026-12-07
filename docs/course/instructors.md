@@ -13,7 +13,7 @@ An upper-level undergraduate or master's seminar, 12–40 students, with a studi
 - Access to the sample catalog and interaction log in `site/course/data/` once the site is built.
 - Readings: most are free online or available through a library. No single textbook is required; the annotated list in `readings.md` is the shelf.
 
-## The weekly rhythm (16 weeks, 2 weeks per unit, 8 units)
+## The weekly rhythm (16 weeks: two weeks per unit for Units 1–6, one each for Units 7–8, midterm in week 9)
 
 | Week | Seminar | Studio | Due |
 |---|---|---|---|
