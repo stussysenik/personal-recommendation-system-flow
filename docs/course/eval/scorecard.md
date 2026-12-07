@@ -225,6 +225,22 @@ Unit 6 · Dynamic Feed Programming:
 | P6.4 | Beta(3,7): mean 0.3, var 0.0191; Beta(8,12): mean 0.4, var 0.0114 | Solvable |
 | P6.6 | `0.1^10 = 10^-10` | Correct |
 
+Unit 7 · Synthetic Content and Consequence:
+
+| Claim | Check | Result |
+|---|---|---|
+| Effective-items worked example | Recomputed: H = 1.040, exp(H) = 2.83; [0.34, 0.33, 0.33] → ≈ 3 | Correct |
+| Cohen's κ examples | Recomputed: (0.8 − 0.5)/0.5 = 0.6; (0.95 − 0.9)/0.1 = 0.5 | Correct |
+| Amplification identity `Σ p A = 1` | Proved: `Σ q = 1` | Correct |
+| Bakshy 2015, Flaxman 2016, Huszár 2022, Guess 2023 summaries | Match the papers' findings and limits | Correct |
+| Reading list [R7-1]–[R7-12] | Matched against known records | Correct, except the two below |
+| [R7-12] AI Act Art. 50 | Attributed recommender disclosures to it; those are DSA Art. 27 | **Reworded to AI-generated content and deepfakes** |
+| Roose 2019 "Rabbit Hole" documentary | No such documentary; his 2019 work was NYT reporting | **Reworded to "reporting on a YouTube radicalization path"** |
+| P7.1 | Recomputed: A = [0.4, 1.0, 4.0, 1.0]; category 3 amplified 4×; category 1 suppressed to 0.4 | Solvable |
+| P7.2 | Recomputed: exp(H) = 2.23 vs 2.95 | Solvable |
+| P7.3 | Two synchronous steps give [0.4, 0.35, 0.5, 0.65, 0.6]; two clusters | Solvable |
+| P7.4 | Infeasible: 90/100 agreement with 60% and 55% marginals needs a half item (both+ = 52.5) | **Judge marginal changed to 54% (both+ = 52, κ ≈ 0.80)** |
+
 ## Open gaps (the next rounds)
 
 

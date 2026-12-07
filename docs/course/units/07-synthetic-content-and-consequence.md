@@ -57,7 +57,7 @@ Design, law, and synthetic media:
 
 - [R7-10] Arvind Narayanan and Sayash Kapoor, *AI Snake Oil* (2024), ch. on generative AI.
 - [R7-11] C2PA / Content Credentials specification, v1.x–2.x (read the overview).
-- [R7-12] EU AI Act, Article 50 (transparency for AI-generated content and recommender disclosures), as adopted.
+- [R7-12] EU AI Act, Article 50 (transparency obligations for AI-generated content and deepfakes), as adopted.
 
 ## Lecture
 
@@ -197,7 +197,7 @@ With 80% agreement and 50% chance, `κ = 0.6`: moderate. With 95% and 90%, `κ =
 
 **What it is.** A disagreement about whether YouTube's recommendations push people toward extreme content.
 
-**Public record.** Ribeiro et al. (FAT* 2020) audited channel-to-channel migration using public data and found paths from milder to more extreme channels in some communities. Ledwich and Zaitsev (2020) analyzed recommendation chains and argued there was no systematic rabbit hole. Tufekci's 2018 op-ed and Roose's 2019 "Rabbit Hole" documentary popularized the strong claim. YouTube has said it reduced borderline recommendations.
+**Public record.** Ribeiro et al. (FAT* 2020) audited channel-to-channel migration using public data and found paths from milder to more extreme channels in some communities. Ledwich and Zaitsev (2020) analyzed recommendation chains and argued there was no systematic rabbit hole. Tufekci's 2018 op-ed and Roose's 2019 reporting on a YouTube radicalization path popularized the strong claim. YouTube has said it reduced borderline recommendations.
 
 **Design lesson.** The studies differ in data, measures, and definitions of "extreme". A path exists does not mean people walk it; people walking it does not mean the recommendation caused it. The effect layer needs experiments or instruments.
 
@@ -247,7 +247,7 @@ With 80% agreement and 50% chance, `κ = 0.6`: moderate. With 95% and 90%, `κ =
 
 **P7.3 (Bounded confidence).** Five agents with opinions `[0.1, 0.3, 0.5, 0.7, 0.9]`, `ε = 0.35`, `μ = 0.5`. Run two synchronous steps. Which clusters form?
 
-**P7.4 (Judge calibration).** An LLM judge agrees with humans on 90 of 100 items; the human labels are 60% positive, and the judge labels 55% positive. Compute chance agreement using `a_e = p_h(+)·p_j(+) + p_h(−)·p_j(−)` and κ.
+**P7.4 (Judge calibration).** An LLM judge agrees with humans on 90 of 100 items; the human labels are 60% positive, and the judge labels 54% positive. Compute chance agreement using `a_e = p_h(+)·p_j(+) + p_h(−)·p_j(−)` and κ.
 
 **P7.5 (Evidence appraisal).** Compare Ribeiro et al. and Ledwich–Zaitsev: data, measure, claim, limitation. Write the sentence you would put in a news article that neither author would object to.
 

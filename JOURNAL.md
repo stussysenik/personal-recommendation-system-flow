@@ -116,3 +116,12 @@
 - Fixed: Case 6.4 said "regulators have demanded DSA risk assessments", which overstates an ad-hoc demand; the DSA's systemic-risk assessment is a statutory obligation for very large platforms.
 - Recomputed problems: P6.1 (λ = 0.3 → a, d, c, b; divergence at λ = 0.8), P6.2 (submodular on all pairs, greedy 8 = optimum), P6.3 (arm 4 at 2.451), P6.4 (means 0.3 / 0.4, variances 0.0191 / 0.0114), P6.6 (10^-10).
 - Evidence: scorecard Round 4 Unit 6 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 7 verification round
+
+- Verified: the effective-items example (H = 1.040, 2.83; ≈ 3), the κ examples (0.6, 0.5), the amplification identity, and the Bakshy / Flaxman / Huszár / Guess summaries against the papers' findings.
+- Fixed: P7.4 was infeasible — 90/100 agreement with 60% and 55% marginals requires both+ = 52.5; the judge marginal is now 54% (both+ = 52, κ ≈ 0.80).
+- Fixed: "Roose's 2019 'Rabbit Hole' documentary" named a documentary that does not exist; his 2019 work was NYT reporting.
+- Fixed: [R7-12] attributed recommender disclosures to AI Act Art. 50; those are DSA Art. 27, so the entry now names only AI-generated content and deepfakes.
+- Recomputed problems: P7.1 (A = [0.4, 1.0, 4.0, 1.0]), P7.2 (2.23 vs 2.95), P7.3 ([0.4, 0.35, 0.5, 0.65, 0.6]).
+- Evidence: scorecard Round 4 Unit 7 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
