@@ -197,7 +197,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Ferenc Huszár, Sofia Ira Ktena, Conor O'Brien, Luca Belli, Andrew Schlaikjer, Moritz Hardt, "Algorithmic Amplification of Politics on Twitter" (*PNAS*, 2022). A controlled comparison of algorithmic and chronological exposure.
 - Manoel Ribeiro, Raphael Ottoni, Robert West, Virgílio Almeida, Wagner Meira, "Auditing Radicalization Pathways on YouTube" (FAT* 2020). Migration measures, and their limits.
 - Marc Ledwich, Anna Zaitsev, "Algorithmic Extremism: Examining YouTube's Rabbit Hole of Radicalization" (*First Monday*, 2020). The counter-measure, and what changes when the measure changes.
-- Andrew Guess, Jennifer Pan, Pablo Barberá, and others, "How Do Social Media Feed Algorithms Affect Attitudes and Behavior in an Election Campaign?" (*Science*, 2023). Randomization at the effect layer.
+- Andrew Guess, Neil Malhotra, Jennifer Pan, Pablo Barberá, and others, "How Do Social Media Feed Algorithms Affect Attitudes and Behavior in an Election Campaign?" (*Science*, 2023). Randomization at the effect layer.
 - Sandra González-Bailón, and others, "Asymmetric Ideological Segregation in Exposure to Political News on Facebook" (*Science*, 2023). Exposure decomposition with platform data.
 - C. Thi Nguyen, "Echo Chambers and Epistemic Bubbles" (*Episteme*, 2020). A precise distinction the public debate lacks.
 

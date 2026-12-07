@@ -267,3 +267,11 @@
 
 - `node scripts/verify-citations.mjs` completed with Google Books and Semantic Scholar rate-limited throughout (Open Library once): MATCH 115 · WEAK 12 · NONE 10 of 137.
 - The two entries fixed this round (Dodge, Caplan) now match; the remaining WEAK and NONE rows are the hand-checked ones recorded above.
+
+## 2026-12-07 — Author-level verification of the MATCH rows
+
+- Compared every MATCH record's author with its entry text; resolved the 16 mismatches by exact-title lookup (Crossref, OpenAlex, arXiv, Open Library) plus primary sources for the 4 unindexed rows (Simon 1971, Sandvig 2014, Barocas 2014, Niiler 2019).
+- All were index noise or later editions except one real error: Guess et al. listed Pan before Malhotra; the Science 2023 order is Guess, Malhotra, Pan, Barberá. Fixed in readings.md.
+- Confirmed via OpenAlex: BPR (Rendle et al., UAI 2009), NCF (He et al., WWW 2017), Chapelle/Li (NeurIPS 2011); via Crossref: Tang et al. KDD 2010, Bakshy et al. EC 2012, Huszár et al. PNAS 2022.
+- With all 115 MATCH, 14 WEAK and 10 NONE rows now hand-checked, the resource list is verified by hand; the automated report stays source-limited until Google Books and Semantic Scholar stop returning 429.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
