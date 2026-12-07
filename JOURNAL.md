@@ -181,3 +181,9 @@
 - Fixed: "two weeks per unit" is false for Units 7-8, which get one week each.
 - Fixed: problem-set due dates disagreed across syllabus, instructors and unit pages. Normalized to the stated rule "two units per set": PS1 = U1-2 (wk 4), PS2 = U3-4 (wk 9), PS3 = U5-6 (wk 13), PS4 = U7-8 (wk 15); the U3, U6 and U7 assessment rows now match.
 - Evidence: scorecard Round 4 Syllabus table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Voice verification round
+
+- Verified: the three-layer model, the critique moves, the five-sentence check, the accessibility rules, and the before/after examples are internal guidance with no factual claims, consistent with the studio rubrics.
+- Fixed: the 90-minute lecture table summed to 90 but described a different lecture from instructors.md (10/25/10/25/15/5 vs 10/20/20/15/15/10). The duplicate is removed; instructors.md owns the shape, and voice.md keeps the writing rules and board plan.
+- Evidence: scorecard Round 4 Voice table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

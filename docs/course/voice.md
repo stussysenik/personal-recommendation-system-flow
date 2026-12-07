@@ -59,16 +59,9 @@ No praise sandwich. No verdict without a criterion. No proposal without a trade-
 
 If a slide, abstract, or section summary needs more than five sentences to say what it is for, it has not decided yet. Cut until it has.
 
-## Lecture shape (90 minutes)
+## Lecture shape
 
-| Minute | Move |
-|---|---|
-| 0–10 | A concrete case and one question |
-| 10–35 | Mechanism 1: formal core, derived |
-| 35–45 | Break; one written question from the room |
-| 45–70 | Mechanism 2: interface and human side |
-| 70–85 | Return to the case; what changed in your understanding |
-| 85–90 | Three-sentence recap and the reading for next time |
+The minute-by-minute plan lives in `instructors.md`. For writing, two rules matter more than the timing: never open with a definition, and never leave one without an example.
 
 Board plan: one column for the formal core, one for the case, one for open questions. Never erase the open questions.
 

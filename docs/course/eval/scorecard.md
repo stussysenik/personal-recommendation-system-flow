@@ -335,6 +335,14 @@ Syllabus:
 | Schedule length | "Sixteen weeks, two weeks per unit" contradicted the table, which gives Units 7–8 one week each | **Corrected** |
 | Problem-set due dates | Syllabus said PS1–2 at week 9 and PS3–4 at week 14; instructors has PS1 due week 4, and the unit rows split PS1 over U1–2 and PS3 over U6–7 | **Normalized to the stated rule (two units per set): PS1 = U1–2 (wk 4), PS2 = U3–4 (wk 9), PS3 = U5–6 (wk 13), PS4 = U7–8 (wk 15); U3, U6, U7 rows corrected** |
 
+Voice:
+
+| Claim | Check | Result |
+|---|---|---|
+| Three layers (durable/dated/open) | Matches the unit pages' use of dates and open-question boxes | Correct |
+| Lecture-shape table | Summed to 90 but described the same lecture differently from `instructors.md` (10/25/10/25/15/5 vs 10/20/20/15/15/10) | **Duplicate table removed; `instructors.md` owns the shape** |
+| Critique moves, five-sentence check, accessibility, before/after | Internal guidance; no factual claims; consistent with the studio rubrics | Correct |
+
 ## Open gaps (the next rounds)
 
 
