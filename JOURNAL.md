@@ -290,3 +290,8 @@
 - Added a "Big data society" section to `readings.md` with 21 monographs in six themes: fundamentals (Scott, Porter, Daston & Galison, Gitelman), classification (Bowker & Star, Fourcade & Healy, Cheney-Lippold), race/gender/voice (Benjamin, Buolamwini, D'Ignazio & Klein, McIlwain, Hicks), labor/surveillance/self (Schüll, Brayne, Beltrán), ethics and politics (Amoore, Couldry & Mejias, Thylstrup, Airoldi), modernity and post-modernity (Lyotard, Bauman, plus Foucault cross-referenced from Unit 8).
 - Verification: every entry checked against Open Library by exact title and author before entering; Data Feminism and We Are Data needed a second, simpler query after empty responses.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Polythematic note on the society shelf
+
+- Owner direction: the shelf should say out loud how to hold it. Added a closing paragraph to the modernity section of `readings.md` (docs/course/readings.md:321): the modern confidence in numbers and the post-modern suspicion are both kept, and pluralism is a discipline of judgment, not relativism.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms; site rebuilt.

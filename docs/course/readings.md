@@ -318,6 +318,8 @@ The books below follow one arc: how data becomes knowledge, how categories make 
 - Zygmunt Bauman, *Liquid Modernity* (2000). Identity, work and community loosened into flows; read it for the self that a feed is built to hold.
 - Michel Foucault, *Discipline and Punish* (1975) (Unit 8). The modern discipline that big data perfects: the gaze that individualizes by record.
 
+A note on how to hold this shelf: it is polythematic on purpose. The modern state's confidence in numbers and the post-modern suspicion that there is no innocent ground are both true, and both stay. Nobody holds it all; the discipline is to hold incompatible frames at once, answer each inside its own commitments, and still say which one applies here. Weber's warring gods, Berlin's fox, Haraway's situated knowledges and Lyotard's little narratives are four names for the same posture: truths are local, not optional.
+
 ## Studio references (all units)
 
 | Work | Use |
