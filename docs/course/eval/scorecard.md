@@ -373,6 +373,7 @@ Glossary:
 
 | Gap | Why it is still open | Next probe |
 |---|---|---|
+| Document verification | Resolved: Round 4 now covers the 8 units and the 10 remaining course documents | Re-verify a document whenever it is edited |
 | Citation re-verification | No doubtful entry remains, but a rate-limited run leaves real works unmatched in the report | Re-run `scripts/verify-citations.mjs` when Semantic Scholar and Google Books are available; treat NONE rows as triage, not as missing works |
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
