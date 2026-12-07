@@ -184,6 +184,19 @@ Unit 3 · The Shape of Personalization:
 | Studio data files | `site/course/data/` did not exist anywhere in the repo | **Created `docs/course/data/sample-catalog.json` (20 items) and `interactions.json` (50 events, 10 users, temporal order) and made the builder copy them** |
 | P3.7 NDCG | Recomputed: DCG 3.931, ideal 4.762, NDCG@4 = 0.825 | Solvable |
 
+Unit 4 · Control Surfaces:
+
+| Claim | Check | Result |
+|---|---|---|
+| Norman's two gulfs, Shneiderman 1983 principles, Tintarev–Masthoff seven aims | Matched against the cited works | Correct |
+| Sensitivity worked example | Recomputed flip points 0.5, 2/3, 3/7 and all four region orders | Correct |
+| Counterfactual closed form and example | Recomputed `δ = [0.1, 0.1]` → score 0.6 | Correct |
+| Margin bound | Stated only for adjacent pairs inside the top-k, missing the k / k+1 boundary | **Boundary pair added** |
+| DSA Articles 27, 28, 38 | Recommender transparency, ad transparency, non-profiled option | Correct |
+| YouTube case "the paper predates these controls" | Not verifiable | **Reworded to "does not describe these controls"** |
+| "Shneiderman et al." for *Human-Centered AI* (2022) | The book has one author | **Corrected** |
+| P4.1–P4.3 | Recomputed: Jaccard 3/7; `δ = [0.115, 0.077]` | Solvable |
+
 ## Open gaps (the next rounds)
 
 

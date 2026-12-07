@@ -192,7 +192,7 @@ Plot `Jaccard@k` against the slider. A flat line means the control does nothing 
 
 **Definition (sensitivity).** The flip set of weights `w` for pair `(i, j)` is `{w : w·(φ(i) − φ(j)) = 0}`. The ranking is locally constant on each open region of weight space cut by these hyperplanes.
 
-**Proposition 1 (margin bound).** If `|w·(φ(i) − φ(j))| ≥ m` for all adjacent pairs in the top-k, a perturbation `Δw` with `‖Δw‖·max_ij ‖φ(i) − φ(j)‖ < m` cannot change the top-k. *Proof:* the score change is at most `‖Δw‖·‖φ(i) − φ(j)‖` by Cauchy–Schwarz, which is below the margin. ∎
+**Proposition 1 (margin bound).** If `|w·(φ(i) − φ(j))| ≥ m` for all adjacent pairs in the top-k and for the pair `(k, k+1)`, a perturbation `Δw` with `‖Δw‖·max_ij ‖φ(i) − φ(j)‖ < m` cannot change the top-k. *Proof:* the score change is at most `‖Δw‖·‖φ(i) − φ(j)‖` by Cauchy–Schwarz, which is below the margin. ∎
 
 Consequence: report the margin. A slider whose entire range produces `Δscore < m` is inert.
 
@@ -224,7 +224,7 @@ For a linear score, the closed form is `δ = (margin + s(j) − s(i)) · w / ‖
 
 **What it is.** Two granularity levels of negative feedback.
 
-**Public record.** YouTube's help documentation describes both controls and states that they affect recommendations. The 2016 recommender paper describes a ranking model over watch history; it predates these controls.
+**Public record.** YouTube's help documentation describes both controls and states that they affect recommendations. The 2016 recommender paper describes a ranking model over watch history; it does not describe these controls.
 
 **Design lesson.** The pair is a model of intent: dislike this *video* vs dislike this *source*. Good controls offer the right granularity. Missing granularities ("not at this time of day", "not in this context") are the next design space.
 
@@ -321,7 +321,7 @@ One page: describe a control you use that you now believe is theater. What evide
 
 ## Further reading
 
-- Ben Shneiderman et al., "Human-Centered AI" (2022), ch. on control and oversight.
+- Ben Shneiderman, *Human-Centered AI* (2022), ch. on control and oversight.
 - F. Maxwell Harper and Joseph Konstan, "The MovieLens Datasets: History and Context" (2015), for how to run a controlled study.
 - Saleema Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019), the 18 guidelines.
 - Jonathan Dodge et al., "Explaining Models: An Empirical Study of How Explanations Impact Justification" (IUI 2019).
