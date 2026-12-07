@@ -103,3 +103,9 @@
 - Fixed: the margin bound now includes the k / k+1 boundary pair, which the top-k argument needs.
 - Fixed: "the paper predates these controls" (unverifiable) became "does not describe these controls"; "Shneiderman et al." became Shneiderman for the single-author 2022 book.
 - Evidence: scorecard Round 4 Unit 4 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 5 verification round
+
+- Verified: the power rule and example (SE 0.000984, z 2.03, power 53%, n ≈ 194k), CUPED (36%, 1.56×), the fairness example (FNR 0.10 vs 0.77), the OPE formulas, and the SDT/instrument claims.
+- Fixed: P5.4 was infeasible as written; at base rate 15% and FPR 0.2 the maximum PPV is 0.469, so PPV = 0.6 had no solution and FNR came out negative. FPR is now 0.1, giving FNR 0.15 vs 0.775.
+- Evidence: scorecard Round 4 Unit 5 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

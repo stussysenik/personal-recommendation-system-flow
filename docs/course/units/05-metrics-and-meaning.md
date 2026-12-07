@@ -286,7 +286,7 @@ Defenses:
 
 **P5.3 (OPE).** Four logged events: `(a, π₀=0.5, r=1)`, `(b, 0.5, 0)`, `(a, 0.25, 1)`, `(b, 0.25, 0)`. The target policy always chooses `a`. Compute IPS and SNIPS. Explain the difference and which you would trust less.
 
-**P5.4 (Fairness).** Two groups, base rates 15% and 40%, PPV = 0.6, FPR = 0.2. Compute the FNR for each. Which criterion would you give up, and what is the cost to whom?
+**P5.4 (Fairness).** Two groups, base rates 15% and 40%, PPV = 0.6, FPR = 0.1. Compute the FNR for each. Which criterion would you give up, and what is the cost to whom?
 
 **P5.5 (Gaming).** For "7-day retention", list three ways to raise it without making the product better. For each, name a guardrail that would catch it.
 

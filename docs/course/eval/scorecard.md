@@ -197,6 +197,19 @@ Unit 4 · Control Surfaces:
 | "Shneiderman et al." for *Human-Centered AI* (2022) | The book has one author | **Corrected** |
 | P4.1–P4.3 | Recomputed: Jaccard 3/7; `δ = [0.115, 0.077]` | Solvable |
 
+Unit 5 · Metrics and Meaning:
+
+| Claim | Check | Result |
+|---|---|---|
+| Power rule and worked example | Recomputed: SE 0.000984, z 2.03, p 0.042, power 53%, `n ≈ 194k` | Correct |
+| CUPED | Recomputed: 36% variance cut, 1.56× effective sample | Correct |
+| Fairness worked example | Recomputed: FNR 0.10 vs 0.77 | Correct |
+| OPE formulas (IPS, SNIPS, DR) | Standard definitions | Correct |
+| SDT needs, WEMWBS, PHQ-9 | Ryan–Deci; validated instruments | Correct |
+| P5.4 | Infeasible: at base rate 15% and FPR 0.2 the maximum PPV is 0.469, so PPV = 0.6 has no solution | **FPR changed to 0.1 (FNR 0.15 vs 0.775)** |
+| P5.3 | Recomputed: IPS 1.5, SNIPS 1.0 | Solvable |
+| Further-reading references | Matched against known records | Correct |
+
 ## Open gaps (the next rounds)
 
 
