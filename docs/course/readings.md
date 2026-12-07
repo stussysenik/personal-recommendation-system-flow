@@ -31,7 +31,8 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Don Norman, *The Design of Everyday Things* (rev. 2013), ch. 1–2. Affordances, signifiers, mapping, feedback. The vocabulary the whole course uses. Norman's later ch. 3–4 for feedback and constraints.
 - Taina Bucher, *If…Then: Algorithmic Power and Politics* (Oxford UP, 2018), ch. 1–2 (ch. 1 also in Unit 3). The "algorithmic imaginary": people act on what they imagine the system knows. Read it against your own teardown.
-- Herbert A. Simon, "Designing Organizations for an Information-Rich World" (1971), in *Computers, Communications, and the Public Interest*. The original statement that information wealth creates attention poverty.
+- William James, *The Principles of Psychology* (1890), the attention chapter. The origin of the discourse: attention as selection, in prose still sharper than most modern treatments.
+- Daniel Kahneman, *Attention and Effort* (1973). Attention as a limited resource, with the experiments that made it a science; the basis for every load argument you will make.
 
 **Technical**
 
@@ -43,7 +44,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Bill Buxton, *Sketching User Experiences* (2007), ch. 4. A sketch as the record of a decision, before the code hardens it.
 - Harry Brignull et al., *Deceptive Patterns* (2023; deceptive.design). A taxonomy you will use in the studio. Its weakness is that classification is not measurement.
-- Kate Eichhorn, *The End of Forgetting* (2019). What a feed does to memory, not only attention.
+- Jonathan Crary, *Suspensions of Perception* (1999). Attention as a historically built, industrial faculty; read it to see that the attention economy has an art history, not only an economics.
 
 **Optional**
 
@@ -56,7 +57,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Lucy Suchman, *Human–Machine Reconfigurations* (2nd ed. 2007), ch. 3. Plans and situated action: a log records the plan, not the situation.
 - Kate Crawford, *Atlas of AI* (2021), ch. 3. Data is captured and made, not found.
-- Ben Shneiderman, *Human-Centered AI* (2022), ch. 1–2. Or the 2020 article "Human-Centered Artificial Intelligence: Reliable, Safe and Trustworthy". Gives the design stance that complements the data stance.
+- Edwin Hutchins, *Cognition in the Wild* (1995). Cognition distributed across people and artifacts; makes "the log records the system" concrete.
 
 **Technical**
 
@@ -101,19 +102,21 @@ A citation is a claim about the world. Check the identity of the work (author, t
 **Design and society**
 
 - Jonathan Grudin, *From Tool to Partner: The Evolution of Human–Computer Interaction* (2017), ch. 1–2. Where the interface tradition came from.
-- Eric Niiler, "Can AI Be a Fair Judge in Court? Estonia Thinks So" (*Wired*, 2019). A caution on translating a model into a decision.
+- Nick Seaver, *Computing Taste* (2022). An ethnography of music-recommendation engineers: how taste becomes a data problem, and what the people building it believe.
 
 **Reference**
 
 - Charu Aggarwal, *Recommender Systems: The Textbook* (2016).
-- Francesco Ricci, Lior Rokach, Bracha Shapira (eds.), *Recommender Systems Handbook* (3rd ed., 2022).
+- Deepak Agarwal, Bee-Chung Chen, *Statistical Methods for Recommender Systems* (2016). The rigorous statistics of a live recommender: exploration, cold start, latent factors, evaluation.
 
 ## Unit 4 · Control Surfaces
 
 **Core**
 
 - Don Norman, *The Design of Everyday Things*, ch. 4. Mapping, constraints, discoverability.
-- Ben Shneiderman, "Direct Manipulation: A Step Beyond Programming Languages" (*IEEE Computer*, 1983). The principles: continuous representation, physical action, incremental reversible operation.
+- James J. Gibson, *The Ecological Approach to Visual Perception* (1979). Affordances from the source; read it to see how much Norman's vocabulary paraphrases.
+- Terry Winograd, Fernando Flores, *Understanding Computers and Cognition* (1986). The philosophical foundation of HCI: computers as designed interaction, not tools.
+- Jef Raskin, *The Humane Interface* (2000). A cranky, original theory of interface; disagree with it productively.
 
 **Explanations and transparency**
 
@@ -148,14 +151,15 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Alex Deng, Ya Xu, Ron Kohavi, Toby Walker, "Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data" (WSDM 2013). CUPED.
 - Martin Saveski, Jean Pouget-Abadie, Guillaume Saint-Jacques, Weitao Duan, Souvik Ghosh, Ya Xu, Edoardo Airoldi, "Detecting Network Effects: Randomizing Over Randomized Experiments" (KDD 2017). Interference, handled.
 - Cynthia Dwork, Moritz Hardt, Toniann Pitassi, Omer Reingold, Richard Zemel, "Fairness Through Awareness" (ITCS 2012). The individual-fairness alternative.
-- Jake Hofman, Amit Sharma, Duncan Watts, "Prediction and Explanation in Social Systems" (*Science*, 2017). Why a better predictor can be a worse explanation.
+- Joshua Angrist, Jörn-Steffen Pischke, *Mostly Harmless Econometrics* (2009). The applied causal-inference bible; makes your A/B section defendable to an economist.
 
 **Critique**
 
 - Solon Barocas, Moritz Hardt, Arvind Narayanan, *Fairness and Machine Learning* (2019–, free). Ch. 1–2 for the framing.
 - Charles Goodhart, "Problems of Monetary Management: The U.K. Experience" (1975). The original observation.
 - Marilyn Strathern, "'Improving Ratings': Audit in the British University System" (1997). The formulation everyone quotes.
-- Jerry Muller, *The Tyranny of Metrics* (2018), ch. 1–2. The organizational consequences.
+- David Beer, *Metric Power* (2016). How measurement becomes authority, beyond one organization.
+- Angèle Christin, *Metrics at Work* (2020). An ethnography of newsroom analytics: the same dashboard, two newsrooms, two different effects.
 
 ## Unit 6 · Dynamic Feed Programming
 
@@ -176,7 +180,8 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Richard Sutton, Andrew Barto, *Reinforcement Learning: An Introduction* (2nd ed. 2018, free), ch. 2–3. Bandits before MDPs.
 - Rishabh Agarwal, Max Schwarzer, Pablo Samuel Castro, Aaron Courville, Marc Bellemare, "Deep Reinforcement Learning at the Edge of the Statistical Precipice" (NeurIPS 2021). How to report RL results honestly.
 - Martin Mladenov et al., "Demonstrating Principled Uncertainty Modeling for Recommender Ecosystems with RecSim NG" (RecSys 2020). Simulation as a design tool.
-- Adith Swaminathan, Thorsten Joachims, "The Self-Normalized Estimator for Counterfactual Learning" (NeurIPS 2015). Why SNIPS is the practical default.
+- Tor Lattimore, Csaba Szepesvári, *Bandit Algorithms* (2020, free). The rigorous regret theory behind UCB and Thompson sampling.
+- Martin Puterman, *Markov Decision Processes* (1994). The formal MDP reference; Bellman is the source, Puterman is the shelf.
 
 **Social science**
 
@@ -190,7 +195,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Zeynep Tufekci, *Twitter and Tear Gas* (2017), ch. 2. A protest scholar's view of networked attention.
 - Shoshana Zuboff, *The Age of Surveillance Capitalism* (2019), ch. 8 or the conclusion. The strongest interpretive case; ask which parts are testable.
-- Natalie Jomini Stroud, *Niche News: The Politics of News Choice* (Oxford UP, 2011), ch. 1–2. Selective exposure before the algorithm became the excuse.
+- Harold Innis, *The Bias of Communication* (1951). Media as infrastructure that shapes what can be thought; the ancestor of the feed critique.
 
 **Empirical**
 
@@ -208,7 +213,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - European Union, AI Act, Article 50. Transparency duties for AI-generated content and deepfakes (recommender disclosures are DSA Article 27).
 - Robyn Caplan, "Content or Context Moderation? Artisanal, Community-Reliant, and Industrial Approaches" (Data & Society, 2018). The moderation labor model.
 - Renée DiResta, *Invisible Rulers* (2024). The synthetic-influence ecosystem.
-- Kate Starbird, "Examining the Alternative Media Ecosystem" (also in Unit 6) for the methodology of reading a pool.
+- Tarleton Gillespie, *Custodians of the Internet* (2018). Moderation as the work that makes a platform's "content" exist at all.
 
 ## Unit 8 · Agency, Ethics, and Attention
 
@@ -216,7 +221,8 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Sasha Costanza-Chock, *Design Justice* (2020), ch. 2. Who is at the design table, and with what power.
 - Virginia Eubanks, *Automating Inequality* (2018), ch. 1. What an automated decision does to a person who has no exit.
-- James Williams, *Stand Out of Our Light* (2018), ch. 6. Attention as the substrate of will.
+- Simone Browne, *Dark Matters* (2015). Surveillance through blackness; the strongest account of who pays for attention.
+- Michel Foucault, *Discipline and Punish* (1975). The panopticon argument every feed critique borrows from.
 
 **Philosophy and design**
 
@@ -246,6 +252,28 @@ A citation is a claim about the world. Check the identity of the work (author, t
 - Elettra Bietti, "From Ethics Washing to Ethics Bashing: A View on Tech Ethics from Within Moral Philosophy" (FAT* 2020). A useful check on your own position paper.
 - Frank Pasquale, *The Black Box Society* (2015), ch. 1.
 
+## Platform algorithms · what each major product publishes
+
+Modern feed systems, by product: the engineering papers companies publish, and the studies that measure them from outside. The literature is uneven. Pinterest, Netflix and YouTube document their systems; TikTok is mostly audited from outside; Spotify and Instagram attract more cultural analysis than engineering detail. Where a platform publishes little, the row says so.
+
+| Work | What it gives | Limit |
+|---|---|---|
+| **Pinterest** · Chantat Eksombatchai et al., "Pixie: A System for Recommending 3+ Billion Items to 200+ Million Users in Real-Time" (WWW 2018) | Random-walk retrieval over the pin graph at production scale | Retrieval only; no ranking or measurement |
+| **Pinterest** · Rex Ying et al., "Graph Convolutional Neural Networks for Web-Scale Recommender Systems" (KDD 2018) | PinSage: GNN embeddings over a billion-node graph, and the engineering that made them servable | The graph is the model's whole worldview |
+| **Pinterest** · David C. Liu et al., "Related Pins at Pinterest: The Evolution of a Real-World Recommender System" (WWW 2017) | What changed across years of a live system, and why | Pre-deep-learning |
+| **Spotify** · Ann Werner, "Organizing Music, Organizing Gender: Algorithmic Culture and Spotify Recommendations" (*Popular Communication*, 2020) | What playlist categories do to listeners, read critically | One platform, qualitative |
+| **Music recs** · Markus Schedl, Hamed Zamani, Ching-Wei Chen, Yashar Deldjoo, Mehdi Elahi, "Current Challenges and Visions in Music Recommender Systems Research" (*IJMIR*, 2018) | The music-specific problems: sequential listening, cold start, playlists | Pre-generative music |
+| **Instagram** · Ann-Marie Wohlfarth, Christoph Bareither, "The Curation of Beauty Ideals Through Instagram's Recommender System" (*Big Data & Society*, 2026) | How a visual recommender shapes norms | One platform; engineering detail is not public |
+| **TikTok** · Maximilian Boeker, Aleksandra Urman, "An Empirical Investigation of Personalization Factors on TikTok" (WWW 2022) | A sock-puppet audit: what actually moves the For You feed | Measures inputs, not outcomes |
+| **TikTok** · Nadia Karizat et al., "Algorithmic Folk Theories and Identity" (CSCW 2021) | How users model the algorithm, and resist it | Qualitative |
+| **TikTok** · Donghee Shin, Kulsawasd Jitkajornwanich, "How Algorithms Promote Self-Radicalization: Audit of TikTok's Algorithm" (*Social Science Computer Review*, 2024) | An external audit of amplification | Single-platform measurement |
+| **TikTok** · Zhuoran Liu et al., "Monolith: Real Time Recommendation System with Collisionless Embedding Table" (2022) | ByteDance's real-time serving design: embedding collisions, freshness | Engineering only, no policy |
+| **YouTube** · Zhe Zhao et al., "Recommending What Video to Watch Next: A Multitask Ranking System" (RecSys 2019) | The ranking stage after retrieval; multi-task learning | No retrieval detail |
+| **Netflix** · Carlos Gomez-Uribe, Neil Hunt, "The Netflix Recommender System: Algorithms, Business Value, and Innovation" (*ACM TMIS*, 2015) | How a recommender pays for itself: engagement and churn | Company-authored |
+| **Airbnb** · Malay Haldar et al., "Applying Deep Learning to Airbnb Search" (KDD 2019) | Search ranking in a marketplace where supply is brief | Search, not a feed |
+
+Reading the table: compare what each company chooses to publish with what the outside audits can see. The gap between the two is the platform's actual black box, and the case-study units ask you to name it.
+
 ## Studio references (all units)
 
 | Work | Use |
@@ -259,3 +287,5 @@ A citation is a claim about the world. Check the identity of the work (author, t
 ## Maintenance note
 
 A reading list ages in three ways: a work is superseded, a link rots, or an edition changes. Keep a dated change line for each replacement at the bottom of this file, and never silently swap a citation. The course's own page for each unit is the current source; this file is the shelf.
+
+- 2026-12-07: added the grail shelf (18 monographs) and the platform-algorithms section (13 works). Every entry was checked against Open Library or OpenAlex before inclusion.

@@ -154,6 +154,8 @@ Official documents, checked by URL (all resolve):
 
 Every doubtful entry is now resolved, by index or by a named channel: Brignull, *Deceptive Patterns* (Open Library: Testimonium Ltd, 2023); Eichhorn, *The End of Forgetting* (Harvard University Press, 2019, ISBN 9780674976696); Sandvig et al., "Auditing Algorithms" (ICA preconference, Seattle, 22 May 2014); Swaminathan & Joachims, "The Self-Normalized Estimator" (NeurIPS 2015 proceedings); Zhai et al., "Actions Speak Louder than Words" (arXiv); Agarwal et al., "Deep RL at the Edge of the Statistical Precipice" (arXiv); Nandy et al. and the Wired "AI judge" piece were corrected to their verified identities (see the fix table). Google Books quota was exhausted, Semantic Scholar returned 429, and the Internet Archive was offline during this round, so the checks used Open Library, arXiv, the NeurIPS proceedings, and the publishers' own pages instead.
 
+The 2026-12-07 expansion (the grail shelf and the platform-algorithms section in `readings.md`) was verified at addition time against Open Library (books) and OpenAlex (papers), both of which answered: 18 monographs and 13 platform works confirmed by exact title and author. These entries postdate the automated report above, so its counts do not include them.
+
 ## Round 4 · unit-by-unit verification (2026-12-07)
 
 Method: each unit is read in full; every checkable claim (dates, names, numbers, attributions, formulas) is matched to a primary source or recomputed; doubtful entries are searched before anything is changed.

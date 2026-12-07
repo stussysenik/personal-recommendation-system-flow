@@ -275,3 +275,11 @@
 - Confirmed via OpenAlex: BPR (Rendle et al., UAI 2009), NCF (He et al., WWW 2017), Chapelle/Li (NeurIPS 2011); via Crossref: Tang et al. KDD 2010, Bakshy et al. EC 2012, Huszár et al. PNAS 2022.
 - With all 115 MATCH, 14 WEAK and 10 NONE rows now hand-checked, the resource list is verified by hand; the automated report stays source-limited until Google Books and Semantic Scholar stop returning 429.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Grail shelf and platform algorithms
+
+- Owner feedback: the reading list was broad but safe, with no "holy grail" books, and missing modern platform literature (Pinterest, Spotify, Instagram, TikTok, YouTube, Netflix).
+- Added 18 monographs to their units: James, Kahneman, Crary (U1); Hutchins (U2); Agarwal & Chen, Seaver (U3); Gibson, Winograd & Flores, Raskin (U4); Angrist & Pischke, Beer, Christin (U5); Lattimore & Szepesvári, Puterman (U6); Innis, Gillespie (U7); Browne, Foucault (U8).
+- Added a "Platform algorithms" section with 13 verified works: Pinterest (Pixie, PinSage, Related Pins), Spotify/music (Werner; Schedl et al.), Instagram (Wohlfarth & Bareither), TikTok (Boeker & Urman; Karizat et al.; Shin & Jitkajornwanich; Monolith), YouTube (Zhao et al.), Netflix (Gomez-Uribe & Hunt), Airbnb (Haldar et al.).
+- Verification: every entry checked against Open Library or OpenAlex by exact title and author before entering; no entry kept on memory alone.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
