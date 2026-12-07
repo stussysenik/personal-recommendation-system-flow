@@ -11,13 +11,13 @@ Read in three passes, and keep a fourth column in your notes:
 3. **Scope.** Where the evidence stops: population, date, platform, method.
 4. **Your use.** What you would design, measure, or refuse differently.
 
-A citation is a claim about the world. Check the identity of the work (author, title, venue, year) before you cite it; a plausible-sounding title that does not exist is worse than a missing citation. The course site links each entry to a stable identifier where one exists (DOI, publisher page, author page).
+A citation is a claim about the world. Check the identity of the work (author, title, venue, year) before you cite it; a plausible-sounding title that does not exist is worse than a missing citation. Where a stable identifier exists (DOI, publisher page, author page), cite it.
 
 ## Foundations (Unit 0, or alongside Units 1–3)
 
 | Work | What it gives | Limit |
 |---|---|---|
-| Jure Leskovec, Anand Rajaraman, Jeff Ullman, *Mining of Massive Datasets* (3rd ed. 2020, free at mmds.org), ch. 1 and 9 | The clearest short treatment of similarity, hashing, and recommender baselines | Skips modern rankers; use with Unit 3 |
+| Jure Leskovec, Anand Rajaraman, Jeffrey Ullman, *Mining of Massive Datasets* (3rd ed. 2020, free at mmds.org), ch. 1 and 9 | The clearest short treatment of similarity, hashing, and recommender baselines | Skips modern rankers; use with Unit 3 |
 | Trevor Hastie, Robert Tibshirani, Jerome Friedman, *The Elements of Statistical Learning* (2nd ed. 2009, free), ch. 7 and 14 | Bias–variance, model selection, unsupervised methods including SVD | Written for statisticians; slow going |
 | Christopher Bishop, *Pattern Recognition and Machine Learning* (2006), ch. 3 and 12 | Linear models and PCA from first principles | Dense; use as reference |
 | David MacKay, *Information Theory, Inference, and Learning Algorithms* (2003, free), ch. 1–2 | Entropy, KL divergence, compression, the basis of ranking losses | Pre-deep-learning |
@@ -204,7 +204,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Arvind Narayanan, Sayash Kapoor, *AI Snake Oil* (2024), the generative-AI chapters. What the technology can and cannot do.
 - C2PA, *Content Credentials* specification (v1.x–2.x), the overview. Provenance as a signed manifest; tamper-evident, not tamper-proof.
-- European Union, AI Act, Article 50. Transparency duties for AI-generated content and recommender disclosures.
+- European Union, AI Act, Article 50. Transparency duties for AI-generated content and deepfakes (recommender disclosures are DSA Article 27).
 - Robyn Caplan, "Content or Context Moderation: Artifact of a System" (Data & Society, 2018). The moderation labor model.
 - Sarah T. Roberts, *Behind the Screen* (2019), ch. 1. The people who do the moderating.
 - Renée DiResta, *Invisible Rulers* (2024). The synthetic-influence ecosystem.
@@ -253,7 +253,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 | Janet Murray, *Inventing the Medium* (2011), ch. 1 | Design principles for digital artifacts |
 | Alan Cooper, *About Face* (4th ed. 2014), ch. 1–2 | Interaction design goals, from the practitioner's side |
 | Edward Tufte, *The Visual Display of Quantitative Information* (2nd ed. 2001) | Charts that carry their evidence |
-| Joseph Williams, *Style: Lessons in Clarity and Grace* (12th ed.) | Writing that a reader can follow |
+| Joseph Williams, Joseph Bizup, *Style: Lessons in Clarity and Grace* (12th ed.) | Writing that a reader can follow |
 
 ## Maintenance note
 

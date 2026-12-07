@@ -140,3 +140,11 @@
 - Verified: the Bayes example (0.167), gradient iterates (0.6, 1.08, 1.464), both SVD examples, the NDCG example (4.262 → 0.913), the kidney-stone Simpson reversal, the power rule (1600), and self-checks 1, 2, 4, 5.
 - Fixed: self-check 3 computed the ideal DCG as 1.5 + 0.631, which places the 3 in third position; the ideal order [3,1,0] gives 3.631, so NDCG ≈ 0.587, not 1.
 - Evidence: scorecard Round 4 Foundations table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Readings verification round
+
+- Verified: identities were already checked entry by entry in the citation round; this pass checked internal consistency.
+- Fixed: the header promised per-entry links the file does not carry; it now instructs the reader to cite a stable identifier.
+- Fixed: "Jeff Ullman" → Jeffrey Ullman; the 12th edition of Style is by Williams and Bizup.
+- Fixed: the AI Act Article 50 entry attributed recommender disclosures to the AI Act; they are DSA Article 27.
+- Evidence: scorecard Round 4 Readings table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

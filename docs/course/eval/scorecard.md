@@ -271,6 +271,16 @@ Foundations:
 | Self-check 3 | Ideal DCG computed as 1.5 + 0.631, i.e. 3 in third position; the ideal order [3,1,0] gives 3.631 and NDCG ≈ 0.587, not 1 | **Corrected** |
 | Self-checks 1, 2, 4, 5 | Recomputed: 0.162; [[2,0],[0,0]]; 1600; arm 2 (2.12 vs 0.80) | Correct |
 
+Readings:
+
+| Claim | Check | Result |
+|---|---|---|
+| 135 entries, identity (author, title, venue, year) | Already checked entry by entry in Round 3 | Correct |
+| Header promise of per-entry links | No entry carries a link; the claim described the site falsely | **Reworded to an instruction to cite identifiers** |
+| "Jeff Ullman" | The author is Jeffrey Ullman; every other entry uses full names | **Corrected** |
+| *Style* (12th ed.) | The 12th edition has two authors (Williams and Bizup) | **Added Joseph Bizup** |
+| AI Act Article 50 entry | Attributed recommender disclosures to it (DSA Article 27 owns those) | **Reworded, with the DSA pointer** |
+
 ## Open gaps (the next rounds)
 
 
