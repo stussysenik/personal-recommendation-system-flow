@@ -139,6 +139,25 @@ Official documents, checked by URL (all resolve):
 
 Every doubtful entry is now resolved, by index or by a named channel: Brignull, *Deceptive Patterns* (Open Library: Testimonium Ltd, 2023); Eichhorn, *The End of Forgetting* (Harvard University Press, 2019, ISBN 9780674976696); Sandvig et al., "Auditing Algorithms" (ICA preconference, Seattle, 22 May 2014); Swaminathan & Joachims, "The Self-Normalized Estimator" (NeurIPS 2015 proceedings); Zhai et al., "Actions Speak Louder than Words" (arXiv); Agarwal et al., "Deep RL at the Edge of the Statistical Precipice" (arXiv); Nandy et al. and the Wired "AI judge" piece were corrected to their verified identities (see the fix table). Google Books quota was exhausted, Semantic Scholar returned 429, and the Internet Archive was offline during this round, so the checks used Open Library, arXiv, the NeurIPS proceedings, and the publishers' own pages instead.
 
+## Round 4 · unit-by-unit verification (2026-12-07)
+
+Method: each unit is read in full; every checkable claim (dates, names, numbers, attributions, formulas) is matched to a primary source or recomputed; doubtful entries are searched before anything is changed.
+
+Unit 1 · Attention as Interface:
+
+| Claim | Check | Result |
+|---|---|---|
+| Simon 1971 attention-economy origin | Quote and bibliographic record | Correct |
+| PBM formula, identifiability proposition | Recomputed: `e_p·r_i`, `(e_p/c)(c·r_i)` invariant | Correct |
+| Worked example (10 slots, e_p = 1/(1+0.3(p−1))) | Recomputed: 1.285 / 1.192, 8%, 55% | Correct |
+| Hick–Hyman `log₂(n+1)`, Fitts `log₂(2D/W)` | Standard formulations | Correct |
+| Facebook News Feed 2006, EdgeRank ~2010, MSI Jan 2018 | Timeline | Correct |
+| Twitter "while you were away" 2015, timeline 2016, tabs 2023, `the-algorithm` 2023 | TechCrunch 2015; Forbes timeline 2023 | Correct |
+| Instagram Following/For You "introduced in 2023" | TechCrunch 2022-03-23: Following and Favorites launched March 2022; "For you" is the later header label | **Wrong date and tab names, fixed** |
+| Instagram "how much of Following is ranked" listed as unknown | Following and Favorites are chronological in Instagram's own description | Rewritten to a real unknown (Home-feed weights) |
+
+Propagated fix: the same 2023 claim appeared in `units/04-control-surfaces.md` Case 4.3 and was corrected there; Unit 4's other claims are not yet verified.
+
 ## Open gaps (the next rounds)
 
 | Gap | Why it is still open | Next probe |

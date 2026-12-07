@@ -234,11 +234,11 @@ For a linear score, the closed form is `δ = (margin + s(j) − s(i)) · w / ‖
 
 **What it is.** An explicit two-mode interface: people you follow vs recommendations.
 
-**Public record.** The company announced the tabs in 2023 and describes For You as recommendations based on interests. The Following tab is still ordered in some way; "chronological" is not the same as "unranked".
+**Public record.** The company announced the chronological Following and Favorites feeds in March 2022; the Home feed's header now reads "For you". Instagram describes Following and Favorites as chronological, newest first, which is not the same as uncurated: they still show only what you chose to follow.
 
 **Design lesson.** A tab is a control over *provenance*, not over *parameters*. It answers "where did this come from?" and leaves "why this order?" unanswered.
 
-**What we do not know.** How much ranking remains in Following, and how distinct the two candidate pools are.
+**What we do not know.** The ranking signals and weights behind Home, and how much recommended content from unfollowed accounts is blended into it.
 
 ### Case 4.4 · Netflix's profile and viewing controls
 

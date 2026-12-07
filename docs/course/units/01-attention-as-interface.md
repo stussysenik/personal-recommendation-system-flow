@@ -206,13 +206,13 @@ Consequence: you cannot estimate position bias from one ranking. You need random
 
 **What it is.** A photo feed that moved from follows to recommendations and now presents two explicit modes.
 
-**Public record.** Instagram announced an algorithmic feed in 2016. In 2023 it introduced separate "Following" and "For You" surfaces. Adam Mosseri's public statements describe ranking around interest and recency.
+**Public record.** Instagram announced an algorithmic feed in 2016. In March 2022 it added chronological "Following" and "Favorites" feeds alongside the ranked Home feed, whose header now reads "For you". Adam Mosseri's public statements describe ranking around interest and recency.
 
 **Mechanism.** Graph-based candidates, embedding retrieval, engagement prediction, and a re-ranking layer with policy constraints.
 
 **Design lesson.** Two tabs are an interface response to an algorithmic complaint: they make the choice visible instead of asking the person to trust a hidden default. Whether the choice is real depends on what each tab contains.
 
-**What we do not know.** How different the two tabs actually are, and how much of the "Following" tab is still ranked.
+**What we do not know.** The ranking signals and weights behind the Home feed, and how much recommended content from accounts you do not follow appears in it.
 
 ## Studio 1 · Feed teardown
 

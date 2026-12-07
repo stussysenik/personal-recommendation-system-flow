@@ -74,3 +74,11 @@
 - Context: the verifier retried rate-limited APIs until a run took about 90 minutes; a fast run then lost matches because a single 429 killed a host for the whole run.
 - Decision: per-host pacing (Open Library 1.1 s, Google Books 1.1 s, Crossref 0.6 s, Semantic Scholar 1.1 s) with a 5 s cooldown retry, after which the host is marked dead; a full run now takes about 4 minutes.
 - Evidence: final report MATCH 95 · WEAK 13 · NONE 28; the first fully-sourced run measured 105/14/18. The delta is source availability, not the entries; the scorecard names every hand-verified work and no unverified attribution remains.
+
+## 2026-12-07 — Unit 1 verification round
+
+- Context: the citation report covers works, not claims; every unit still needs its dates, names, numbers, and attributions checked one by one.
+- Method: read the unit in full, match each checkable claim to a primary source or recompute it, search before changing anything doubtful.
+- Error caught: Instagram's Following/For You tabs were dated 2023; TechCrunch 2022-03-23 shows chronological Following and Favorites launched March 2022, and "For you" is the later Home header label. The same claim in `units/04-control-surfaces.md` Case 4.3 was corrected too.
+- Also fixed: an "unknown" that was actually documented (whether Following is ranked) was replaced with a real unknown (Home-feed weights).
+- Evidence: all Unit 1 formulas and examples recomputed correct (PBM, 1.285 vs 1.192, 8% vs 55%); scorecard Round 4 records the per-claim table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
