@@ -29,6 +29,7 @@ const rel = (f) => relative(COURSE, f);
 const REQUIRED = [
   "README.md", "syllabus.md", "voice.md", "foundations.md", "readings.md",
   "case-studies.md", "projects.md", "exams.md", "instructors.md", "glossary.md",
+  "solutions.md",
 ];
 for (const name of REQUIRED) {
   if (!existsSync(join(COURSE, name))) fail(name, "required document missing");

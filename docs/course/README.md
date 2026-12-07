@@ -22,6 +22,7 @@ A 16-week studio-seminar on personal recommendation systems: the engineering, HC
 | `materials.md` | Studio worksheet prompts, one per studio | At the start of a studio |
 | `data/` | The sample catalog (20 items) and interaction log (50 events) | When a studio or project needs data |
 | `glossary.md` | Every term, defined once | Anytime |
+| `solutions.md` | Worked solutions for all eight problem sets | After attempting a set |
 | `eval/scorecard.md` | The quality record: criteria, scores, revisions | When revising the course |
 
 ## The three layers

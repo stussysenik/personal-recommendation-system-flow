@@ -204,3 +204,12 @@
 - Fixed: four italic cross-references pointed at undefined terms (LLM judge, dark pattern, consumption, effect); they are now plain text.
 - Fixed: `course-wide` normalized to the documented `all` tag, legend updated.
 - Evidence: scorecard Round 4 Glossary table; `node scripts/verify-curriculum.mjs` OK (235 terms); site rebuilt.
+
+## 2026-12-07 — Problem-set solutions round
+
+- Verified: all 59 problem labels across the 8 units have a worked solution (`solutions.md`, parsed mechanically); the arithmetic recomputes on spot-check (P1.1 1.664 vs 1.588, P2.2 ESS 624.9, P3.7 NDCG 0.738, P5.1 n = 190,000, P6.3 arm 4, P7.2 2.230 vs 2.946, P7.4 κ 0.797).
+- Fixed: P7.3 claimed consensus by step 3; step 3 is `[0.389, 0.389, 0.5, 0.611, 0.611]`, so the text now says the group converges toward 0.5.
+- Fixed: P8.1 said a feed would take all five hours; the fifth hour is worth 0 to it, so it takes four (20 of the person's 32).
+- Fixed: P8.4 cited DSA Art 28(1) for the special-category ad ban; it is Art 26(3), and minors are Art 28(2).
+- Fixed: P6.2's submodularity check omitted the singleton-vs-pair inequalities; P1.2 now states that grouping pays the intercept twice.
+- Evidence: `node scripts/verify-curriculum.mjs` OK (22 files); `node scripts/build-course.mjs` built 19 pages; `site/course/index.html` links the solutions page.

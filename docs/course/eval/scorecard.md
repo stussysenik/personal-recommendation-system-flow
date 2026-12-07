@@ -367,6 +367,19 @@ Glossary:
 | Duplicate concepts | `greedy guarantee` vs `Greedy submodular guarantee`; the gulf pair; `Inference (attribute)` vs `inferred attribute` | **Each merged** |
 | Cross-references | Four italic refs pointed at undefined terms (`LLM judge`, `dark pattern`, `consumption`, `effect`) | **Reworded without italics** |
 
+Solutions (`solutions.md`):
+
+| Claim | Check | Result |
+|---|---|---|
+| Coverage | Every problem label in the 8 units has a matching solution: 59/59, parsed mechanically | Correct |
+| Arithmetic spot-checks | P1.1 1.664 vs 1.588; P2.6 0.308; P3.2 3.8197; P4.1 flip points 3/7, 1/2, 2/3; P5.1 190,000 and 0.54; P5.3 1.5/1.0; P5.4 0.15/0.775 and 0.378; P6.3 arm 4; P7.2 2.230/2.946; P7.4 0.797; P8.1 32 vs 20 | Correct |
+| P1.2 grouping | Group 3 → `log₂(4)`, item 4 → `log₂(5)`; `b`-term delta 0.093 s | Correct; the doubled intercept is now stated |
+| P7.3 bounded confidence | Steps 1–2 recomputed by hand; a claimed consensus at step 3 was false (step 3 is `[0.389, 0.389, 0.5, 0.611, 0.611]`) | **Corrected to "converges toward 0.5"** |
+| P8.1 feed allocation | "All five hours: 20" contradicted the marginal table (the fifth hour is 0 for the feed) | **Corrected: first four hours, 20** |
+| P6.2 submodularity | The table checked only equal-size sets; three singleton-vs-pair inequalities were missing | **Added: 12 ≥ 9 in all three** |
+| P8.4 DSA row | The special-category ad ban is Art 26(3); minors are Art 28(2), not 28(1) | **Corrected** |
+| Essay answers | Each has a thesis, the evidence that carries it, and the strongest counter-case | Present as model answers, not a key |
+
 ## Open gaps (the next rounds)
 
 
@@ -378,7 +391,7 @@ Glossary:
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
 | Video/audio | No lecture media exists | Record one lecture; caption it; measure |
-| Problem-set solutions | Hints exist, full solutions do not | Write one worked solution per problem, then spot-check |
+| Problem-set solutions | Resolved: `solutions.md` has one worked solution for each of the 59 problems | Re-check an answer whenever its unit problem changes |
 
 ## How to rerun the loop
 

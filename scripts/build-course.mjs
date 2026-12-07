@@ -12,7 +12,7 @@ const OUT = join(ROOT, "site/course");
 // Fixed documents, then the units discovered from the folder.
 const FIXED = [
   "syllabus", "voice", "foundations", "readings", "case-studies",
-  "projects", "exams", "instructors", "glossary", "README",
+  "projects", "exams", "instructors", "glossary", "solutions", "README",
 ];
 const units = readdirSync(join(SRC, "units"))
   .filter((f) => f.endsWith(".md"))
