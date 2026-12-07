@@ -125,3 +125,12 @@
 - Fixed: [R7-12] attributed recommender disclosures to AI Act Art. 50; those are DSA Art. 27, so the entry now names only AI-generated content and deepfakes.
 - Recomputed problems: P7.1 (A = [0.4, 1.0, 4.0, 1.0]), P7.2 (2.23 vs 2.95), P7.3 ([0.4, 0.35, 0.5, 0.65, 0.6]).
 - Evidence: scorecard Round 4 Unit 7 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 8 verification round
+
+- Verified: the second-price example (pays 3), the welfare example (16 vs 17), CV / Kaldor-Hicks / revenue equivalence, the Ostrom principles, and reading entries [R8-1]–[R8-18].
+- Fixed: the attention budget said 16 - 8 - 2 = 5; it is 6. Bodily needs are now 3 in §8.1 and P8.1 so the 5-hour marginal lists stay valid.
+- Fixed: the congestion condition `b_j' = Σ_{k≠j} b_k'` is wrong for n ≥ 3 (at a planner optimum all marginals equal μ). Replaced with equal marginals and the best-foregone-alternative externality.
+- Fixed: Case 8.4 said remedies were merely "discussed… appeals expected"; the Final Judgment was entered 2025-12-05 and the D.C. Circuit has argument on 2027-01-28. Case 8.5 now records the 2026-09-30 Ninth Circuit argument, still undecided.
+- Recomputed problems: P8.1 (welfare 32 vs feed 20), P8.2 (4; 5), P8.3 (CS 8, PS 10, total 18; PD 20).
+- Evidence: scorecard Round 4 Unit 8 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.

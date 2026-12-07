@@ -241,6 +241,23 @@ Unit 7 · Synthetic Content and Consequence:
 | P7.3 | Two synchronous steps give [0.4, 0.35, 0.5, 0.65, 0.6]; two clusters | Solvable |
 | P7.4 | Infeasible: 90/100 agreement with 60% and 55% marginals needs a half item (both+ = 52.5) | **Judge marginal changed to 54% (both+ = 52, κ ≈ 0.80)** |
 
+Unit 8 · Agency, Ethics, and Attention:
+
+| Claim | Check | Result |
+|---|---|---|
+| Attention budget | 16 − 8 obligations − 2 bodily = 6, but the unit said 5 and P8.1 lists 5 hours | **Bodily needs changed to 3 (16 − 8 − 3 = 5)** |
+| Congestion condition | `b_j' = Σ_{k≠j} b_k'` fails for n ≥ 3: at a planner optimum all marginals equal μ, so it would demand μ = (n−1)μ | **Replaced with equal marginals plus the best-foregone-alternative externality** |
+| Second-price auction example | Bids [5, 3, 1], reserve 2 → pays 3 | Correct |
+| Welfare worked example | 10 + 6 = 16 vs 10 + 7 = 17 | Correct |
+| CV, Kaldor–Hicks, revenue equivalence, Ostrom principles | Standard statements | Correct |
+| Reading list [R8-1]–[R8-18] | Matched against known records (DSA 25/27/28/34–35/38/40, AI Act 5 and 50, GDPR 5/13–15/22) | Correct |
+| Case 8.1 Cambridge Analytica (87M, $5B FTC) | Match the public record | Correct |
+| Case 8.4 Google antitrust | Said "remedies proceedings followed in 2025… appeals expected"; the Final Judgment was entered 2025-12-05 and the D.C. Circuit has argument on 2027-01-28 | **Updated** |
+| Case 8.5 X v. CCDH | Appeal outcome unknown, but the docket shows argument on 2026-09-30 and no ruling | **Updated with the argument date** |
+| P8.1 | Recomputed: welfare max 10 + 7 + 6 + 5 + 4 = 32; feed-max 20 | Solvable |
+| P8.2 | Recomputed: pays max(4, 3) = 4; at reserve 5 pays 5 | Solvable |
+| P8.3 | Recomputed: CS 8, PS 10, total 18; perfect PD total 20 | Solvable |
+
 ## Open gaps (the next rounds)
 
 

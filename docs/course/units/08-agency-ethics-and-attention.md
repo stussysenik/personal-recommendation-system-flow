@@ -79,7 +79,7 @@ Labor and professional practice:
 
 The theory is not decoration. It determines what counts as a good feed and who has standing to complain. A commodity theory makes the person a supplier; a capability theory makes them the point.
 
-**Attention budget.** About 16 waking hours. Subtract 8 for obligations, 2 for bodily needs, and 5 discretionary hours remain. If five apps each optimize session length, the marginal hour is contested. The welfare question is not "how much attention was captured" but "was the marginal hour worth more than its alternative". Diminishing marginal value makes the third hour of a feed less valuable than the first; a market that prices only the total will over-supply.
+**Attention budget.** About 16 waking hours. Subtract 8 for obligations, 3 for bodily needs, and 5 discretionary hours remain. If five apps each optimize session length, the marginal hour is contested. The welfare question is not "how much attention was captured" but "was the marginal hour worth more than its alternative". Diminishing marginal value makes the third hour of a feed less valuable than the first; a market that prices only the total will over-supply.
 
 ### 8.2 Manipulation, persuasion, coercion
 
@@ -156,7 +156,7 @@ The defense is ten minutes: four to state, three to demonstrate, three to answer
 
 **Welfare.** `W = Σ_i u_i` in a simple utilitarian accounting; Pareto efficiency requires no one can be made better off without making someone worse off. Compensating variation `CV` is the money that restores a person's original utility after a change. Kaldor–Hicks counts a change as an improvement if the winners could compensate the losers, whether or not they do. The last clause is where politics enters.
 
-**Attention congestion.** With `n` feeds and a fixed attention `T`, feed `j`'s private benefit is `b_j(a_j)`, while the social benefit includes `−Σ_{k≠j} b_k'(a_k)`. The private optimum sets `b_j' = 0`; the social optimum sets `b_j' = Σ_{k≠j} b_k'`. Over-capture follows when marginal private benefit is positive and marginal social cost is ignored. ∎
+**Attention congestion.** With `n` feeds and a fixed attention `T`, feed `j`'s private benefit is `b_j(a_j)`. The private feed treats attention as free and expands until `b_j' = 0`. A planner maximizing `Σ_j b_j(a_j)` subject to `Σ_j a_j = T` equalizes marginals, `b_j' = b_k' = μ` for all `j, k`. Each extra hour taken by `j` costs the best foregone alternative use, `max_{k≠j} b_k'`, which the private feed ignores; over-capture follows while `b_j' > μ`. ∎
 
 **Manipulation (working definition).** An influence is manipulative when it changes behavior through a channel that the person would reject if they understood it, i.e., when it bypasses rather than addresses their deliberative capacity. It is not equivalent to "effective persuasion".
 
@@ -200,7 +200,7 @@ The defense is ten minutes: four to state, three to demonstrate, three to answer
 
 **What it is.** The U.S. Department of Justice suit (2020) over default distribution agreements.
 
-**Public record.** In 2024 the district court found Google liable for maintaining a monopoly in general search services; remedies proceedings followed in 2025, with data-sharing and contract restrictions discussed, and appeals expected. The case is about distribution, not recommendations, but the recommendation quality is the consumer benefit at the heart of the defense.
+**Public record.** In 2024 the district court found Google liable for maintaining a monopoly in general search services. A remedies judgment in December 2025 ordered data sharing and limits on distribution deals, without a Chrome sale or a ban on default payments; Google appealed, and the D.C. Circuit scheduled argument for January 2027. The case is about distribution, not recommendations, but the recommendation quality is the consumer benefit at the heart of the defense.
 
 **Design lesson.** Antitrust asks whether a product's quality justifies its distribution. "Users prefer it" is not a complete answer if the preference was manufactured by the default.
 
@@ -210,7 +210,7 @@ The defense is ten minutes: four to state, three to demonstrate, three to answer
 
 **What it is.** A platform sued a research nonprofit over scraping-related claims.
 
-**Public record.** The case was dismissed in 2024; the judge held that X's claims were about the researchers' speech and sought to punish it. The platform appealed.
+**Public record.** The case was dismissed in 2024; the judge held that X's claims were about the researchers' speech and sought to punish it. The platform appealed; the Ninth Circuit heard argument in September 2026 and had not ruled as of this writing.
 
 **Design lesson.** Independent research is a governance mechanism, and it depends on legal protection. Section 230, copyright, and contract law are part of the recommender stack.
 
@@ -239,7 +239,7 @@ The defense is ten minutes: four to state, three to demonstrate, three to answer
 
 ## Problem set 8
 
-**P8.1 (Attention budget).** With 16 waking hours, 8 of obligations, and 2 of necessities, allocate 5 discretionary hours between a feed and an alternative with marginal values feed `[10, 6, 3, 1, 0]` and alternative `[8, 7, 6, 5, 4]`. What is the welfare-maximizing allocation? What would a feed that maximizes its own total choose?
+**P8.1 (Attention budget).** With 16 waking hours, 8 of obligations, and 3 of necessities, allocate 5 discretionary hours between a feed and an alternative with marginal values feed `[10, 6, 3, 1, 0]` and alternative `[8, 7, 6, 5, 4]`. What is the welfare-maximizing allocation? What would a feed that maximizes its own total choose?
 
 **P8.2 (Auction).** Bids `[6, 4, 2]`, reserve `3`. What does the winner pay in a second-price auction? Compute the seller's revenue if the reserve is raised to `5`. Who loses?
 
