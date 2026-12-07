@@ -226,3 +226,8 @@
 - Verified the 10 remaining NONE rows against publisher or canonical pages: Suchman (Cambridge), Grudin (Springer), Costanza-Chock (MIT Press), Shneiderman (Oxford UP), Williams and Bizup (Pearson), Brignull (deceptive.design), C2PA, Moody and Murthy (603 U.S. 707; 603 U.S. 43), Stroud (Oxford UP).
 - Fixed: *Niche News* was attributed to Talia Stroud; the author is Natalie Jomini Stroud. Corrected in `readings.md` and Unit 7.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 235 glossary terms; the hand checks are recorded in `docs/course/eval/scorecard.md` Round 3.
+
+## 2026-12-07 — Verifier survives network failures
+
+- Fixed: a connect timeout to Open Library crashed `scripts/verify-citations.mjs` with an uncaught exception; a network failure is now treated like a dead host (retry, then 60 s cooldown).
+- Evidence: the rerun exited 0 and regenerated `docs/course/eval/citations-report.md` → MATCH 112 · WEAK 14 · NONE 10; Stroud now matches Open Library after the author correction, and all 10 NONE rows are the hand-verified ones.

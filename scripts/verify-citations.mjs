@@ -87,7 +87,14 @@ async function getJSON(url, headers = {}) {
   if (wait > 0) await sleep(wait);
   lastCall.set(host, Date.now());
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await fetch(url, { headers: { "User-Agent": "curriculum-verifier (educational)", ...headers } });
+    let res;
+    try {
+      res = await fetch(url, { headers: { "User-Agent": "curriculum-verifier (educational)", ...headers } });
+    } catch {
+      // A network failure (timeout, reset) is a dead host, not a crash.
+      await sleep(1500);
+      continue;
+    }
     if (res.ok) {
       try { return JSON.parse(await res.text()); } catch { return null; }
     }
