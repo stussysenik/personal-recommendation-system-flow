@@ -295,3 +295,10 @@
 
 - Owner direction: the shelf should say out loud how to hold it. Added a closing paragraph to the modernity section of `readings.md` (docs/course/readings.md:321): the modern confidence in numbers and the post-modern suspicion are both kept, and pluralism is a discipline of judgment, not relativism.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms; site rebuilt.
+
+## 2026-12-07 — Thesis annotation of the whole shelf
+
+- Owner ask: summarize the thesis of each book as an extra one-liner bullet across all the reading material.
+- Every entry in `docs/course/readings.md` now carries its thesis: 152 list entries got a nested `Thesis:` bullet, and the 25 table rows (Foundations, Platform algorithms, Studio references) got a `Thesis` column.
+- Format choice: tables cannot hold a nested bullet, so they gained a column instead; `Thesis` is the central claim in one line, distinct from the existing "what it gives" description.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms; completeness check counts 152 theses for 152 list entries and 25 annotated table rows; site rebuilt.
