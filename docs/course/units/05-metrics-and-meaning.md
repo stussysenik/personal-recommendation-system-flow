@@ -179,7 +179,7 @@ Constructive alternatives:
 Three desirable properties:
 
 - **Calibration within groups:** among people scored `s`, the same fraction are positive in every group.
-- **Equal false positive rate** (or equal false negative rate).
+- **Equalized odds:** equal true positive rate and equal false positive rate.
 - **Equal positive predictive value.**
 
 When base rates differ, you cannot have all of them (Chouldechova; Kleinberg et al.).

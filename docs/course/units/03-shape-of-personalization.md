@@ -88,7 +88,7 @@ The question "what goes in the `?`" has four classical answers:
 | Hybrid | Combine both | Practical default | More moving parts |
 | Learned ranking | Optimize the order directly | Matches the product metric | Needs logs, labels, and care |
 
-The rest of the unit builds the third and fourth columns.
+The rest of the unit fills in the strengths and weaknesses.
 
 ### 3.2 Content-based: from text to vectors
 
@@ -202,7 +202,7 @@ BPR says: rank observed items above unobserved ones. It is the Bayesian posterio
 **Listwise / softmax.** With one positive and many negatives:
 
 ```
-L = −ln exp(s_i) / Σ_j exp(s_j)
+L = −ln (exp(s_i) / Σ_j exp(s_j))
 ```
 
 Full softmax is expensive over a million items. Sampled softmax replaces the denominator with the positive plus `K` sampled negatives. The sample distribution matters: if negatives are sampled by popularity, correct with the log-Q correction:
@@ -354,7 +354,7 @@ What they do not change: the need for evaluation, the position bias in the logs,
 
 **P3.6 (Sampling bias).** A two-tower model is trained with in-batch negatives on a popular-item-heavy catalog. Explain why it over-recommends popular items and give two fixes.
 
-**P3.7 (NDCG, compute).** Relevance `[2, 0, 3, 1]` at positions 1–4. Compute NDCG@4. Compare with the ideal order.
+**P3.7 (NDCG, compute).** Relevance `[2, 0, 3, 1]` at positions 1–4. Compute NDCG@4 with linear gain (as defined in `foundations.md`). Compare with the ideal order.
 
 **P3.8 (Essay, 600 words).** "Collaborative filtering has no theory of taste; it has a theory of co-occurrence." Argue for or against, using one model from this unit and one design consequence.
 

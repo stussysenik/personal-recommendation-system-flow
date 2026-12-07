@@ -168,15 +168,15 @@ Together they give content, behavior, and correction. None requires a sensitive 
 
 Two fixes: (1) apply the log-Q correction with the item sampling probability, or sample negatives from a known proposal and correct; (2) stratify negatives by popularity or mix uniform and hard negatives, then evaluate recall by popularity bucket. A third is to debias the item embeddings at inference, but that treats the symptom.
 
-**P3.7 (NDCG, compute).** `DCG@4 = Σ (2^{r_p} − 1)/log₂(p+1)`:
+**P3.7 (NDCG, compute).** `DCG@4 = Σ r_p / log₂(p+1)` (linear gain, as defined in `foundations.md`):
 
-`3/1 + 0/1.585 + 7/2 + 1/2.322 = 3 + 0 + 3.5 + 0.431 = 6.931`.
+`2/1 + 0/1.585 + 3/2 + 1/2.322 = 2 + 0 + 1.5 + 0.431 = 3.931`.
 
 The ideal order is `[3, 2, 1, 0]`:
 
-`IDCG = 7/1 + 3/1.585 + 1/2 + 0 = 7 + 1.893 + 0.5 = 9.393`.
+`IDCG = 3/1 + 2/1.585 + 1/2 + 0 = 3 + 1.262 + 0.5 = 4.762`.
 
-So `NDCG@4 = 6.931/9.393 = 0.738`. The current order wastes the grade-3 item at position 3; the ideal puts it first.
+So `NDCG@4 = 3.931/4.762 = 0.825`. The current order wastes the grade-3 item at position 3; the ideal puts it first. (With exponential gain `2^r − 1` the same order gives 0.738; the course uses the linear convention throughout.)
 
 **P3.8 (Essay).** *Thesis:* collaborative filtering has a theory of co-occurrence, and that is a theory of taste only under assumptions that the data rarely satisfy.
 

@@ -8,13 +8,13 @@
 | Seminar | 3 h + 3 h studio |
 | Studio | Design position + defense |
 | Prerequisites | Units 1–7 |
-| Assessment | Studio 8, final project |
+| Assessment | Studio 8, Problem Set 4 (second half) |
 
 ## Overview
 
 The last unit makes the normative layer explicit. Every earlier unit contained a value judgment disguised as a technical one: what counts as relevance, whose satisfaction, which diversity, how much exploration. Here we give those judgments names and frameworks, and we ask who has the standing to make them.
 
-Four framings organize the unit: **welfare** (what makes people better off), **autonomy** (what respects a person's own will), **justice** (who bears the costs), and **accountability** (who answers when it goes wrong). Each has a technical footprint: a metric, an interface, a data practice, a governance mechanism. The final studio asks you to write and defend a position, which is the course's capstone in miniature.
+Four framings organize the unit: **welfare** (what makes people better off), **autonomy** (what respects a person's own will), **justice** (who bears the costs), and **capability** (what a person can actually do). Each has a technical footprint: a metric, an interface, a data practice, a governance mechanism. The final studio asks you to write and defend a position, which is the course's capstone in miniature.
 
 ## Learning objectives
 

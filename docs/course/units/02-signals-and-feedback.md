@@ -42,7 +42,7 @@ Required:
 
 - [R2-1] Lucy Suchman, *Human–Machine Reconfigurations*, ch. 3. Plans and situated action: behavior is an artifact of the situation.
 - [R2-2] Kate Crawford, *Atlas of AI*, ch. 3 ("Data"). Data is not a natural resource; it is made.
-- [R2-3] Ben Shneiderman, "Human-Centered AI: Reliable, Safe and Trustworthy" (2020) or *Human-Centered AI* (2022), ch. 1–2.
+- [R2-3] Ben Shneiderman, "Human-Centered Artificial Intelligence: Reliable, Safe and Trustworthy" (2020) or *Human-Centered AI* (2022), ch. 1–2.
 
 Technical:
 
@@ -106,8 +106,8 @@ P(c = 1 | i, p) = e_p · r_i
 **Cascade model.** The person examines items in order and stops after a click:
 
 ```
-P(examine p) = Π_{q < p} (1 − c_q · r_{i_q})
-P(c_p = 1) = e_p · r_{i_p} · P(examine p)
+P(examine p) = Π_{q < p} (1 − r_{i_q})
+P(c_p = 1) = r_{i_p} · P(examine p)
 ```
 
 **Dynamic Bayesian network (DBN).** Examination depends on the previous examination and click, with parameters estimated by expectation–maximization. Chapelle and Zhang's result: the cascade family fits web search click logs better than PBM in their data. Your interface may differ; test.
@@ -116,7 +116,7 @@ Why the models matter: each one encodes an assumption about what a person does a
 
 ### 2.4 Correcting position bias with inverse propensity scoring
 
-If the logging policy shows item `i` at position `p` with probability `π_p`, then:
+If position `p` is examined with probability `π_p` (the propensity), then:
 
 ```
 IPS estimate of relevance:  r̂_i = (1/n) Σ_t  c_t(i) / π_{p_t(i)}
@@ -161,7 +161,7 @@ A model is not a mirror of the world. It is a participant.
 
 **Contextual integrity** (Nissenbaum): a flow of information is private when it matches the norms of the context. "My friend saw my like" may violate a norm even if I posted publicly in another context.
 
-**Re-identification.** The Netflix Prize dataset was released as anonymous ratings with scrambled ids. Narayanan and Shmatikov matched it against public IMDb ratings and identified users. Removing names is not anonymization.
+**Re-identification.** The Netflix Prize dataset was released as anonymous ratings with scrambled ids. Narayanan and Shmatikov matched it against public IMDb ratings and identified users. Removing names is not anonymization. The older guarantee, **k-anonymity**, requires each record to be indistinguishable from at least `k − 1` others on the released quasi-identifiers; it fails under homogeneity and background knowledge, which is why differential privacy is the stronger statement.
 
 **Differential privacy.** A randomized mechanism `M` is `(ε, δ)`-DP if for neighboring datasets `D, D'` and all outputs `S`:
 
@@ -181,7 +181,7 @@ The Laplace mechanism adds `Lap(Δ/ε)` noise for sensitivity `Δ`. DP-SGD clips
 
 **Bayesian preference update.** With a `Beta(α, β)` prior over "likes this category", a like updates to `(α+1, β)` and a skip to `(α, β+1)`. The posterior mean is `(α + likes) / (α + β + likes + skips)`. The prior is a regularizer and a statement about how much one action should move belief.
 
-**Label decomposition.** An observed click is `c = e · r · u` (examined, relevant, clicked-anyway). The best you can identify from logs depends on which factors you assume.
+**Label decomposition.** An observed click is `c = e · (r + (1 − r) · u)` (examined, and then either relevant or clicked anyway). The best you can identify from logs depends on which factors you assume.
 
 ## Applied case studies
 

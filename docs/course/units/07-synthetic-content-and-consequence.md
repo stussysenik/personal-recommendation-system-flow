@@ -285,7 +285,7 @@ One page: describe a time you changed your mind about a system's effect after re
 
 - Sinan Aral, *The Hype Machine* (2020), for the business and social layers.
 - Sandra González-Bailón et al., "Asymmetric Ideological Segregation in Exposure to Political News on Facebook" (*Science*, 2023).
-- Brendan Nyhan et al., "Like-Changing Effects of Facebook's Algorithm" or the related 2023 *Science* papers, as a set.
+- Brendan Nyhan et al., "Like-minded sources on Facebook are prevalent but not polarizing" (*Nature*, 2023), or the related 2023 *Science* papers, as a set.
 - Renée DiResta, *Invisible Rulers* (2024), on the synthetic ecosystem.
 - Solon Barocas, "Data Mining and the Discourse on Discrimination" (2014).
 - Robyn Caplan, "Content or Context Moderation" (Data & Society, 2018).

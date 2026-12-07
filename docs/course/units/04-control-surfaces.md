@@ -199,14 +199,14 @@ Consequence: report the margin. A slider whose entire range produces `Δscore < 
 **Counterfactual explanation as optimization.**
 
 ```
-min_δ ‖δ‖  subject to  s(i + δ) > s(j + δ) + margin
+min_δ ‖δ‖  subject to  s(i + δ) > s(j) + margin
 ```
 
 For a linear score, the closed form is `δ = (margin + s(j) − s(i)) · w / ‖w‖²`. It is the nearest point on the separating hyperplane. Two cautions: the nearest counterfactual may be implausible (change an immutable feature), and the explanation is only as faithful as the model.
 
 **Worked counterfactual.** At `w = [0.5, 0.5]`, `i1` scores 0.5 and `i3` scores 0.6. To make `i1` beat `i3` with margin 0, move `i1` by `δ = 0.1 · [0.5, 0.5] / 0.5 = [0.1, 0.1]`, giving `i1 = [1.1, 0.1]` with score `0.6`. Ties are fragile; use a margin.
 
-**Calibration of confidence displays.** If a UI shows "72% match", it must be calibrated on held-out data, or it must say "score" rather than "probability". A probability that is a monotone transform of a score is not a probability.
+**Calibration of confidence displays.** If a UI shows "72% match", it must be calibrated on held-out data, or it must say "score" rather than "probability". A monotone transform of a score is not, without calibration, a probability.
 
 ## Applied case studies
 
@@ -254,7 +254,7 @@ For a linear score, the closed form is `δ = (margin + s(j) − s(i)) · w / ‖
 
 **What it is.** Article 38 of the EU Digital Services Act requires very large platforms to offer a recommender option that is not based on profiling.
 
-**Public record.** The regulation's text is public. Implementations vary by platform and are audited by the Commission and vetted researchers.
+**Public record.** The regulation's text is public. Implementations vary by platform and are supervised by the Commission, independently audited under Art. 37, with data access for vetted researchers under Art. 40.
 
 **Design lesson.** A legal right to an alternative creates a design question: how good is the non-profiled feed? If it is deliberately worse, the "choice" is coerced. Regulation of a control is not regulation of its quality.
 

@@ -236,3 +236,11 @@
 
 - Added: `instructors.md` now has a "Teaching this for the first time" section: teach Units 1–2, then PS1; do PS1 yourself first; carry one case study across both units; start with Studio 1; assign readings in tiers.
 - Reason: the course has no cohort yet, so the next reader is whoever teaches it first; the brief is the one-page path.
+
+## 2026-12-07 — Proofreading pass over the unit pages
+
+- Proofread all eight unit pages (Units 1 and 6 by hand, Units 2–8 by read-only subagents) and fixed 17 verified defects.
+- Substantive fixes: Unit 2 cascade recursion, IPS propensity definition, click decomposition, Shneiderman 2020 article title, k-anonymity introduced; Unit 3 softmax parentheses and P3.7 convention; Unit 4 counterfactual constraint and DSA roles; Unit 5 equalized odds; Unit 7 the invented Nyhan title; Unit 8 PS4 second half, framework set, and "weakly dominant".
+- Superseded: P3.7 is 0.825 under the linear gain defined in `foundations.md` (the earlier 0.738 used exponential gain); `solutions.md` now computes the linear value and notes the alternative.
+- Added: the ALS glossary entry.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.

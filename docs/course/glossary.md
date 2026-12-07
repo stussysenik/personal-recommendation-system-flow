@@ -9,6 +9,7 @@
 **Affordance** (U1) · What an object can do given an actor's capabilities. Distinct from a *signifier*, which tells the actor it can.
 **agent-based simulation** (U7) · Modeling a system as interacting agents with rules; lets you ask what happens to users when the algorithm changes.
 **AI Act** (U8) · EU Regulation 2024/1689: risk-tiered obligations for AI systems; recommender disclosures are the DSA's (Article 27).
+**ALS** (U3) · Alternating least squares: matrix factorization trained by fixing one latent matrix and solving the other in closed form, alternating until convergence.
 **Amplification ratio** (U7) · `A(c) = q(c) / p(c)`: the exposure share of content type `c` divided by its pool share. `A > 1` means over-shown.
 **antitrust** (U8) · Competition law; the remedy of structure rather than interface.
 **Approximate nearest neighbor (ANN)** (U3) · A sub-linear search for the closest vectors, trading exactness for speed. *HNSW* and IVF-PQ are common indexes.
@@ -254,7 +255,7 @@
 **Sampled-metric trap** (U3) · Evaluating with a few sampled negatives, which inflates scores and can reverse model comparisons.
 **scraping audit** (U4) · Black-box measurement of a system from outside by querying it with controlled inputs; limited by what the interface exposes.
 **Scrutability** (U4) · A person's ability to inspect and edit the system's model of them.
-**Second-price auction** (U8) · The highest bidder pays the second-highest bid (or the reserve); truthful bidding is dominant.
+**Second-price auction** (U8) · The highest bidder pays the second-highest bid (or the reserve); truthful bidding is weakly dominant.
 **Section 230** (U8) · The U.S. statute shielding platforms from liability for user content while leaving moderation choices protected.
 **seen set** (U6) · The record of what a user has already been shown; its consistency decides repetition and freshness.
 **Selective exposure** (U7) · People choosing congenial information; a pre-algorithmic phenomenon.
