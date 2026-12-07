@@ -42,7 +42,7 @@ Required:
 
 - [R7-1] Zeynep Tufekci, *Twitter and Tear Gas* (2017), ch. 2.
 - [R7-2] Shoshana Zuboff, *The Age of Surveillance Capitalism* (2019), ch. 8 or the conclusion.
-- [R7-3] Talia Stroud, *Niche News: The Politics of News Choice* (2011), ch. 1–2.
+- [R7-3] Natalie Jomini Stroud, *Niche News: The Politics of News Choice* (2011), ch. 1–2.
 
 Technical and empirical:
 

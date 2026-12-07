@@ -189,7 +189,7 @@ A citation is a claim about the world. Check the identity of the work (author, t
 
 - Zeynep Tufekci, *Twitter and Tear Gas* (2017), ch. 2. A protest scholar's view of networked attention.
 - Shoshana Zuboff, *The Age of Surveillance Capitalism* (2019), ch. 8 or the conclusion. The strongest interpretive case; ask which parts are testable.
-- Talia Stroud, *Niche News: The Politics of News Choice* (Oxford UP, 2011), ch. 1–2. Selective exposure before the algorithm became the excuse.
+- Natalie Jomini Stroud, *Niche News: The Politics of News Choice* (Oxford UP, 2011), ch. 1–2. Selective exposure before the algorithm became the excuse.
 
 **Empirical**
 

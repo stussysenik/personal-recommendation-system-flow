@@ -113,6 +113,8 @@ A later run with Google Books and Semantic Scholar rate-limited measured MATCH 9
 
 Re-run of 2026-12-07 after fixing the verifier: a host that answered 429 was marked dead for the rest of the run, so one rate-limit window turned every later lookup into a false NONE (Open Library answers Tufte and Postman when asked alone). The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows. Result: MATCH 114 · WEAK 12 · NONE 10 (Google Books and Semantic Scholar still 429). The 10 remaining NONE rows are university-press books and documents the open indexes do not carry; each needs Google Books, Semantic Scholar, or a hand check.
 
+Hand check of the 10 NONE rows against publisher or canonical pages (2026-12-07): Suchman, *Human–Machine Reconfigurations* (Cambridge UP, doi 10.1017/CBO9780511808418); Grudin, *From Tool to Partner* (Springer, doi 10.1007/978-3-031-02218-0); Costanza-Chock, *Design Justice* (MIT Press, 9780262043458); Shneiderman, *Human-Centered AI* (Oxford UP, doi 10.1093/oso/9780192845290.001.0001); Williams and Bizup, *Style*, 12th ed. (Pearson, 9780134080413); Stroud, *Niche News* (Oxford UP, 2011), whose author is Natalie Jomini Stroud, corrected from Talia in `readings.md` and Unit 7; Brignull, *Deceptive Patterns* (deceptive.design); C2PA; and the two Supreme Court cases, the last three already in the tables above. All ten now have an index record or a canonical hand check.
+
 Errors the loop caught and fixed:
 
 | Entry | Problem | Fix |
@@ -124,6 +126,7 @@ Errors the loop caught and fixed:
 | *AIMA* (Unit 6) | Abbreviation instead of a citable title | Spelled out, with the 4th edition year |
 | Wired "AI judge" (Unit 3, readings) | Attributed to Oscar Schwartz on Oregon; the real article is Eric Niiler on Estonia | Corrected author, title, and country in both places |
 | Nandy et al. (Unit 6) | Title and venue did not resolve; the verified paper is the FAccT 2022 recommender study | Corrected to "Achieving Fairness via Post-Processing in Web-Scale Recommender Systems" (FAccT 2022) |
+| *Niche News* (Unit 7, readings) | Author given as Talia Stroud | Corrected to Natalie Jomini Stroud |
 
 Official documents, checked by URL (all resolve):
 
@@ -395,7 +398,7 @@ Session tooling:
 | Gap | Why it is still open | Next probe |
 |---|---|---|
 | Document verification | Resolved: Round 4 now covers the 8 units and the 10 remaining course documents | Re-verify a document whenever it is edited |
-| Citation re-verification | The verifier now survives rate-limit windows (MATCH 114 · WEAK 12 · NONE 10), but Google Books and Semantic Scholar still return 429, so 10 real works stay unmatched | Re-run `scripts/verify-citations.mjs` when both indexes respond; treat NONE rows as triage, not as missing works |
+| Citation re-verification | Closed by hand: all 10 NONE rows are verified against publisher or canonical pages, and one author name was corrected | Re-run `scripts/verify-citations.mjs` when the indexes respond, to refresh the automated match rate |
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
 | Video/audio | No lecture media exists | Record one lecture; caption it; measure |

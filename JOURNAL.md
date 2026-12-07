@@ -220,3 +220,9 @@
 - Fixed: `scripts/verify-citations.mjs` marked a 429 host dead for the whole run, so one rate-limit window turned every later lookup into a false NONE; Open Library answers Tufte and Postman when asked alone. The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows.
 - Evidence: the re-run moved MATCH 95 → 114, WEAK 13 → 12, NONE 28 → 10; Google Books and Semantic Scholar still return 429, so the last 10 need them or a hand check.
 - Not done: student testing needs a real cohort, and pushing needs the owner's yes.
+
+## 2026-12-07 — Hand verification of the NONE rows
+
+- Verified the 10 remaining NONE rows against publisher or canonical pages: Suchman (Cambridge), Grudin (Springer), Costanza-Chock (MIT Press), Shneiderman (Oxford UP), Williams and Bizup (Pearson), Brignull (deceptive.design), C2PA, Moody and Murthy (603 U.S. 707; 603 U.S. 43), Stroud (Oxford UP).
+- Fixed: *Niche News* was attributed to Talia Stroud; the author is Natalie Jomini Stroud. Corrected in `readings.md` and Unit 7.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 235 glossary terms; the hand checks are recorded in `docs/course/eval/scorecard.md` Round 3.
