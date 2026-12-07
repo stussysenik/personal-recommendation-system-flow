@@ -74,13 +74,15 @@ function judge(entryTitle, records) {
 
 // ---- network lookups -------------------------------------------------------
 // Each host gets a minimum spacing and one cooldown retry on 429; a host that
-// keeps refusing is marked dead so the rest of the run does not stall on it.
-const deadHosts = new Set();
+// keeps refusing is skipped for a cooldown, then re-probed -- a permanent mark
+// would turn every later row into a false NONE.
+const deadHosts = new Map(); // host -> when it was marked dead
+const DEAD_TTL = 60000;
 const lastCall = new Map();
 const PACING = { "openlibrary.org": 1100, "www.googleapis.com": 1100, "api.crossref.org": 600, "api.semanticscholar.org": 1100 };
 async function getJSON(url, headers = {}) {
   const host = new URL(url).host;
-  if (deadHosts.has(host)) return null;
+  if (deadHosts.has(host) && Date.now() - deadHosts.get(host) < DEAD_TTL) return null;
   const wait = (lastCall.get(host) || 0) + (PACING[host] || 300) - Date.now();
   if (wait > 0) await sleep(wait);
   lastCall.set(host, Date.now());
@@ -93,7 +95,8 @@ async function getJSON(url, headers = {}) {
     if (res.status >= 500) { await sleep(1500); continue; }
     return null;
   }
-  deadHosts.add(host);
+  deadHosts.set(host, Date.now());
+  process.stderr.write(`\n[${host} rate-limited; skipping for ${DEAD_TTL / 1000}s]\n`);
   return null;
 }
 async function openLibrary(title, author) {
@@ -137,23 +140,51 @@ for (const e of all) {
 const unique = [...seen.values()];
 const documents = [...entriesFromReadings(), ...entriesFromUnits()].map(parse).filter((e) => !e.title);
 
+async function lookup(e) {
+  if (e.kind === "book") {
+    const records = await openLibrary(e.title, e.author);
+    if (judge(e.title, records).status !== "MATCH") return [...records, ...(await googleBooks(e.title, e.author))];
+    return records;
+  }
+  const records = await crossref(e.title, e.author);
+  if (judge(e.title, records).status !== "MATCH") return [...records, ...(await scholar(e.title))];
+  return records;
+}
+function detailOf(e, verdict) {
+  const yearNote = verdict.year && e.year && Math.abs(Number(verdict.year) - Number(e.year)) > 1 ? ` (entry says ${e.year})` : "";
+  return verdict.title ? `${verdict.by ?? "?"}, ${verdict.year ?? "?"} [${verdict.source}]${yearNote}` : "no record found";
+}
+
 const rows = [];
 for (const [i, e] of unique.entries()) {
-  let records = [];
-  if (e.kind === "book") {
-    records = await openLibrary(e.title, e.author);
-    if (judge(e.title, records).status !== "MATCH") records = [...records, ...(await googleBooks(e.title, e.author))];
-  } else {
-    records = await crossref(e.title, e.author);
-    if (judge(e.title, records).status !== "MATCH") records = [...records, ...(await scholar(e.title))];
-  }
-  const verdict = judge(e.title, records);
-  const yearNote = verdict.year && e.year && Math.abs(Number(verdict.year) - Number(e.year)) > 1 ? ` (entry says ${e.year})` : "";
-  rows.push({ ...e, ...verdict, detail: verdict.title ? `${verdict.by ?? "?"}, ${verdict.year ?? "?"} [${verdict.source}]${yearNote}` : "no record found" });
+  const verdict = judge(e.title, await lookup(e));
+  rows.push({ ...e, ...verdict, detail: detailOf(e, verdict) });
   process.stderr.write(`\r${i + 1}/${unique.length}`);
   await sleep(DELAY);
 }
 process.stderr.write("\n");
+
+// A NONE can be a rate-limit window, not a missing work: wait out the cooldown
+// and retry those rows once with fresh host state.
+const retries = rows.filter((r) => r.status === "NONE");
+if (retries.length) {
+  process.stderr.write(`retrying ${retries.length} NONE rows after a cooldown\n`);
+  await sleep(30000);
+  deadHosts.clear();
+  for (const r of retries) {
+    // Wait out a cooldown on the host this row needs, instead of skipping it.
+    const primary = r.kind === "book" ? "openlibrary.org" : "api.crossref.org";
+    const marked = deadHosts.get(primary);
+    if (marked) {
+      const left = DEAD_TTL - (Date.now() - marked);
+      if (left > 0) await sleep(left);
+      deadHosts.delete(primary);
+    }
+    const verdict = judge(r.title, await lookup(r));
+    Object.assign(r, verdict, { detail: detailOf(r, verdict) });
+    await sleep(DELAY);
+  }
+}
 
 const count = (s) => rows.filter((r) => r.status === s).length;
 const md = [

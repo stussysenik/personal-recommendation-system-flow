@@ -111,6 +111,8 @@ Measured: 138 unique works from 176 citations in `readings.md` plus the unit fur
 
 A later run with Google Books and Semantic Scholar rate-limited measured MATCH 95 · WEAK 13 · NONE 28. The delta is source availability, not a change in the entries: the extra NONE rows are real works the free indexes miss (Tufte, Postman, Pasquale, Murray, Cooper, Odell, Gray and Suri, and similar), and no unverified attribution remains.
 
+Re-run of 2026-12-07 after fixing the verifier: a host that answered 429 was marked dead for the rest of the run, so one rate-limit window turned every later lookup into a false NONE (Open Library answers Tufte and Postman when asked alone). The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows. Result: MATCH 114 · WEAK 12 · NONE 10 (Google Books and Semantic Scholar still 429). The 10 remaining NONE rows are university-press books and documents the open indexes do not carry; each needs Google Books, Semantic Scholar, or a hand check.
+
 Errors the loop caught and fixed:
 
 | Entry | Problem | Fix |
@@ -380,6 +382,12 @@ Solutions (`solutions.md`):
 | P8.4 DSA row | The special-category ad ban is Art 26(3); minors are Art 28(2), not 28(1) | **Corrected** |
 | Essay answers | Each has a thesis, the evidence that carries it, and the strongest counter-case | Present as model answers, not a key |
 
+Session tooling:
+
+| Claim | Check | Result |
+|---|---|---|
+| Auto-compaction is enabled | `~/.config/opencode/opencode.json`: `compaction.auto = true`, `buffer = 20000`, `keep.tokens = 20000` | Correct: on, with a 20k buffer and 20k kept tokens |
+
 ## Open gaps (the next rounds)
 
 
@@ -387,7 +395,7 @@ Solutions (`solutions.md`):
 | Gap | Why it is still open | Next probe |
 |---|---|---|
 | Document verification | Resolved: Round 4 now covers the 8 units and the 10 remaining course documents | Re-verify a document whenever it is edited |
-| Citation re-verification | No doubtful entry remains, but a rate-limited run leaves real works unmatched in the report | Re-run `scripts/verify-citations.mjs` when Semantic Scholar and Google Books are available; treat NONE rows as triage, not as missing works |
+| Citation re-verification | The verifier now survives rate-limit windows (MATCH 114 · WEAK 12 · NONE 10), but Google Books and Semantic Scholar still return 429, so 10 real works stay unmatched | Re-run `scripts/verify-citations.mjs` when both indexes respond; treat NONE rows as triage, not as missing works |
 | Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
 | Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
 | Video/audio | No lecture media exists | Record one lecture; caption it; measure |

@@ -213,3 +213,10 @@
 - Fixed: P8.4 cited DSA Art 28(1) for the special-category ad ban; it is Art 26(3), and minors are Art 28(2).
 - Fixed: P6.2's submodularity check omitted the singleton-vs-pair inequalities; P1.2 now states that grouping pays the intercept twice.
 - Evidence: `node scripts/verify-curriculum.mjs` OK (22 files); `node scripts/build-course.mjs` built 19 pages; `site/course/index.html` links the solutions page.
+
+## 2026-12-07 — Citation re-run and verifier fix
+
+- Verified: auto-compaction is on in `~/.config/opencode/opencode.json` (`compaction.auto = true`, `buffer = 20000`, `keep.tokens = 20000`), so the session keeps the 20k buffer before the ceiling.
+- Fixed: `scripts/verify-citations.mjs` marked a 429 host dead for the whole run, so one rate-limit window turned every later lookup into a false NONE; Open Library answers Tufte and Postman when asked alone. The dead mark now expires after 60 s, NONE rows get a second pass after a cooldown, and the retry pass waits out a dead primary host instead of skipping its rows.
+- Evidence: the re-run moved MATCH 95 → 114, WEAK 13 → 12, NONE 28 → 10; Google Books and Semantic Scholar still return 429, so the last 10 need them or a hand check.
+- Not done: student testing needs a real cohort, and pushing needs the owner's yes.
