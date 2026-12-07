@@ -294,11 +294,12 @@ function page({ title, description, body, toc, rel, url }) {
         <a href="/course/materials/">All materials</a>
       </nav>`;
   return `<!doctype html>
+<!-- Generated from ${esc(rel)} by scripts/build-course.mjs; edit the markdown, not this file. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(title)} · Algorithms of Attention</title>
+  <title>${esc(title)}${title === "Algorithms of Attention" ? "" : " · Algorithms of Attention"}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site.css">
@@ -329,7 +330,7 @@ for (const doc of DOCS) {
   const h1 = md.match(/^#\s+(.*)$/m)?.[1] ?? basename(doc.rel, ".md");
   const firstPara = md
     .split("\n")
-    .find((l) => l.trim() && !l.startsWith("#") && !l.startsWith(">"))
+    .find((l) => l.trim() && !l.startsWith("#") && !l.startsWith(">") && !l.startsWith("|"))
     ?.replace(/[*`\[\]]/g, "")
     .slice(0, 150);
   const outFile = join(OUT, doc.url.replace(/^\/course\//, ""), "index.html");

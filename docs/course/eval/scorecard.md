@@ -343,6 +343,17 @@ Voice:
 | Lecture-shape table | Summed to 90 but described the same lecture differently from `instructors.md` (10/25/10/25/15/5 vs 10/20/20/15/15/10) | **Duplicate table removed; `instructors.md` owns the shape** |
 | Critique moves, five-sentence check, accessibility, before/after | Internal guidance; no factual claims; consistent with the studio rubrics | Correct |
 
+README:
+
+| Claim | Check | Result |
+|---|---|---|
+| File table | `materials.md` and `data/` were missing from it | **Rows added** |
+| "Generated pages carry a comment saying so" | The builder wrote no such comment | **Builder now emits one on all 18 pages** |
+| Page titles | The syllabus rendered "Algorithms of Attention · Algorithms of Attention" | **Builder no longer appends the site name when the title is the site name** |
+| Meta description | Table-first pages got `\| \| \|` as their description | **Builder now skips table lines** |
+| Build commands | Both scripts exist and run | Correct |
+| Commit convention example | "deepen unit four" is three words | Correct |
+
 ## Open gaps (the next rounds)
 
 

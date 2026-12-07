@@ -19,6 +19,8 @@ A 16-week studio-seminar on personal recommendation systems: the engineering, HC
 | `projects.md` | The eight studios and the final project | At the start of a studio |
 | `exams.md` | Midterm and final, with grading notes | Before the midterm |
 | `instructors.md` | Teaching notes, pacing, misconceptions, variants | If you are teaching it |
+| `materials.md` | Studio worksheet prompts, one per studio | At the start of a studio |
+| `data/` | The sample catalog (20 items) and interaction log (50 events) | When a studio or project needs data |
 | `glossary.md` | Every term, defined once | Anytime |
 | `eval/scorecard.md` | The quality record: criteria, scores, revisions | When revising the course |
 

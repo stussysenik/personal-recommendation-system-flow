@@ -187,3 +187,11 @@
 - Verified: the three-layer model, the critique moves, the five-sentence check, the accessibility rules, and the before/after examples are internal guidance with no factual claims, consistent with the studio rubrics.
 - Fixed: the 90-minute lecture table summed to 90 but described a different lecture from instructors.md (10/25/10/25/15/5 vs 10/20/20/15/15/10). The duplicate is removed; instructors.md owns the shape, and voice.md keeps the writing rules and board plan.
 - Evidence: scorecard Round 4 Voice table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — README verification round
+
+- Verified: both build commands exist and run; the commit-convention example is three words.
+- Fixed: the file table omitted materials.md and data/.
+- Fixed: README promised a "generated" comment that the builder never wrote; the builder now emits one on every page.
+- Fixed while checking the output: the syllabus title rendered twice ("Algorithms of Attention · Algorithms of Attention") and table-first pages used "| | |" as their meta description; both are handled in the builder now.
+- Evidence: scorecard Round 4 README table; `node scripts/verify-curriculum.mjs` OK; site rebuilt (18 pages).
