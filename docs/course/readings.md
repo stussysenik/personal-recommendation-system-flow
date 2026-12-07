@@ -274,6 +274,50 @@ Modern feed systems, by product: the engineering papers companies publish, and t
 
 Reading the table: compare what each company chooses to publish with what the outside audits can see. The gap between the two is the platform's actual black box, and the case-study units ask you to name it.
 
+## Big data society · from fundamentals to themes
+
+The books below follow one arc: how data becomes knowledge, how categories make people, who carries the costs, and what the whole arrangement does to the modern self. Read the fundamentals first; each later theme assumes them. The arc is historical too: the modern state's confidence in numbers, then the post-modern suspicion that there is no innocent ground from which to count.
+
+### Fundamentals · how data becomes knowledge
+
+- James C. Scott, *Seeing Like a State* (1998). Legibility as the state's project: a forest, a city or a person becomes governable only after it is simplified into a table. The strongest case for why "raw" data is already a political form.
+- Theodore M. Porter, *Trust in Numbers* (1995). Quantification spreads not because numbers are truer but because they settle disputes without requiring trust between strangers. Read it to understand the objectivity claim underneath every dashboard.
+- Lorraine Daston, Peter Galison, *Objectivity* (2007). The epistemic virtues (truth-to-nature, mechanical objectivity, trained judgment) are historical inventions; every visualization you make chooses one of them.
+- Lisa Gitelman (ed.), *"Raw Data" Is an Oxymoron* (2013). Data always arrives cooked, with a purpose and a format already baked in. The shortest bridge from media history to data ethics.
+
+### Classification · the categories that make people
+
+- Geoffrey C. Bowker, Susan Leigh Star, *Sorting Things Out* (1999). The classic study of classification and its consequences: categories do not describe people so much as give them a slot to inhabit. Read the tuberculosis chapter.
+- Marion Fourcade, Kieran Healy, *The Ordinal Society* (2024). When everything is scored and ranked, the market works through ordinal position, not price. The best recent synthesis of big data as a social order.
+- John Cheney-Lippold, *We Are Data* (2017). Algorithmic identity: you are the category the system infers, and the category has consequences even when it is wrong.
+
+### Race, gender, and voice
+
+- Ruha Benjamin, *Race After Technology* (2019). The "New Jim Code" argument: technology can hide old discrimination inside new defaults. Read it as a review protocol, not only a critique.
+- Joy Buolamwini, *Unmasking AI* (2023). The "coded gaze" from inside the field: face recognition's error disparities, and what it took to make them visible.
+- Catherine D'Ignazio, Lauren F. Klein, *Data Feminism* (2020, free). Seven principles for data work, grounded in cases. The most usable bridge from critique to practice.
+- Charlton D. McIlwain, *Black Software* (2019). A history of Black engagement with computing from the 1960s onward. It counters the assumption that marginalized people are only later subjects of the technology.
+- Mar Hicks, *Programmed Inequality* (2017). Britain's early computer industry employed women programmers, then shed them as the field gained status. A precise case of how a field's demography is made, not given.
+
+### Labor, surveillance, and the self
+
+- Natasha Dow Schüll, *Addiction by Design* (2012). Slot-machine design and the "machine zone": the most concrete account of how an interface trains compulsion. The ancestor of every infinite-feed critique.
+- Sarah Brayne, *Predict and Surveil* (2020). An ethnography of the LAPD's data-driven policing: how "big data" changes who is stopped, and how the audit gap widens. The applied counterpart to the fairness papers.
+- Héctor Beltrán, *Code Work* (2023). Mexican programmers building and hacking systems; technology as a practice of citizenship, not only a site of extraction.
+
+### The ethics and politics of algorithmic reason
+
+- Louise Amoore, *Cloud Ethics* (2020). Algorithms as a form of ethics in themselves: they distribute responsibility and make judgments about what a person is. A philosopher's account, dense but rewarding.
+- Nick Couldry, Ulises A. Mejias, *The Costs of Connection* (2019). "Data colonialism": data extraction as a new phase of the colonial relation, not a metaphor. The strongest structural frame for the whole course.
+- Nanna Bonde Thylstrup, *The Politics of Mass Digitization* (2019). What mass digitization does to cultural memory: the archive as a political economy, with Google Books as a case.
+- Massimo Airoldi, *Machine Habitus* (2021). Bourdieu meets the algorithm: the platform's model also has a habitus, and it is trained on ours. The best short sociological theory of recommendation.
+
+### Modernity and post-modernity
+
+- Jean-François Lyotard, *The Postmodern Condition* (1979; English trans. 1984). Knowledge as information, legitimacy as a database question. Written before the feed, it describes it: the computerization of society is the postmodern condition.
+- Zygmunt Bauman, *Liquid Modernity* (2000). Identity, work and community loosened into flows; read it for the self that a feed is built to hold.
+- Michel Foucault, *Discipline and Punish* (1975) (Unit 8). The modern discipline that big data perfects: the gaze that individualizes by record.
+
 ## Studio references (all units)
 
 | Work | Use |
@@ -289,3 +333,4 @@ Reading the table: compare what each company chooses to publish with what the ou
 A reading list ages in three ways: a work is superseded, a link rots, or an edition changes. Keep a dated change line for each replacement at the bottom of this file, and never silently swap a citation. The course's own page for each unit is the current source; this file is the shelf.
 
 - 2026-12-07: added the grail shelf (18 monographs) and the platform-algorithms section (13 works). Every entry was checked against Open Library or OpenAlex before inclusion.
+- 2026-12-07: added the Big data society shelf (21 monographs, organized from fundamentals to themes). Every entry was checked against Open Library by exact title and author.

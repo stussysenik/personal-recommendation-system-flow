@@ -283,3 +283,10 @@
 - Added a "Platform algorithms" section with 13 verified works: Pinterest (Pixie, PinSage, Related Pins), Spotify/music (Werner; Schedl et al.), Instagram (Wohlfarth & Bareither), TikTok (Boeker & Urman; Karizat et al.; Shin & Jitkajornwanich; Monolith), YouTube (Zhao et al.), Netflix (Gomez-Uribe & Hunt), Airbnb (Haldar et al.).
 - Verification: every entry checked against Open Library or OpenAlex by exact title and author before entering; no entry kept on memory alone.
 - Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
+
+## 2026-12-07 — Big data society shelf
+
+- Owner feedback: the shelf should lean toward society and big-data impact, how algorithms change perspectives, ethics and voices, organized from fundamentals to themes, and framed through modernity and post-modernity.
+- Added a "Big data society" section to `readings.md` with 21 monographs in six themes: fundamentals (Scott, Porter, Daston & Galison, Gitelman), classification (Bowker & Star, Fourcade & Healy, Cheney-Lippold), race/gender/voice (Benjamin, Buolamwini, D'Ignazio & Klein, McIlwain, Hicks), labor/surveillance/self (Schüll, Brayne, Beltrán), ethics and politics (Amoore, Couldry & Mejias, Thylstrup, Airoldi), modernity and post-modernity (Lyotard, Bauman, plus Foucault cross-referenced from Unit 8).
+- Verification: every entry checked against Open Library by exact title and author before entering; Data Feminism and We Are Data needed a second, simpler query after empty responses.
+- Evidence: `node scripts/verify-curriculum.mjs` → OK: 22 markdown files, 8 units, 236 glossary terms.
