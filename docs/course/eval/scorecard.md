@@ -210,6 +210,21 @@ Unit 5 · Metrics and Meaning:
 | P5.3 | Recomputed: IPS 1.5, SNIPS 1.0 | Solvable |
 | Further-reading references | Matched against known records | Correct |
 
+Unit 6 · Dynamic Feed Programming:
+
+| Claim | Check | Result |
+|---|---|---|
+| MMR worked example | Recomputed: order a, d, b, c; every score matches (0.29, 0.31, 0.39, 0.29, 0.25) | Correct |
+| UCB worked example | Recomputed: bonuses 0.312 / 0.987 / 0.698 → arm 2 | Correct |
+| Bellman, Q-learning, UCB regret, submodular guarantee | Standard statements; Nemhauser–Wolsey–Fisher 1978 for `1 − 1/e` | Correct |
+| Reading list [R6-1]–[R6-10] | Matched against known records (AIMA ch. 17 = MDPs in the 4th ed.) | Correct |
+| Case 6.4 TikTok | "Regulators have demanded DSA risk assessments" overstated an ad-hoc demand | **Reworded to the DSA's statutory systemic-risk assessment for very large platforms** |
+| P6.1 | Recomputed for λ = 0.3: order a, d, c, b; first divergence at λ = 0.8 | Solvable |
+| P6.2 | All pairs satisfy submodularity; greedy = optimum = 8, ratio 1 ≥ 0.632 | Solvable |
+| P6.3 | Recomputed: arm 4 (2.451) beats arm 3 (1.367) | Solvable |
+| P6.4 | Beta(3,7): mean 0.3, var 0.0191; Beta(8,12): mean 0.4, var 0.0114 | Solvable |
+| P6.6 | `0.1^10 = 10^-10` | Correct |
+
 ## Open gaps (the next rounds)
 
 

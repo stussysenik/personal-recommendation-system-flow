@@ -250,7 +250,7 @@ The engineering failure modes that change the algorithm:
 
 **What it is.** Short video, continuous session, fast feedback.
 
-**Public record.** Company statements describe session signals and completion; regulators have demanded DSA risk assessments.
+**Public record.** Company statements describe session signals and completion; the EU's Digital Services Act requires systemic-risk assessments of the recommender for very large platforms.
 
 **Design lesson.** When the reward arrives every few seconds, the bandit is very fast. That is both the product advantage and the ethical risk: exploration costs are paid in seconds, and the loop can optimize a person's state rather than their goals.
 

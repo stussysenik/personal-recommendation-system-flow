@@ -109,3 +109,10 @@
 - Verified: the power rule and example (SE 0.000984, z 2.03, power 53%, n ≈ 194k), CUPED (36%, 1.56×), the fairness example (FNR 0.10 vs 0.77), the OPE formulas, and the SDT/instrument claims.
 - Fixed: P5.4 was infeasible as written; at base rate 15% and FPR 0.2 the maximum PPV is 0.469, so PPV = 0.6 had no solution and FNR came out negative. FPR is now 0.1, giving FNR 0.15 vs 0.775.
 - Evidence: scorecard Round 4 Unit 5 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
+
+## 2026-12-07 — Unit 6 verification round
+
+- Verified: MMR worked example (order a, d, b, c), UCB bonuses (0.312 / 0.987 / 0.698 → arm 2), the Bellman and Q-learning statements, the UCB regret bound, the Nemhauser–Wolsey–Fisher guarantee, and reading entries [R6-1]–[R6-10].
+- Fixed: Case 6.4 said "regulators have demanded DSA risk assessments", which overstates an ad-hoc demand; the DSA's systemic-risk assessment is a statutory obligation for very large platforms.
+- Recomputed problems: P6.1 (λ = 0.3 → a, d, c, b; divergence at λ = 0.8), P6.2 (submodular on all pairs, greedy 8 = optimum), P6.3 (arm 4 at 2.451), P6.4 (means 0.3 / 0.4, variances 0.0191 / 0.0114), P6.6 (10^-10).
+- Evidence: scorecard Round 4 Unit 6 table; `node scripts/verify-curriculum.mjs` OK; site rebuilt.
