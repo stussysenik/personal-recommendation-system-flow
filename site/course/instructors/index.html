@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instructor guide · Algorithms of Attention</title>
+  <meta name="description" content="An upper-level undergraduate or master's seminar, 12–40 students, with a studio component. Assumed: one programming course, basic probability and line">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#who-this-is-for" class="">Who this is for</a><a href="#what-students-need" class="">What students need</a><a href="#the-weekly-rhythm-16-weeks-2-weeks-per-unit-8-units" class="">The weekly rhythm (16 weeks, 2 weeks per unit, 8 units)</a><a href="#the-90-minute-lecture-shape" class="">The 90-minute lecture shape</a><a href="#planning-the-semester" class="">Planning the semester</a><a href="#common-misconceptions-by-unit" class="">Common misconceptions, by unit</a><a href="#facilitating-discussion" class="">Facilitating discussion</a><a href="#running-the-studios" class="">Running the studios</a><a href="#grading-calibration" class="">Grading calibration</a><a href="#materials-technology-accessibility" class="">Materials, technology, accessibility</a><a href="#ai-use" class="">AI use</a><a href="#integrity-and-human-subjects" class="">Integrity and human subjects</a><a href="#variants" class="">Variants</a><a href="#what-this-course-is-not" class="">What this course is not</a>
+      </nav>
+      <article class="prose" data-source="instructors.md">
+        <h1 id="instructor-guide">Instructor guide</h1>
+<blockquote><p>What this course asks of a teacher, and how to run it without losing the thread: attention is the interface, evidence has layers, and every claim ends with its limit.</p></blockquote>
+<h2 id="who-this-is-for">Who this is for</h2>
+<p>An upper-level undergraduate or master's seminar, 12–40 students, with a studio component. Assumed: one programming course, basic probability and linear algebra, and willingness to write. No prior recommender-systems course is assumed. The course is hard on purpose; the depth comes from derivation and evidence, not from jargon.</p>
+<h2 id="what-students-need">What students need</h2>
+<ul><li>Python (NumPy, pandas, scikit-learn; PyTorch optional for the final project) or an equivalent.</li><li>A notebook environment (Jupyter, Colab, or local).</li><li>Access to the sample catalog and interaction log in <code>site/course/data/</code> once the site is built.</li><li>Readings: most are free online or available through a library. No single textbook is required; the annotated list in <code>readings.md</code> is the shelf.</li></ul>
+<h2 id="the-weekly-rhythm-16-weeks-2-weeks-per-unit-8-units">The weekly rhythm (16 weeks, 2 weeks per unit, 8 units)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Week</th><th style="text-align:left">Seminar</th><th style="text-align:left">Studio</th><th style="text-align:left">Due</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">Unit 1 lecture 1</td><td style="text-align:left">Studio 1 launch</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">Unit 1 lecture 2</td><td style="text-align:left">Studio 1 critique</td><td style="text-align:left">Studio 1</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">Unit 2 lecture 1</td><td style="text-align:left">Studio 2 launch</td><td style="text-align:left">PS 1 out</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">Unit 2 lecture 2</td><td style="text-align:left">Studio 2 critique</td><td style="text-align:left">Studio 2, PS 1</td></tr><tr><td style="text-align:left">…</td><td style="text-align:left">…</td><td style="text-align:left">…</td><td style="text-align:left">…</td></tr><tr><td style="text-align:left">9</td><td style="text-align:left">Midterm (after Unit 4)</td><td style="text-align:left">—</td><td style="text-align:left">Midterm</td></tr><tr><td style="text-align:left">16</td><td style="text-align:left">Final presentations</td><td style="text-align:left">—</td><td style="text-align:left">Final project</td></tr></tbody></table></div>
+<p>For a quarter system (10 weeks), merge the two lectures of each unit into one 3-hour block and drop Units 7–8 to electives, or run the course as Units 1–4 + final project. The leadership version of the course keeps Units 1, 4, 5, and 8.</p>
+<h2 id="the-90-minute-lecture-shape">The 90-minute lecture shape</h2>
+<p>Used in every unit:</p>
+<ol><li><strong>Concrete opening (10 min).</strong> One real product, one screenshot, one question. No definitions yet.</li><li><strong>Work the example (20 min).</strong> Derive the core on the board with the students, not for them. Numbers first.</li><li><strong>The formal core (20 min).</strong> Definitions, one proposition with proof, one counterexample.</li><li><strong>Applied case (15 min).</strong> The case from the unit, read with the three lenses.</li><li><strong>Complication (15 min).</strong> The strongest counterargument to what you just taught, stated fairly.</li><li><strong>Check and assign (10 min).</strong> Two questions answered by a show of hands; the problem set and the studio brief.</li></ol>
+<p>Write the claim of the lecture on the board at the start and leave it there. The students should be able to say what the lecture was arguing.</p>
+<h2 id="planning-the-semester">Planning the semester</h2>
+<ul><li>Week 0: read <code>syllabus.md</code>, <code>voice.md</code>, <code>foundations.md</code>, and the unit you are teaching first.</li><li>Before each unit: skim the unit page's problem set and do at least two problems yourself. Problems that look easy on paper often expose an ambiguity.</li><li>Assign readings in tiers: core for everyone, technical for the engineers, design/social for everyone. Do not assign all of it.</li><li>Keep a running "questions we could not answer" board. Several are genuinely open; treat that as the point, not a failure.</li></ul>
+<h2 id="common-misconceptions-by-unit">Common misconceptions, by unit</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Unit</th><th style="text-align:left">Misconception</th><th style="text-align:left">The correction</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">"The feed is the algorithm."</td><td style="text-align:left">The interface and the ranking are separate layers; the same model in a different surface behaves differently.</td></tr><tr><td style="text-align:left">1</td><td style="text-align:left">"More content is more value."</td><td style="text-align:left">Attention is bounded; beyond the budget, supply raises the cost of stopping.</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">"Clicks measure relevance."</td><td style="text-align:left">Clicks measure examination × relevance × click noise.</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">"Dwell time measures satisfaction."</td><td style="text-align:left">It measures attention, which may be idle.</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">"Higher RMSE means better recommendations."</td><td style="text-align:left">Rating accuracy and ranking quality are different objectives.</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">"Deep models always beat MF."</td><td style="text-align:left">Check the baseline; EASE and tuned MF often win on small data.</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">"An explanation is a control."</td><td style="text-align:left">Explanations inform; controls change. Scrutability requires editability.</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">"A significant A/B test is a true result."</td><td style="text-align:left">Power, peeking, and multiple comparisons manufacture significance.</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">"Fairness is one metric."</td><td style="text-align:left">The impossibility theorem: choose a criterion and defend it.</td></tr><tr><td style="text-align:left">6</td><td style="text-align:left">"RL is the sophisticated bandit."</td><td style="text-align:left">Most production "RL" is bandits with context and better rewards.</td></tr><tr><td style="text-align:left">7</td><td style="text-align:left">"The algorithm radicalized people."</td><td style="text-align:left">Exposure, consumption, and effect are different claims with different evidence.</td></tr><tr><td style="text-align:left">8</td><td style="text-align:left">"Ethics is a section at the end."</td><td style="text-align:left">Every earlier unit encoded a value judgment; Unit 8 names them.</td></tr></tbody></table></div>
+<h2 id="facilitating-discussion">Facilitating discussion</h2>
+<ul><li>Pose a question with a strong answer and a strong counter-answer; ask for the best version of each.</li><li>Use round-robin for the first five minutes so the same three voices do not fill the room.</li><li>When a student gives an opinion, ask for the evidence; when they give a number, ask for the construct.</li><li>End by writing down what the class decided and what it could not.</li></ul>
+<p>Five good openers per unit are in the unit pages under "Seminar discussion". Pick two, not five.</p>
+<h2 id="running-the-studios">Running the studios</h2>
+<ul><li>The brief is a constraint, not a suggestion. Enforce the artifact count and the length.</li><li>Circulate; do not solve the studios yourself. A 30-second question that unblocks a pair is worth more than a 5-minute demonstration.</li><li>In critique, use the four-move structure: describe, interpret, evaluate against a criterion, propose. Model it once, then require it.</li><li>Insist on the "honest limits" line in every teardown and paper. It is the most transferable habit in the course.</li></ul>
+<h2 id="grading-calibration">Grading calibration</h2>
+<p>Use the rubrics in the unit pages. For consistency:</p>
+<ul><li>Grade one artifact from each level blind, then calibrate the rest against those anchors.</li><li>Reward a correct limit statement even when the work is incomplete; penalize an overclaim even when the work is polished.</li><li>For computations, grade the method and the arithmetic separately.</li><li>For essays, the strongest work answers its own counter-case. The weakest states a preference and stops.</li></ul>
+<h2 id="materials-technology-accessibility">Materials, technology, accessibility</h2>
+<ul><li>Slides are optional; the board is not. Derive in front of students.</li><li>Live demos: keep one simple app for the whole term, and have a screenshot fallback for every demo.</li><li>Caption all videos; provide alt text for screenshots; use high contrast; give the readings in accessible formats (most are HTML or PDF with text).</li><li>For the studio, allow verbal and sketched deliverables with a written one-page equivalent.</li><li>Record lectures only with consent and only if there is a plan for access (captions, transcripts).</li></ul>
+<h2 id="ai-use">AI use</h2>
+<p>The policy is in the syllabus. In practice:</p>
+<ul><li>Allowed: brainstorming, code assistance that the student can explain and test, editing for clarity.</li><li>Not allowed: generating a teardown of an app the student did not use, an essay without attribution, or code the student cannot reproduce.</li><li>Require a short "AI contribution statement" in the final paper: what was used, for what, and how it was checked.</li><li>The student is responsible for every claim, including the ones a model helped write.</li></ul>
+<h2 id="integrity-and-human-subjects">Integrity and human subjects</h2>
+<ul><li>Studio teardowns use public interfaces; no scraping behind a login, no collecting other people's posts.</li><li>Any study with people needs consent, minimum data, secure storage, and deletion at the end of the term. A one-page protocol is enough at this scale; follow your institution's rules.</li><li>Cite every source, including blog posts and datasets, with a date for platform claims.</li></ul>
+<h2 id="variants">Variants</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Variant</th><th style="text-align:left">How</th></tr></thead><tbody><tr><td style="text-align:left">Engineering-heavy</td><td style="text-align:left">Add the full problem sets, require the PyTorch track, drop two design readings per unit</td></tr><tr><td style="text-align:left">Design-heavy</td><td style="text-align:left">Add a critique week, replace two problem sets with teardowns, keep the computation studios</td></tr><tr><td style="text-align:left">Research seminar</td><td style="text-align:left">Drop studios 1–2, require a replication of one paper's main figure</td></tr><tr><td style="text-align:left">Short course (4 weeks)</td><td style="text-align:left">Units 1, 4, 5, 8, one studio each, final position paper instead of the project</td></tr><tr><td style="text-align:left">Self-study</td><td style="text-align:left">The unit pages are self-contained; do the studio, then read the rubric and revise once</td></tr></tbody></table></div>
+<h2 id="what-this-course-is-not">What this course is not</h2>
+<p>It is not a production-ML bootcamp, and it does not teach you to deploy a recommender at scale. It is a course about judgment: what a system claims, what it measures, who it serves, and what it cannot see. The engineering is real, but it is in service of the argument.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

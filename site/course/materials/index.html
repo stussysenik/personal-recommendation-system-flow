@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms of Attention · course source · Algorithms of Attention</title>
+  <meta name="description" content="A 16-week studio-seminar on personal recommendation systems: the engineering, HCI, and ethics of feeds that decide what a person sees. It starts from ">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#what-this-course-is" class="">What this course is</a><a href="#the-files" class="">The files</a><a href="#the-three-layers" class="">The three layers</a><a href="#building-the-site" class="">Building the site</a><a href="#adding-or-changing-content" class="">Adding or changing content</a><a href="#a-note-on-the-benchmark" class="">A note on the benchmark</a>
+      </nav>
+      <article class="prose" data-source="README.md">
+        <h1 id="algorithms-of-attention-course-source">Algorithms of Attention · course source</h1>
+<blockquote><p>The written course, one file per role. Markdown here is the source of truth; the site under <code>site/course/</code> is generated from it.</p></blockquote>
+<h2 id="what-this-course-is">What this course is</h2>
+<p>A 16-week studio-seminar on personal recommendation systems: the engineering, HCI, and ethics of feeds that decide what a person sees. It starts from fundamentals, derives the core models, and keeps every claim attached to its evidence and its limit.</p>
+<h2 id="the-files">The files</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">File</th><th style="text-align:left">Role</th><th style="text-align:left">Read it when</th></tr></thead><tbody><tr><td style="text-align:left"><code>syllabus.md</code></td><td style="text-align:left">The contract: schedule, outcomes, assessment, policies</td><td style="text-align:left">Before anything else</td></tr><tr><td style="text-align:left"><code>voice.md</code></td><td style="text-align:left">How the course writes and teaches</td><td style="text-align:left">Before writing or revising a page</td></tr><tr><td style="text-align:left"><code>foundations.md</code></td><td style="text-align:left">Math and methods reference with worked examples</td><td style="text-align:left">When a unit uses a tool you have not seen</td></tr><tr><td style="text-align:left"><code>units/01–08</code></td><td style="text-align:left">The eight units: lecture, formal core, cases, studio, problem set, rubric</td><td style="text-align:left">Week by week</td></tr><tr><td style="text-align:left"><code>readings.md</code></td><td style="text-align:left">Annotated, verified reading list</td><td style="text-align:left">When assigning or buying books</td></tr><tr><td style="text-align:left"><code>case-studies.md</code></td><td style="text-align:left">Ten real systems, read with one method</td><td style="text-align:left">When preparing a case discussion</td></tr><tr><td style="text-align:left"><code>projects.md</code></td><td style="text-align:left">The eight studios and the final project</td><td style="text-align:left">At the start of a studio</td></tr><tr><td style="text-align:left"><code>exams.md</code></td><td style="text-align:left">Midterm and final, with grading notes</td><td style="text-align:left">Before the midterm</td></tr><tr><td style="text-align:left"><code>instructors.md</code></td><td style="text-align:left">Teaching notes, pacing, misconceptions, variants</td><td style="text-align:left">If you are teaching it</td></tr><tr><td style="text-align:left"><code>glossary.md</code></td><td style="text-align:left">Every term, defined once</td><td style="text-align:left">Anytime</td></tr><tr><td style="text-align:left"><code>eval/scorecard.md</code></td><td style="text-align:left">The quality record: criteria, scores, revisions</td><td style="text-align:left">When revising the course</td></tr></tbody></table></div>
+<h2 id="the-three-layers">The three layers</h2>
+<p>Every page keeps these separate, and so should you:</p>
+<ol><li><strong>Durable principles</strong> (no date): position bias exists, attention is bounded, a metric is a proxy.</li><li><strong>Dated claims</strong> (as of 2026): a product's current feature, a regulation's current text, a study's finding.</li><li><strong>Open questions</strong> (no answer yet): the causal size of long-run harms, the best welfare metric, what a feed should optimize.</li></ol>
+<p>A claim without a layer is a claim without an owner. Mark it.</p>
+<h2 id="building-the-site">Building the site</h2>
+<p>From the repo root:</p>
+<pre><code class="language-sh">node scripts/build-course.mjs     # render docs/course/*.md into site/course/
+node scripts/verify-curriculum.mjs # check links, structure, and required sections</code></pre>
+<p>The builder has no dependencies and never touches the hand-written home, lab, or flow pages. Generated pages carry a comment saying so; do not edit them by hand.</p>
+<h2 id="adding-or-changing-content">Adding or changing content</h2>
+<ol><li>Edit the markdown in <code>docs/course/</code>.</li><li>Run the verifier; fix what it names.</li><li>Rebuild the site.</li><li>Append a dated entry to <code>JOURNAL.md</code> for any change that ships.</li><li>Commit with a three-word conventional message, e.g. <code>docs(course): deepen unit four</code>.</li></ol>
+<h2 id="a-note-on-the-benchmark">A note on the benchmark</h2>
+<p>The course aims at the standard of the best university courses. It makes no affiliation claim with any institution, and the names in the syllabus appear only as a description of ambition.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

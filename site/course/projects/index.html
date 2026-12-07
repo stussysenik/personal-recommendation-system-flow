@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studios and final project · Algorithms of Attention</title>
+  <meta name="description" content="A studio is a working session, not a lecture with chairs. The rhythm is:">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#studio-culture" class="">Studio culture</a><a href="#the-eight-studios" class="">The eight studios</a><a href="#final-project" class="">Final project</a><a href="#the-ask" class="toc-sub">The ask</a><a href="#two-project-tracks" class="toc-sub">Two project tracks</a><a href="#milestones" class="toc-sub">Milestones</a><a href="#data-rules" class="toc-sub">Data rules</a><a href="#paper-structure" class="toc-sub">Paper structure</a><a href="#final-project-rubric" class="toc-sub">Final project rubric</a><a href="#what-fails" class="toc-sub">What fails</a><a href="#presentation-day" class="toc-sub">Presentation day</a>
+      </nav>
+      <article class="prose" data-source="projects.md">
+        <h1 id="studios-and-final-project">Studios and final project</h1>
+<blockquote><p>Eight studios, one final project, one rule: every deliverable must be checkable by someone who was not in the room.</p></blockquote>
+<h2 id="studio-culture">Studio culture</h2>
+<p>A studio is a working session, not a lecture with chairs. The rhythm is:</p>
+<ol><li><strong>Brief (10 min).</strong> The instructor states the constraint and the critique criteria.</li><li><strong>Make (90 min).</strong> Individual or pair work, with the instructor circulating.</li><li><strong>Pin-up (50 min).</strong> Three to five minutes per group, then structured critique.</li><li><strong>Revise (30 min).</strong> One concrete change, made in the room.</li><li><strong>Hand in (10 min).</strong> The artifact and a one-paragraph reflection.</li></ol>
+<p>Critique rules: no praise sandwich, no "I like it", no critique of taste. Each comment names the criterion, the evidence, and a proposed change. The author answers with "agree", "disagree because…", or "not yet: what would make it testable?".</p>
+<p>Every studio is assessed on the same five criteria, with the descriptors specific to the brief:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Observation</td><td style="text-align:left">Generic</td><td style="text-align:left">Specific elements</td><td style="text-align:left">Sees what the system does not say</td></tr><tr><td style="text-align:left">Analysis</td><td style="text-align:left">Names the obvious</td><td style="text-align:left">Distinguishes plausible from proven</td><td style="text-align:left">Ties a claim to a mechanism</td></tr><tr><td style="text-align:left">Critique</td><td style="text-align:left">Opinion</td><td style="text-align:left">Criterion + evidence</td><td style="text-align:left">Testable alternative with a trade-off</td></tr><tr><td style="text-align:left">Honesty</td><td style="text-align:left">Conflates known and guessed</td><td style="text-align:left">Separates them</td><td style="text-align:left">Names what evidence would settle it</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Hard to follow</td><td style="text-align:left">Clear</td><td style="text-align:left">A stranger can navigate it</td></tr></tbody></table></div>
+<h2 id="the-eight-studios">The eight studios</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">#</th><th style="text-align:left">Studio</th><th style="text-align:left">Brief, in one sentence</th><th style="text-align:left">Core artifact</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">Feed teardown</td><td style="text-align:left">Annotate a feed you use: affordances, signifiers, feedback, signals, one hidden thing and one honest thing</td><td style="text-align:left">Annotated screen + signal table + 300-word memo</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">Signal inventory and event schema</td><td style="text-align:left">Design the minimum event schema that would let you estimate relevance without position bias</td><td style="text-align:left">Schema table + privacy memo</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">Rule chain and scoring notebook</td><td style="text-align:left">Build two scorers and a hybrid on the sample catalog; evaluate on a temporal split with a baseline</td><td style="text-align:left">Runnable notebook + results table + explanation</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">Parameter lab</td><td style="text-align:left">Build one control that visibly changes the feed; measure its sensitivity; remove one control and defend the removal</td><td style="text-align:left">Interactive prototype + Jaccard curve + rationale</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">Metric audit</td><td style="text-align:left">Trace one real product metric from construct to measurement; name three gaming paths and a better dashboard</td><td style="text-align:left">One-page audit + 5-minute talk</td></tr><tr><td style="text-align:left">6</td><td style="text-align:left">Refreshable feed</td><td style="text-align:left">A stateful feed with a seen set, diversity, exploration, and idempotent refresh</td><td style="text-align:left">Prototype + state diagram + trace table</td></tr><tr><td style="text-align:left">7</td><td style="text-align:left">Pool simulation and consequence memo</td><td style="text-align:left">Simulate a content pool under two policies; measure amplification and effective items; name one audit</td><td style="text-align:left">Pool JSON + script + amplification table + memo</td></tr><tr><td style="text-align:left">8</td><td style="text-align:left">Design position and defense</td><td style="text-align:left">Two pages on what a personal feed should optimize, with frameworks, trade-offs, red lines, governance, counter-case</td><td style="text-align:left">Position paper + diagram + 10-minute defense</td></tr></tbody></table></div>
+<p>Full briefs, constraints, and problem sets live in each unit page under <code>units/</code>.</p>
+<h2 id="final-project">Final project</h2>
+<h3 id="the-ask">The ask</h3>
+<p>Design, build, and evaluate a small personal recommendation system, and write an account of what it does, to whom, and what it cannot see. The project is the course in one artifact: a real system, an honest evaluation, and a position.</p>
+<h3 id="two-project-tracks">Two project tracks</h3>
+<p>Pick one in week 6:</p>
+<p><strong>Track A · The feed.</strong> A working feed over a provided or collected catalog (at least 30 items), with candidate generation, ranking, a slate step, controls, and logging. Evaluate with an offline protocol and a small user study.</p>
+<p><strong>Track B · The control.</strong> A deep study of one interaction: a control surface, an explanation panel, an audit tool, or a measurement instrument. Use the course feed or a real product (ethically, with consent and without scraping protected data). Evaluate with a user study and a technical analysis.</p>
+<h3 id="milestones">Milestones</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Week</th><th style="text-align:left">Milestone</th><th style="text-align:left">Deliverable</th><th style="text-align:left">Weight</th></tr></thead><tbody><tr><td style="text-align:left">6</td><td style="text-align:left">Proposal</td><td style="text-align:left">1 page: track, data, question, evaluation plan</td><td style="text-align:left">5%</td></tr><tr><td style="text-align:left">8</td><td style="text-align:left">Related work</td><td style="text-align:left">1 page: 5 sources, what each gives, how yours differs</td><td style="text-align:left">5%</td></tr><tr><td style="text-align:left">10</td><td style="text-align:left">Working prototype</td><td style="text-align:left">Runs end to end, even if bad</td><td style="text-align:left">10%</td></tr><tr><td style="text-align:left">13</td><td style="text-align:left">Evaluation draft</td><td style="text-align:left">Metrics, study protocol, early results</td><td style="text-align:left">10%</td></tr><tr><td style="text-align:left">15</td><td style="text-align:left">Final artifact + paper</td><td style="text-align:left">6–10 page paper, code, demo</td><td style="text-align:left">60%</td></tr><tr><td style="text-align:left">16</td><td style="text-align:left">Presentation</td><td style="text-align:left">10 minutes: demo, claim, limit</td><td style="text-align:left">10%</td></tr></tbody></table></div>
+<h3 id="data-rules">Data rules</h3>
+<ul><li>Use public datasets (MovieLens, Last.fm, a small news sample) or a catalog you create.</li><li>If you study people: informed consent, no deception without approval, minimize collection, delete raw data at the end of the term, report only aggregates.</li><li>Never scrape a platform in violation of its terms, and never collect another person's data without consent.</li><li>If you use an LLM in your pipeline, say which model, for what, and how you checked its output.</li></ul>
+<h3 id="paper-structure">Paper structure</h3>
+<pre><code>Abstract            one paragraph: problem, method, finding, limit
+1 Introduction      the question, why it matters, contribution
+2 Related work      five sources minimum, engaged not listed
+3 System            architecture, data, model, controls, diagram
+4 Evaluation        protocol, metrics, baselines, study design
+5 Results           tables and figures, with a baseline in each
+6 Discussion        three lenses, what surprised you
+7 Ethics            stakeholders, harms, mitigations, what you refuse
+8 Limits            what the evaluation cannot show
+9 Conclusion
+References          verified, consistent style
+Appendix            prompts, survey instrument, code map</code></pre>
+<h3 id="final-project-rubric">Final project rubric</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Weight</th><th style="text-align:left">What strong looks like</th></tr></thead><tbody><tr><td style="text-align:left">Question and framing</td><td style="text-align:left">10%</td><td style="text-align:left">A precise question, a reason it is not already answered, a named theory of value</td></tr><tr><td style="text-align:left">System</td><td style="text-align:left">20%</td><td style="text-align:left">Runs end to end; the design choices are justified by a failure they fix</td></tr><tr><td style="text-align:left">Evaluation</td><td style="text-align:left">25%</td><td style="text-align:left">Temporal or proper split, baselines, honest statistics, a user study where claimed</td></tr><tr><td style="text-align:left">Three-lens analysis</td><td style="text-align:left">20%</td><td style="text-align:left">Technical, HCI, and social/ethical claims each grounded in their own evidence</td></tr><tr><td style="text-align:left">Ethics and limits</td><td style="text-align:left">10%</td><td style="text-align:left">Stakeholders named, harms mitigated, limits that follow from the method</td></tr><tr><td style="text-align:left">Writing and craft</td><td style="text-align:left">10%</td><td style="text-align:left">A stranger can reproduce the result; figures carry their evidence</td></tr><tr><td style="text-align:left">Presentation</td><td style="text-align:left">5%</td><td style="text-align:left">Demonstrates, does not summarize; answers questions with evidence</td></tr></tbody></table></div>
+<h3 id="what-fails">What fails</h3>
+<ul><li>A model with no baseline.</li><li>A user study with no consent or no protocol.</li><li>A metric with no construct.</li><li>An ethics section that is a paragraph of good intentions.</li><li>A paper that claims more than the evaluation can show.</li></ul>
+<h3 id="presentation-day">Presentation day</h3>
+<p>Ten minutes: 2 for the question, 4 for the demo, 2 for the result, 2 for the limit. Three questions from the class and one from the instructor. The best presentations are the ones where the limit is stated by the presenter before the audience asks.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

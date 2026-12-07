@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 5 · Metrics and Meaning · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#51-what-a-metric-is" class="toc-sub">5.1 What a metric is</a><a href="#52-offline-metrics-and-their-blind-spots" class="toc-sub">5.2 Offline metrics and their blind spots</a><a href="#53-ab-tests-that-mean-something" class="toc-sub">5.3 A/B tests that mean something</a><a href="#54-off-policy-evaluation" class="toc-sub">5.4 Off-policy evaluation</a><a href="#55-engagement-and-welfare" class="toc-sub">5.5 Engagement and welfare</a><a href="#56-fairness-the-impossibility" class="toc-sub">5.6 Fairness: the impossibility</a><a href="#57-goodhart-and-what-to-do" class="toc-sub">5.7 Goodhart, and what to do</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-51-netflix-from-rmse-to-engagement-to-satisfaction" class="toc-sub">Case 5.1 · Netflix: from RMSE to engagement to satisfaction</a><a href="#case-52-youtube-watch-time-and-its-critics" class="toc-sub">Case 5.2 · YouTube: watch time and its critics</a><a href="#case-53-instagram-and-teen-well-being" class="toc-sub">Case 5.3 · Instagram and teen well-being</a><a href="#case-54-spotifys-skip-rate" class="toc-sub">Case 5.4 · Spotify's skip rate</a><a href="#studio-5-metric-audit" class="">Studio 5 · Metric audit</a><a href="#problem-set-5" class="">Problem set 5</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-5" class="">Assessment rubric (Studio 5)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/05-metrics-and-meaning.md">
+        <h1 id="unit-5-metrics-and-meaning">Unit 5 · Metrics and Meaning</h1>
+<blockquote><p>A metric is an argument about what matters, compressed into a number. When the number moves, the argument moves with it, whether anyone notices or not.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">10–11</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Metric audit</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 1–4; <code>foundations.md</code> §7–9</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 5, midterm grade already returned</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>We can measure a recommender offline, online, or in a person's life. The three measurements answer different questions, and the gap between them is where most failures live. This unit builds the evaluation stack from the bottom: what a metric is, which construct it proxies, how it is computed, how it is gamed, and what it cannot see.</p>
+<p>The unit is also a statistics unit. You will compute power, read a confidence interval, design an A/B test with guardrails, and use off-policy evaluation on logged data. You will do a fairness comparison where two reasonable definitions cannot both hold. And you will write a metric audit that names the human outcome the metric cannot see.</p>
+<p>The applied thread: Netflix's move from ratings to engagement to satisfaction, YouTube's watch time and its critics, Facebook's "meaningful social interactions", Instagram's teen well-being documents, and Spotify's skip rate.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Decompose a metric into construct, proxy, operationalization, and validity, and critique each layer.</li><li>Compute and interpret precision@k, AP, MRR, NDCG, calibration, coverage, and diversity.</li><li>Design an A/B test: randomization unit, primary metric, guardrails, power, and stopping rule.</li><li>Apply inverse propensity scoring and doubly robust estimation to logged feedback, and state when they fail.</li><li>Demonstrate a fairness impossibility with numbers, and choose which criterion to prioritize with a stated reason.</li><li>Audit a metric for gaming and write a multi-metric alternative.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>What is the difference between a business metric and a human outcome?</li><li>When is a click a measurement, and when is it an artifact of the interface?</li><li>If two fair definitions conflict, who should decide which one the product uses?</li><li>What would it mean for a feed to be <em>good for</em> someone over a year?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R5-1] Cathy O'Neil, <em>Weapons of Math Destruction</em>, ch. 1–2.</li><li>[R5-2] Safiya Noble, <em>Algorithms of Oppression</em>, ch. 1.</li><li>[R5-3] Ron Kohavi, Diane Tang, Ya Xu, <em>Trustworthy Online Controlled Experiments</em> (2020), ch. 1–3.</li></ul>
+<p>Technical:</p>
+<ul><li>[R5-4] Thorsten Joachims, Adith Swaminathan, Tobias Schnabel, "Unbiased Learning-to-Rank with Biased Feedback" (WSDM 2017).</li><li>[R5-5] Tobias Schnabel et al., "Recommendations as Treatments: Debiasing Learning and Evaluation" (ICML 2016).</li><li>[R5-6] Alexandra Chouldechova, "Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments" (<em>Big Data</em>, 2017).</li><li>[R5-7] Jon Kleinberg, Sendhil Mullainathan, Manish Raghavan, "Inherent Trade-Offs in the Fair Determination of Risk Scores" (ITCS 2017).</li></ul>
+<p>Design, philosophy, social science:</p>
+<ul><li>[R5-8] Solon Barocas, Moritz Hardt, Arvind Narayanan, <em>Fairness and Machine Learning</em> (2019–, free online), ch. 1–2.</li><li>[R5-9] Charles Goodhart, "Problems of Monetary Management: The U.K. Experience" (1975), the origin of Goodhart's law.</li><li>[R5-10] Marilyn Strathern, "'Improving Ratings': Audit in the British University System" (1997), the formulation "when a measure becomes a target, it ceases to be a good measure".</li><li>[R5-11] Jerry Muller, <em>The Tyranny of Metrics</em> (2018), ch. 1–2.</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="51-what-a-metric-is">5.1 What a metric is</h3>
+<p>A metric is a chain:</p>
+<pre><code>construct (the thing we care about: "user satisfaction")
+  -&gt; proxy (a measurable correlate: survey response, retention)
+    -&gt; operationalization (the exact computation: 7-day return rate)
+      -&gt; measurement (the data pipeline and its errors)</code></pre>
+<p>Every link can fail. A survey is a proxy for satisfaction; retention is a different proxy; both can move in opposite directions. The question is never "is this metric good" but "is this metric valid for this claim".</p>
+<p>Validity types: construct (does it measure the thing), internal (does the comparison isolate the cause), external (does it generalize), statistical (is the estimate stable).</p>
+<h3 id="52-offline-metrics-and-their-blind-spots">5.2 Offline metrics and their blind spots</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Metric</th><th style="text-align:left">What it rewards</th><th style="text-align:left">What it misses</th></tr></thead><tbody><tr><td style="text-align:left">Precision@k</td><td style="text-align:left">Top-k relevance</td><td style="text-align:left">Recall; order within k</td></tr><tr><td style="text-align:left">Recall@k</td><td style="text-align:left">Coverage of relevant items</td><td style="text-align:left">Quality of the ranking</td></tr><tr><td style="text-align:left">AP</td><td style="text-align:left">Precision at every relevant position</td><td style="text-align:left">Graded relevance</td></tr><tr><td style="text-align:left">MRR</td><td style="text-align:left">First relevant item</td><td style="text-align:left">Everything after the first</td></tr><tr><td style="text-align:left">NDCG@k</td><td style="text-align:left">Graded relevance with position discount</td><td style="text-align:left">Label quality; user cost</td></tr><tr><td style="text-align:left">AUC</td><td style="text-align:left">Global separability</td><td style="text-align:left">Calibration; top-k</td></tr><tr><td style="text-align:left">Calibration (ECE)</td><td style="text-align:left">Probabilities match frequencies</td><td style="text-align:left">Fairness across groups</td></tr><tr><td style="text-align:left">Coverage</td><td style="text-align:left">Catalog exposure</td><td style="text-align:left">Whether exposure is good</td></tr><tr><td style="text-align:left">Intra-list similarity</td><td style="text-align:left">Diversity</td><td style="text-align:left">Whether diversity helps</td></tr><tr><td style="text-align:left">Novelty</td><td style="text-align:left">New items</td><td style="text-align:left">Whether new is better</td></tr><tr><td style="text-align:left">Serendipity</td><td style="text-align:left">Surprising + useful</td><td style="text-align:left">Hard to define, easy to game</td></tr></tbody></table></div>
+<p>Two evaluation traps, already met in Unit 3 and repeated here because they are the most common in the wild:</p>
+<ul><li><strong>Sampled negatives</strong> inflate every model and can reverse the ranking of models (Krichene–Rendle).</li><li><strong>Temporal leakage</strong> makes a model look better than it can be.</li></ul>
+<p>The third trap is the <strong>offline–online gap</strong>: offline data comes from the old policy, so a model that wins offline may lose online. The gap is not noise; it is distribution shift.</p>
+<h3 id="53-ab-tests-that-mean-something">5.3 A/B tests that mean something</h3>
+<p>Design checklist:</p>
+<ol><li><strong>Randomization unit.</strong> User, session, or cluster. Social products need clusters because one user's feed affects another's.</li><li><strong>Primary metric.</strong> One, pre-registered.</li><li><strong>Guardrails.</strong> Crashes, latency, unsubscribes, reports, well-being probes.</li><li><strong>Power.</strong> <code>n ≈ 16 σ² / Δ²</code> per arm for 80% power at <code>α = 0.05</code>.</li><li><strong>Stopping rule.</strong> Fixed horizon or a valid sequential test. No peeking.</li><li><strong>Multiple comparisons.</strong> Pre-register, or control FDR.</li><li><strong>Long-term holdout.</strong> A small untouched population, measured for a quarter.</li></ol>
+<p><strong>Worked example.</strong> Baseline CTR 5%, treatment 5.2%, <code>n = 100,000</code> per arm.</p>
+<pre><code>p̄ ≈ 0.051,  Var(CTR) ≈ p̄(1 − p̄) = 0.0484
+SE(diff) = sqrt(2 · 0.0484 / 100000) = 0.000984
+z = 0.002 / 0.000984 = 2.03,  p ≈ 0.042</code></pre>
+<p>Significant at 5%. But the power for this effect is about 53%, not 80%: <code>n</code> should be ≈ 194,000 per arm. A single significant result from an underpowered test is fragile, and the temptation to peek until it crosses is exactly how a false positive is manufactured. Report the CI, the power, and the number of looks.</p>
+<p><strong>Variance reduction: CUPED.</strong> With a pre-period covariate <code>X</code>:</p>
+<pre><code>Y_adj = Y − θ (X − E[X]),   θ = Cov(Y, X) / Var(X) = ρ σ_Y / σ_X
+Var(Y_adj) = Var(Y)(1 − ρ²)</code></pre>
+<p>At <code>ρ = 0.6</code>, variance drops 36%, an effective sample increase of 1/(1 − 0.36) ≈ 1.56×. No bias if <code>X</code> is unaffected by treatment.</p>
+<p><strong>Interference.</strong> If treatment changes what one user posts, the control is contaminated. Cluster randomize, or use a switchback design.</p>
+<p><strong>Survivorship.</strong> Users who leave stop contributing. Retention can improve while the experience worsens, because the unhappy left.</p>
+<h3 id="54-off-policy-evaluation">5.4 Off-policy evaluation</h3>
+<p>Logged data comes from <code>π₀</code>; you want <code>V(π_e)</code>.</p>
+<pre><code>IPS:   V̂ = (1/n) Σ π_e(a_t|x_t) / π₀(a_t|x_t) · r_t
+SNIPS: V̂ = Σ w_t r_t / Σ w_t
+DR:    V̂ = (1/n) Σ [ m(x_t, a_t) + (π_e/π₀)(r_t − m(x_t, a_t)) ]</code></pre>
+<p><code>m</code> is a reward model. DR is unbiased if either <code>π₀</code> is correct (always, for the sampling) or <code>m</code> is; IPS needs overlap. The effective sample size <code>(Σw)² / Σw²</code> tells you how much of the log you are really using. If it is 12 out of 100,000, the estimate is a story about 12 events.</p>
+<p>OPE is not a substitute for an A/B test. It is a filter before one.</p>
+<h3 id="55-engagement-and-welfare">5.5 Engagement and welfare</h3>
+<p>The metrics that pay the bills:</p>
+<ul><li>CTR, watch time, session length, DAU/MAU, retention, revenue.</li></ul>
+<p>The outcomes that matter:</p>
+<ul><li>Satisfaction (survey), regret ("I wish I had not spent that time"), autonomy, learning, social connection, well-being, equity.</li></ul>
+<p>Why they diverge:</p>
+<ul><li><strong>Clicks are cheap.</strong> Clickbait raises CTR and lowers post-click satisfaction.</li><li><strong>Time is not value.</strong> Autoplay raises watch time; that does not make the watching good.</li><li><strong>Retention can be manufactured.</strong> Remove the exit and retention rises.</li><li><strong>Engagement is heterogeneous.</strong> A minority of heavy users can dominate the average.</li></ul>
+<p>Constructive alternatives:</p>
+<ul><li>Combine behavioral metrics with sampled surveys, and validate the survey against behavior.</li><li>Use "regret" or "would do again" probes.</li><li>Measure well-being with validated instruments (e.g., WEMWBS for mental well-being, PHQ-9 for depression screening) only with consent and clinical care; they are not product KPIs.</li><li>Use long-run holdouts and cumulative measures.</li><li>Report distributions, not only means: who gains and who loses.</li></ul>
+<p><strong>Self-determination theory</strong> (Ryan and Deci) names three needs: competence, autonomy, relatedness. A feed can satisfy them or undermine them, and the metric can be chosen to reflect each. That is a design choice, not a natural fact.</p>
+<h3 id="56-fairness-the-impossibility">5.6 Fairness: the impossibility</h3>
+<p>Three desirable properties:</p>
+<ul><li><strong>Calibration within groups:</strong> among people scored <code>s</code>, the same fraction are positive in every group.</li><li><strong>Equal false positive rate</strong> (or equal false negative rate).</li><li><strong>Equal positive predictive value.</strong></li></ul>
+<p>When base rates differ, you cannot have all of them (Chouldechova; Kleinberg et al.).</p>
+<p><strong>Worked example.</strong> Group A base rate 10%, Group B 30%. Both are calibrated, PPV = 0.5, FPR = 0.1.</p>
+<pre><code>PPV = (1 − FNR) · BR / ((1 − FNR) · BR + FPR · (1 − BR))
+
+A: 0.5 = (1 − FNR_A)·0.1 / ((1 − FNR_A)·0.1 + 0.09)  =&gt;  FNR_A = 0.10
+B: 0.5 = (1 − FNR_B)·0.3 / ((1 − FNR_B)·0.3 + 0.07)  =&gt;  FNR_B ≈ 0.77</code></pre>
+<p>Equal PPV and FPR force a false negative rate of 0.10 vs 0.77. The choice of criterion is a normative decision disguised as a technical one. State it and defend it.</p>
+<p>For recommendation, the analogue: equal exposure, equal utility, equal satisfaction. They conflict too.</p>
+<h3 id="57-goodhart-and-what-to-do">5.7 Goodhart, and what to do</h3>
+<p>When a measure becomes a target, it ceases to be a good measure (Strathern, after Goodhart). The mechanism: agents optimize the proxy, including the parts correlated with the target by accident, and the correlation breaks.</p>
+<p>Defenses:</p>
+<ul><li>Multiple metrics with explicit trade-offs, never one number.</li><li>Rotate and audit metrics.</li><li>Measure the construct directly where possible (surveys, qualitative).</li><li>Keep a long-term holdout the team cannot optimize.</li><li>Publish the metric's known failure modes next to it.</li><li>Reward honesty about uncertainty.</li></ul>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Estimand.</strong> The average treatment effect <code>τ = E[Y(1) − Y(0)]</code>. The A/B difference in means is unbiased under random assignment; its variance is <code>σ²(1/n_T + 1/n_C)</code>.</p>
+<p><strong>Power.</strong> <code>power = Φ( |Δ| / SE − z_{1−α/2} )</code>; the <code>16σ²/Δ²</code> rule follows from the normal approximation at 80% power.</p>
+<p><strong>CUPED.</strong> <code>θ* = Cov(Y, X)/Var(X)</code> minimizes <code>Var(Y − θX)</code>; the minimum is <code>Var(Y)(1 − ρ²)</code>.</p>
+<p><strong>OPE.</strong> IPS is unbiased under overlap; its variance is <code>(1/n)Var(π_e r / π₀)</code>. DR is unbiased if <code>m</code> is correct or <code>π₀</code> is, and its variance is lower when <code>m</code> is a good approximation.</p>
+<p><strong>Fairness impossibility.</strong> With two groups <code>g</code> of different base rates <code>b_g</code>, calibration (equal <code>P(Y=1 | S=s, g)</code>) and equal FPR imply different FNR unless <code>b_A = b_B</code>. <em>Proof sketch:</em> <code>PPV_g</code> is a function of <code>b_g</code>, <code>FPR_g</code>, <code>FNR_g</code>; setting <code>PPV</code> and <code>FPR</code> equal leaves <code>FNR</code> determined by <code>b_g</code>. ∎</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-51-netflix-from-rmse-to-engagement-to-satisfaction">Case 5.1 · Netflix: from RMSE to engagement to satisfaction</h3>
+<p><strong>What it is.</strong> A company that changed its evaluation several times in public.</p>
+<p><strong>Public record.</strong> The Netflix Prize optimized RMSE; Netflix later said the gain did not translate to product value. In 2017 thumbs replaced stars. In earnings letters and interviews, executives chose engagement and subscriber growth as headline metrics, and Hastings has commented on sleep as a competitor. The company has also reported viewership hours.</p>
+<p><strong>Design lesson.</strong> The metric follows the business model. Subscription revenue makes retention central; an ad-funded product would weight attention differently. No metric is "the truth" independent of the business.</p>
+<p><strong>What we do not know.</strong> The internal satisfaction measures and their weights.</p>
+<h3 id="case-52-youtube-watch-time-and-its-critics">Case 5.2 · YouTube: watch time and its critics</h3>
+<p><strong>What it is.</strong> The canonical example of an engagement metric at scale.</p>
+<p><strong>Public record.</strong> The 2016 paper uses watch time as the ranking objective. YouTube has published blog posts about quality and satisfaction surveys. Journalists (Kevin Roose, Zeynep Tufekci) and researchers (Ribeiro et al.) have documented amplification patterns; YouTube disputes some of the causal claims.</p>
+<p><strong>Design lesson.</strong> A metric change is a product change. Switching from clicks to watch time changed which videos won. Whether that was better depends on the theory of value you bring.</p>
+<p><strong>What we do not know.</strong> The weights and the current objective. The public evidence is asymmetric: companies publish selectively, researchers get limited access.</p>
+<h3 id="case-53-instagram-and-teen-well-being">Case 5.3 · Instagram and teen well-being</h3>
+<p><strong>What it is.</strong> The 2021 <em>Wall Street Journal</em> reporting on internal research.</p>
+<p><strong>Public record.</strong> The Journal published internal slides suggesting that some teen girls attributed worse body image or anxiety to Instagram. The company said the research was mischaracterized and that the effects were small or mixed; a 2022 study by academic researchers found mixed evidence. Regulators in several countries have cited these materials.</p>
+<p><strong>Design lesson.</strong> The fight is not only about the number; it is about <em>which construct</em> the number measures (body image, anxiety, sleep) and <em>who</em> is affected (heterogeneous effects). Averages hide the vulnerable.</p>
+<p><strong>What we do not know.</strong> The causal effect size. This is a live scientific disagreement, and the honest answer is "uncertain, with evidence of harm for some groups".</p>
+<h3 id="case-54-spotifys-skip-rate">Case 5.4 · Spotify's skip rate</h3>
+<p><strong>What it is.</strong> A behavioral metric that is easy to log and hard to interpret.</p>
+<p><strong>Public record.</strong> Spotify and its engineering blog discuss skips and completion. Musically, a skip within seconds is a strong negative; a skip at 90% is a near-completion.</p>
+<p><strong>Design lesson.</strong> The same event carries different meaning at different times. A metric needs a window and a context, or it is an ambiguity machine.</p>
+<h2 id="studio-5-metric-audit">Studio 5 · Metric audit</h2>
+<p><strong>Brief.</strong> Pick one metric from a real product (a documented one, e.g., "watch time", "DAU", "CTR", "7-day retention") and audit it.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>Fill the chain: construct → proxy → operationalization → measurement errors.</li><li>Name three ways the metric improves while the person is worse off, each with a mechanism.</li><li>Propose a human outcome it cannot see, and a feasible way to measure that outcome.</li><li>Propose a dashboard: primary metric, two guardrails, one long-term measure, one distributional cut (who loses?).</li><li>State one thing you would refuse to optimize.</li></ul>
+<p><strong>Deliverables.</strong> One-page audit + a 5-minute presentation.</p>
+<p><strong>Critique criteria.</strong> Precision of the construct; mechanism for each gaming path; feasibility of the alternative; ethical stance.</p>
+<h2 id="problem-set-5">Problem set 5</h2>
+<p><strong>P5.1 (Power).</strong> Baseline CTR 5%, minimum detectable effect 0.2 percentage points, <code>α = 0.05</code>, 80% power. Compute <code>n</code> per arm. If you only have 100,000 per arm, what is the power?</p>
+<p><strong>P5.2 (CUPED).</strong> <code>ρ = 0.7</code> between the pre-period and the outcome. Compute the variance reduction and the effective sample multiplier. When does CUPED fail?</p>
+<p><strong>P5.3 (OPE).</strong> Four logged events: <code>(a, π₀=0.5, r=1)</code>, <code>(b, 0.5, 0)</code>, <code>(a, 0.25, 1)</code>, <code>(b, 0.25, 0)</code>. The target policy always chooses <code>a</code>. Compute IPS and SNIPS. Explain the difference and which you would trust less.</p>
+<p><strong>P5.4 (Fairness).</strong> Two groups, base rates 15% and 40%, PPV = 0.6, FPR = 0.2. Compute the FNR for each. Which criterion would you give up, and what is the cost to whom?</p>
+<p><strong>P5.5 (Gaming).</strong> For "7-day retention", list three ways to raise it without making the product better. For each, name a guardrail that would catch it.</p>
+<p><strong>P5.6 (Metric choice).</strong> Choose a metric for (a) a news feed, (b) a dating app, (c) a learning app. Justify each with the construct, and name one thing each metric will miss.</p>
+<p><strong>P5.7 (NDCG vs MRR).</strong> A search-like surface returns one perfect result vs many good ones. Which metric fits, and why?</p>
+<p><strong>P5.8 (Essay, 700 words).</strong> Design a welfare metric for a personal feed. Define the construct, how you would measure it, the ethical constraints, and what would falsify your design.</p>
+<p><strong>Hints.</strong> P5.1: <code>16 p(1−p) / Δ²</code>. P5.3: compute the weights first.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>O'Neil argues that models of mass impact are both opaque and harmful. Which of her mechanisms is visible in a recommender?</li><li>Noble shows how search ranked a harmful result. What is the analogue in a personalized feed, where there is no single result to audit?</li><li>Kohavi insists on one primary metric. Does that conflict with welfare concerns?</li><li>If fairness criteria cannot all hold, should the choice be made by engineers, lawyers, or affected users? Defend.</li><li>Is "time well spent" a metric or a moral claim?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: which metric have you optimized in your own life, and how did it fail you?</p>
+<h2 id="assessment-rubric-studio-5">Assessment rubric (Studio 5)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Construct</td><td style="text-align:left">Metric named</td><td style="text-align:left">Chain filled</td><td style="text-align:left">Measurement error estimated</td></tr><tr><td style="text-align:left">Gaming</td><td style="text-align:left">One path</td><td style="text-align:left">Three mechanisms</td><td style="text-align:left">Guardrail for each</td></tr><tr><td style="text-align:left">Alternative</td><td style="text-align:left">Vague outcome</td><td style="text-align:left">Measurable outcome</td><td style="text-align:left">Feasible study design</td></tr><tr><td style="text-align:left">Distribution</td><td style="text-align:left">Average only</td><td style="text-align:left">One cut</td><td style="text-align:left">Names who loses</td></tr><tr><td style="text-align:left">Stance</td><td style="text-align:left">None</td><td style="text-align:left">Refuses something</td><td style="text-align:left">Refusal justified with a framework</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Diane Tang et al., "Overlapping Experiment Infrastructure" (KDD 2010).</li><li>Alex Deng, Ya Xu, Ron Kohavi, Toby Walker, "Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data" (WSDM 2013), the CUPED paper.</li><li>Martin Saveski et al., "Detecting Network Effects: Randomizing Over Randomized Experiments" (KDD 2017).</li><li>Cynthia Dwork et al., "Fairness Through Awareness" (ITCS 2012).</li><li>Jake M. Hofman, Amit Sharma, Duncan J. Watts, "Prediction and Explanation in Social Systems" (<em>Science</em>, 2017), on what a metric can and cannot explain.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Construct · proxy · operationalization · validity · precision@k · recall@k · average precision · MRR · NDCG · AUC · calibration curve · ECE · coverage · diversity · novelty · serendipity · offline–online gap · A/B test · guardrail metric · power · minimum detectable effect · sequential test · peeking · multiple comparisons · interference · survivorship · CUPED · long-term holdout · off-policy evaluation · IPS · SNIPS · doubly robust · effective sample size · overlap · welfare metric · Goodhart's law · Campbell's law · proxy gaming · calibration within groups · equalized odds · demographic parity · PPV · FPR · FNR</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

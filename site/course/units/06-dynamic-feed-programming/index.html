@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 6 · Dynamic Feed Programming · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#61-the-session-as-an-mdp" class="toc-sub">6.1 The session as an MDP</a><a href="#62-slate-generation" class="toc-sub">6.2 Slate generation</a><a href="#63-exploration" class="toc-sub">6.3 Exploration</a><a href="#64-reinforcement-learning-honestly" class="toc-sub">6.4 Reinforcement learning, honestly</a><a href="#65-refresh-semantics" class="toc-sub">6.5 Refresh semantics</a><a href="#66-long-run-effects" class="toc-sub">6.6 Long-run effects</a><a href="#67-serving" class="toc-sub">6.7 Serving</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-61-yahoo-news-contextual-bandit" class="toc-sub">Case 6.1 · Yahoo News contextual bandit</a><a href="#case-62-netflix-artwork-personalization" class="toc-sub">Case 6.2 · Netflix artwork personalization</a><a href="#case-63-youtubes-long-run-satisfaction-work" class="toc-sub">Case 6.3 · YouTube's long-run satisfaction work</a><a href="#case-64-tiktoks-session-loop" class="toc-sub">Case 6.4 · TikTok's session loop</a><a href="#studio-6-refreshable-feed" class="">Studio 6 · Refreshable feed</a><a href="#problem-set-6" class="">Problem set 6</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-6" class="">Assessment rubric (Studio 6)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/06-dynamic-feed-programming.md">
+        <h1 id="unit-6-dynamic-feed-programming">Unit 6 · Dynamic Feed Programming</h1>
+<blockquote><p>A feed is not a function that returns a list. It is a process that changes its own inputs, one refresh at a time.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">12–13</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Refreshable feed</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 3 and 5; <code>foundations.md</code> §10</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 6, Problem Set 3 (first half)</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>Every feed is stateful. It remembers what you saw, what you skipped, what you searched five minutes ago, and what it already showed you this session. It decides a <em>slate</em> rather than an item, under constraints (dedupe, freshness, diversity, ads, policy). It may explore deliberately, and it may be evaluated on a horizon longer than any A/B test.</p>
+<p>This unit makes that process explicit. You will model a session as a Markov decision process, generate slates with greedy and diversity-aware methods, add exploration with bandits, implement refresh semantics that do not lie, and evaluate a policy from logged data when the logs were produced by a different policy.</p>
+<p>The applied thread: Yahoo News' contextual bandit, Netflix's artwork personalization, YouTube's long-run satisfaction work, TikTok's session loop, and Spotify's autoplay.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Write a session MDP: state, action, reward, transition, horizon.</li><li>Generate a slate with MMR, explain the λ trade-off, and compute the greedy submodular guarantee.</li><li>Implement UCB and Thompson sampling, and compare their regret on a simulated environment.</li><li>Explain why slate-level off-policy evaluation is hard and name two lower-variance alternatives.</li><li>Design refresh semantics: cursor, seen set, idempotency, cache invalidation, and fallback.</li><li>Measure a long-run effect with a holdout, and state what the holdout cannot see.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>What is the state of a feed session, and what is the action?</li><li>Should a feed explore? Who pays for the exploration, and who gets the benefit?</li><li>Why is "refresh" harder than "next page"?</li><li>Can a four-week experiment see a one-year harm?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R6-1] Richard Bellman, <em>Dynamic Programming</em> (1957), ch. 1.</li><li>[R6-2] Stuart Russell and Peter Norvig, <em>Artificial Intelligence: A Modern Approach</em>, ch. 17 (MDPs) in the 4th edition.</li><li>[R6-3] Jaime Carbonell and Jade Goldstein, "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries" (SIGIR 1998).</li></ul>
+<p>Technical:</p>
+<ul><li>[R6-4] Lihong Li et al., "A Contextual-Bandit Approach to Personalized News Article Recommendation" (WWW 2010).</li><li>[R6-5] Peter Auer, Nicolò Cesa-Bianchi, Paul Fischer, "Finite-Time Analysis of the Multiarmed Bandit Problem" (<em>Machine Learning</em>, 2002).</li><li>[R6-6] Olivier Chapelle and Lihong Li, "An Empirical Evaluation of Thompson Sampling" (NeurIPS 2011).</li><li>[R6-7] Rómer Rosales, Haibin Cheng, Eren Manavoglu, "Post-Click Conversion Modeling and Analysis for Non-Guaranteed Delivery Display Advertising" (WSDM 2012) or a comparable production bandit paper.</li></ul>
+<p>Social science:</p>
+<ul><li>[R6-8] Kate Starbird, "Examining the Alternative Media Ecosystem through the Production of Alternative Narratives on Mass Shooting Events" (ICWSM 2017).</li><li>[R6-9] Eytan Bakshy, Solomon Messing, Lada Adamic, "Exposure to Ideologically Diverse News and Opinion on Facebook" (<em>Science</em>, 2015).</li><li>[R6-10] Flaxman, Goel, Rao, "Filter Bubbles, Echo Chambers, and Online News Consumption" (<em>Public Opinion Quarterly</em>, 2016).</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="61-the-session-as-an-mdp">6.1 The session as an MDP</h3>
+<p>A feed session is a controlled process:</p>
+<pre><code>state s_t  = (user, session history, seen items, time, current slate position, model state)
+action a_t = a slate (or the next item, or a refresh)
+reward r_t = click, dwell, completion, satisfaction, or a cost
+transition P(s_{t+1} | s_t, a_t)
+policy π(a | s)</code></pre>
+<p>The Bellman equation:</p>
+<pre><code>V(s) = max_a [ r(s, a) + γ Σ_{s'} P(s' | s, a) V(s') ]</code></pre>
+<p>Why the MDP framing earns its keep:</p>
+<ul><li>It forces you to say what the state is. Most "the algorithm" disputes are really disputes about what state the system remembers.</li><li>It separates immediate reward from long-run value. A click now can reduce satisfaction later.</li><li>It makes exploration a decision with a cost, not a default.</li></ul>
+<p>Why it can mislead: production feeds are partially observable, non-stationary, and multi-agent (other people's actions change the content pool). A clean MDP is a model, not the system.</p>
+<h3 id="62-slate-generation">6.2 Slate generation</h3>
+<p>Ranking items independently and taking the top-k ignores interactions. Two near-duplicate posts in the top five waste a slot. A slate should maximize a set function <code>F(S)</code> subject to constraints:</p>
+<pre><code>max_{S, |S|=k}  F(S)
+subject to  duplicates(S) = 0
+            freshness(S) ≥ f_min
+            ad_count(S) ≤ a_max
+            policy_floors(S) satisfied</code></pre>
+<p><strong>Maximal Marginal Relevance (MMR).</strong></p>
+<pre><code>MMR = argmax_{i ∈ R \ S} [ λ · sim(i, q) − (1 − λ) · max_{j ∈ S} sim(i, j) ]</code></pre>
+<p><code>λ = 1</code> is pure relevance; <code>λ = 0</code> is pure diversity. <strong>Worked example.</strong> Relevance <code>a = 0.9, b = 0.8, c = 0.7, d = 0.6</code>; similarities <code>a-b = 0.9, a-c = 0.6, a-d = 0.1, b-c = 0.7, b-d = 0.2, c-d = 0.8</code>; <code>λ = 0.7</code>.</p>
+<pre><code>Pick 1: max relevance → a (0.9)
+Pick 2: b: .7(.8) − .3(.9) = 0.29
+        c: .7(.7) − .3(.6) = 0.31
+        d: .7(.6) − .3(.1) = 0.39  → d
+Pick 3: b: .56 − .3(.9) = 0.29
+        c: .49 − .3(.8) = 0.25      → b
+Pick 4: c
+Order: a, d, b, c   (λ = 1 would give a, b, c, d)</code></pre>
+<p><strong>Submodular maximization.</strong> If <code>F</code> is monotone and submodular (diminishing returns), greedy is within <code>1 − 1/e ≈ 0.632</code> of the optimum (Nemhauser, Wolsey, Fisher, 1978). Diversity, coverage, and facility-location objectives are submodular. This is the one place where an approximation has a guarantee instead of a hope.</p>
+<p><strong>DP alternatives.</strong> Exact slate optimization is combinatorial; dynamic programming helps when the slate has structure (e.g., position-dependent examination and a small item set), and integer programming helps when the constraints are the hard part.</p>
+<h3 id="63-exploration">6.3 Exploration</h3>
+<p>The exploration–exploitation trade-off:</p>
+<ul><li><strong>ε-greedy.</strong> Explore with probability ε. Regret can be linear if ε is constant.</li><li><strong>UCB1.</strong> <code>argmax_a [ μ̂_a + sqrt(2 ln t / n_a) ]</code>. Regret <code>O(√(KT ln T))</code>.</li><li><strong>Thompson sampling.</strong> Sample from the posterior, act greedily. Beta–Bernoulli is exact and cheap.</li><li><strong>LinUCB.</strong> <code>argmax_a [ x_aᵀ θ̂ + α sqrt(x_aᵀ A_a⁻¹ x_a) ]</code>. Contextual, with a confidence ellipsoid.</li><li><strong>Constrained / safe exploration.</strong> Never explore an action that violates a hard constraint (policy, safety, spend). Explore within the feasible set.</li></ul>
+<p><strong>Worked UCB.</strong> Arms with means <code>[0.5, 0.6, 0.55]</code>, counts <code>[100, 10, 20]</code>, <code>t = 130</code>:</p>
+<pre><code>arm 1: 0.5 + sqrt(2 ln 130 / 100) = 0.5 + 0.312 = 0.812
+arm 2: 0.6 + sqrt(2 ln 130 / 10)  = 0.6 + 0.987 = 1.587
+arm 3: 0.55 + sqrt(2 ln 130 / 20) = 0.55 + 0.698 = 1.248  → choose arm 2</code></pre>
+<p>The optimistic bonus is doing the work: the arm with few pulls is attractive even though its mean is not the best.</p>
+<p><strong>Thompson, in one paragraph.</strong> Keep a posterior over each arm's reward. Sample one value per arm, pick the best sample. With Beta–Bernoulli, a like updates <code>(α, β)</code> to <code>(α+1, β)</code> and a skip to <code>(α, β+1)</code>. Arms that might be great get sampled often; arms that are probably bad get sampled rarely. No tuning, and it handles delayed feedback if you update when the reward arrives.</p>
+<p><strong>The ethics of exploration.</strong> A bandit experiment shows some people worse items to learn. The cost is borne by users; the benefit is shared. Consent, magnitude, reversibility, and a cap on the loss are design decisions, not technical ones.</p>
+<h3 id="64-reinforcement-learning-honestly">6.4 Reinforcement learning, honestly</h3>
+<p>RL extends bandits to delayed rewards and state transitions. In recommendation:</p>
+<ul><li><strong>Q-learning</strong> learns <code>Q(s, a)</code> from transitions; it needs lots of logged transitions under the current policy.</li><li><strong>Policy gradient</strong> optimizes a parametric policy; high variance, needs baselines.</li><li><strong>Model-based</strong> approaches learn a simulator; the sim-to-real gap is the risk.</li><li><strong>Off-policy evaluation</strong> is the bottleneck. Without reliable OPE, an RL policy cannot be safely compared to production.</li></ul>
+<p>Most production gains attributed to "RL" come from bandits with good context, better reward models, or better slates. Say which one you mean.</p>
+<h3 id="65-refresh-semantics">6.5 Refresh semantics</h3>
+<p>A refresh is a state transition, and most refresh bugs are state bugs:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Concern</th><th style="text-align:left">Question</th><th style="text-align:left">Failure</th></tr></thead><tbody><tr><td style="text-align:left">Identity</td><td style="text-align:left">What makes two refreshes the same?</td><td style="text-align:left">Duplicates after a retry</td></tr><tr><td style="text-align:left">Cursor</td><td style="text-align:left">Where does the next page start?</td><td style="text-align:left">Skipped or repeated items</td></tr><tr><td style="text-align:left">Seen set</td><td style="text-align:left">What has this session already shown?</td><td style="text-align:left">The same post twice</td></tr><tr><td style="text-align:left">Idempotency</td><td style="text-align:left">Can the request be replayed?</td><td style="text-align:left">Double-counted impressions</td></tr><tr><td style="text-align:left">Cache</td><td style="text-align:left">What may be reused, for how long?</td><td style="text-align:left">Stale feed after a dismissal</td></tr><tr><td style="text-align:left">Consistency</td><td style="text-align:left">Does the UI match the server?</td><td style="text-align:left">Optimistic card that never existed</td></tr><tr><td style="text-align:left">Fallback</td><td style="text-align:left">What if ranking fails?</td><td style="text-align:left">Empty screen or infinite spinner</td></tr></tbody></table></div>
+<p>Design rule: the refresh request carries a session id, a cursor, and the seen set (or a server-side reference to it), and it returns the next slate plus the new cursor. The server is the source of truth; the client renders and logs. The UI never invents an item.</p>
+<p><strong>Auto-refresh vs manual.</strong> Auto-refresh maximizes freshness and minimizes user agency; manual refresh does the reverse. The default is a claim about what the person wants.</p>
+<h3 id="66-long-run-effects">6.6 Long-run effects</h3>
+<p>Short experiments cannot see:</p>
+<ul><li><strong>Habituation.</strong> The same content stops satisfying.</li><li><strong>Taste drift.</strong> The feed changes what you like.</li><li><strong>Diversity collapse.</strong> The model narrows the pool.</li><li><strong>Social externalities.</strong> What one person posts changes another's feed.</li></ul>
+<p>Measurement: long-term holdouts, cumulative metrics, reversal experiments (turn it off and see whether the effect persists), and qualitative studies. Each has a cost and a limit.</p>
+<h3 id="67-serving">6.7 Serving</h3>
+<pre><code>client -&gt; API -&gt; feature store -&gt; candidate services -&gt; ranker -&gt; re-ranker -&gt; cache -&gt; response
+                   |                    |                 |            |
+                 online/offline skew   ANN index        model ver    policy</code></pre>
+<p>The engineering failure modes that change the algorithm:</p>
+<ul><li><strong>Training–serving skew:</strong> a feature computed differently online and offline.</li><li><strong>Stale index:</strong> new items are unretrievable for hours.</li><li><strong>Cache poisoning:</strong> a personalization cache keyed only by user serves the wrong context.</li><li><strong>Fallback ranking:</strong> popularity is not neutral; it is a policy.</li><li><strong>Logging gaps:</strong> no propensities, no OPE.</li></ul>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Bellman.</strong> <code>V* = max_a [R + γ P V*]</code>; the fixed point exists for <code>γ &lt; 1</code> or finite horizons. Q-learning updates <code>Q(s,a) ← Q + α[r + γ max_a' Q(s',a') − Q(s,a)]</code>.</p>
+<p><strong>Submodular guarantee.</strong> For monotone submodular <code>F</code>, greedy <code>S_k</code> satisfies <code>F(S_k) ≥ (1 − 1/e) F(OPT)</code>. <em>Proof sketch:</em> marginal gains are non-increasing; the greedy gain is at least <code>(F(OPT) − F(S_k))/k</code> at each step; solving the recurrence gives the bound. ∎</p>
+<p><strong>UCB regret.</strong> For <code>K</code> arms and <code>T</code> rounds, UCB1 has expected regret <code>O(√(KT ln T))</code>. <em>Proof sketch:</em> each pull of a suboptimal arm is charged to its confidence radius, which shrinks as <code>1/√n</code>; summing over pulls gives the bound. ∎</p>
+<p><strong>Slate OPE.</strong> The propensity of a slate is <code>Π_j π(a_j | prefix_j)</code>, which is exponentially small in the slate size. Item-level IPS reweights each logged item, at the cost of ignoring slate interactions; the pseudo-policy approach evaluates the scoring function rather than the slate. Both trade bias for variance.</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-61-yahoo-news-contextual-bandit">Case 6.1 · Yahoo News contextual bandit</h3>
+<p><strong>What it is.</strong> The canonical production bandit paper (Li et al., 2010).</p>
+<p><strong>Public record.</strong> Yahoo deployed a LinUCB-style algorithm to choose news articles for the front page, evaluated on logged data and an online test, with click-through as the reward.</p>
+<p><strong>Mechanism.</strong> Contextual features (user, article), exploration bonus, per-item ridge regression.</p>
+<p><strong>Design lesson.</strong> The value came from exploration as a service: the system improved by showing some articles it was unsure about. The cost was clicks, not weeks.</p>
+<p><strong>What we do not know.</strong> The current system. This is a 2010 snapshot.</p>
+<h3 id="case-62-netflix-artwork-personalization">Case 6.2 · Netflix artwork personalization</h3>
+<p><strong>What it is.</strong> Choosing which thumbnail to show for the same title, per person.</p>
+<p><strong>Public record.</strong> Netflix's technology blog described contextual bandits for artwork selection, with member engagement as the reward.</p>
+<p><strong>Mechanism.</strong> Many artwork variants per title, contextual reward model, exploration to find the best match.</p>
+<p><strong>Design lesson.</strong> The recommendation is the whole card, not just the title. The image is a claim about the content, and a misleading one is a dark pattern even if it raises clicks.</p>
+<p><strong>What we do not know.</strong> The reward weights and the guardrails against misleading artwork.</p>
+<h3 id="case-63-youtubes-long-run-satisfaction-work">Case 6.3 · YouTube's long-run satisfaction work</h3>
+<p><strong>What it is.</strong> A system at a scale where long-run effects are a business question.</p>
+<p><strong>Public record.</strong> YouTube has published blog posts about using surveys and quality signals in ranking, and about reducing "borderline" recommendations. The 2016 paper describes watch time as the objective at that time.</p>
+<p><strong>Design lesson.</strong> The move from a single engagement metric to a quality signal is exactly the Unit 5 argument, implemented in Unit 6's machinery: a reward model plus a bandit/RL layer plus a holdout.</p>
+<p><strong>What we do not know.</strong> The current reward definition and the causal effects on well-being.</p>
+<h3 id="case-64-tiktoks-session-loop">Case 6.4 · TikTok's session loop</h3>
+<p><strong>What it is.</strong> Short video, continuous session, fast feedback.</p>
+<p><strong>Public record.</strong> Company statements describe session signals and completion; regulators have demanded DSA risk assessments.</p>
+<p><strong>Design lesson.</strong> When the reward arrives every few seconds, the bandit is very fast. That is both the product advantage and the ethical risk: exploration costs are paid in seconds, and the loop can optimize a person's state rather than their goals.</p>
+<p><strong>What we do not know.</strong> The reward weights and the long-run effects.</p>
+<h2 id="studio-6-refreshable-feed">Studio 6 · Refreshable feed</h2>
+<p><strong>Brief.</strong> Build a feed that keeps state and refreshes honestly.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>A seen set, a freshness rule, and a diversity step (MMR or a hard cap per topic).</li><li>One exploration mechanism (ε-greedy, UCB, or Thompson) with a visible record of each choice.</li><li>Refresh with a cursor and idempotent requests; a replay must not duplicate impressions.</li><li>A before/after trace: state → action → reward → next state for at least five decisions.</li><li>One simulation comparing exploration to no exploration over the same content pool.</li></ul>
+<p><strong>Deliverables.</strong></p>
+<ol><li>Working prototype (HTML/JS is fine).</li><li>State diagram and the refresh protocol.</li><li>Trace table and a one-paragraph verdict on whether exploration helped.</li></ol>
+<p><strong>Critique criteria.</strong> State is honest; refresh is idempotent; exploration is justified; the trace can be checked by hand.</p>
+<h2 id="problem-set-6">Problem set 6</h2>
+<p><strong>P6.1 (MMR, compute).</strong> Using the example in §6.2, compute the slate for <code>λ = 0.3</code> and compare with <code>λ = 0.7</code>. At what <code>λ</code> does the order change from relevance-first to diversity-first?</p>
+<p><strong>P6.2 (Submodular).</strong> Three sets with <code>F(∅) = 0</code>, <code>F({a}) = 6</code>, <code>F({b}) = 5</code>, <code>F({c}) = 4</code>, <code>F({a,b}) = 8</code>, <code>F({a,c}) = 7</code>, <code>F({b,c}) = 6</code>, <code>F({a,b,c}) = 9</code>. Is <code>F</code> submodular? Run greedy for <code>k = 2</code> and compare with the optimum. Compute the ratio and compare with <code>1 − 1/e</code>.</p>
+<p><strong>P6.3 (UCB, compute).</strong> Four arms, means <code>[0.3, 0.5, 0.45, 0.4]</code>, counts <code>[50, 5, 10, 2]</code>, <code>t = 67</code>. Which arm does UCB1 pick?</p>
+<p><strong>P6.4 (Thompson).</strong> Two arms, <code>Beta(3, 7)</code> and <code>Beta(8, 12)</code>. Compute means and variances. Give one sample outcome that reverses the greedy choice, and explain why that is the point.</p>
+<p><strong>P6.5 (MDP).</strong> Model a three-step session with states {fresh, engaged, bored} and actions {show similar, show diverse, stop}. Write the reward and transition tables (your choice, justified), and solve <code>V</code> for <code>γ = 0.9</code> by value iteration for two sweeps.</p>
+<p><strong>P6.6 (Slate OPE).</strong> A slate of 10 items with per-slot propensities of 0.1 has a slate propensity of <code>10^-10</code>. Explain the variance consequence and describe one lower-variance estimator.</p>
+<p><strong>P6.7 (Refresh).</strong> Write the request/response schema for an idempotent refresh with a cursor and a seen set. List three race conditions and how you handle each.</p>
+<p><strong>P6.8 (Essay, 600 words).</strong> "A feed should explore." Argue for or against, naming who bears the cost and who gets the benefit, and one constraint you would impose.</p>
+<p><strong>Hints.</strong> P6.2: check <code>F(A) + F(B) ≥ F(A∪B) + F(A∩B)</code> for all pairs.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Bellman's DP assumes you know the model. What does a feed do when it does not?</li><li>MMR is 1998 and still in production. Why do simple diversity methods survive?</li><li>Is exploration on a person's attention different from exploration in an ad auction? Who consents?</li><li>What would it take to measure a one-year effect? Is it worth it?</li><li>Starbird studies a media ecosystem, not a feed. What does her method add to a bandit analysis?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: describe a time a product you use seemed to "learn" from you. What state do you think it kept, and what did it forget?</p>
+<h2 id="assessment-rubric-studio-6">Assessment rubric (Studio 6)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">State</td><td style="text-align:left">Seen list only</td><td style="text-align:left">Full session state</td><td style="text-align:left">State diagram matches code</td></tr><tr><td style="text-align:left">Slate</td><td style="text-align:left">Top-k</td><td style="text-align:left">Diversity step</td><td style="text-align:left">λ justified and sensitivity shown</td></tr><tr><td style="text-align:left">Exploration</td><td style="text-align:left">None or random</td><td style="text-align:left">UCB or Thompson</td><td style="text-align:left">Reward model + regret comparison</td></tr><tr><td style="text-align:left">Refresh</td><td style="text-align:left">Duplicates</td><td style="text-align:left">Idempotent</td><td style="text-align:left">Races handled and tested</td></tr><tr><td style="text-align:left">Trace</td><td style="text-align:left">Output only</td><td style="text-align:left">State-action-reward table</td><td style="text-align:left">Hand-checkable and reproducible</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Shipra Agrawal and Navin Goyal, "Analysis of Thompson Sampling for the Multi-armed Bandit Problem" (COLT 2012).</li><li>Alekh Agarwal et al., "Deep Reinforcement Learning at the Edge of the Statistical Precipice" (NeurIPS 2021), for OPE reporting.</li><li>Martin Mladenov et al., "Demonstrating Principled Uncertainty Modeling for Recommender Ecosystems with RecSim NG" (RecSys 2020), for simulation environments.</li><li>Preetam Nandy et al., "Achieving Fairness via Metric Projection" (ICML 2022)? Optional.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Session state · MDP · Bellman equation · value function · Q-learning · policy gradient · slate · MMR · submodular · greedy guarantee · exploration · exploitation · regret · UCB · Thompson sampling · LinUCB · contextual bandit · safe exploration · off-policy evaluation · pseudo-policy · cursor · idempotency · cache invalidation · seen set · fallback ranking · training–serving skew · long-term holdout · habituation · diversity collapse</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

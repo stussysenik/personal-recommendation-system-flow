@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 7 · Synthetic Content and Consequence · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#71-the-content-pool" class="toc-sub">7.1 The content pool</a><a href="#72-synthetic-content" class="toc-sub">7.2 Synthetic content</a><a href="#73-moderation" class="toc-sub">7.3 Moderation</a><a href="#74-filter-bubbles-echo-chambers-and-what-the-evidence-says" class="toc-sub">7.4 Filter bubbles, echo chambers, and what the evidence says</a><a href="#75-auditing" class="toc-sub">7.5 Auditing</a><a href="#76-simulation" class="toc-sub">7.6 Simulation</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-71-the-facebook-files-2021" class="toc-sub">Case 7.1 · The Facebook Files (2021)</a><a href="#case-72-the-youtube-rabbit-hole" class="toc-sub">Case 7.2 · The YouTube rabbit hole</a><a href="#case-73-twitters-algorithm-release-and-amplification-audit" class="toc-sub">Case 7.3 · Twitter's algorithm release and amplification audit</a><a href="#case-74-synthetic-media-in-elections" class="toc-sub">Case 7.4 · Synthetic media in elections</a><a href="#studio-7-pool-simulation-consequence-memo" class="">Studio 7 · Pool simulation + consequence memo</a><a href="#problem-set-7" class="">Problem set 7</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-7" class="">Assessment rubric (Studio 7)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/07-synthetic-content-and-consequence.md">
+        <h1 id="unit-7-synthetic-content-and-consequence">Unit 7 · Synthetic Content and Consequence</h1>
+<blockquote><p>A recommender can only choose from the world it is given. When the world becomes cheap to generate, the choice changes even if the model does not.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">14</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Pool simulation + consequence memo</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 1–6</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 7, Problem Set 3 (second half)</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>Every analysis so far treated the item pool as fixed. This unit opens it. Content is produced by people, firms, and increasingly by models; the pool's composition is a political and economic fact before any ranking happens. We study generative content, provenance, moderation, amplification, and the evidence about filter bubbles and echo chambers.</p>
+<p>The intellectual discipline of the unit is <strong>epistemic humility with evidence</strong>. The public debate about recommendation and radicalization contains strong claims in both directions. We will read the studies, compare their access and methods, and write conclusions that are as strong as the evidence and no stronger.</p>
+<p>The applied thread: the Facebook Files, TikTok's DSA risk assessments, the YouTube rabbit-hole disagreement, Twitter's open-source algorithm, and the 2024–2026 spread of synthetic media.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Model a content pool as a distribution and compute amplification ratios for a recommender.</li><li>Distinguish exposure, consumption, and effect, and name the evidence needed for each.</li><li>Compare two conflicting studies on the same question by access, method, measure, and claim.</li><li>Design a provenance and labeling scheme for synthetic media, and state its failure modes.</li><li>Run a bounded simulation of a content pool and interpret it without overclaiming.</li><li>Evaluate an LLM judge against human labels with agreement statistics.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>If a feed shows 10 times more extreme content than the pool contains, is that the algorithm, the user, or the supply?</li><li>What can a platform audit prove without internal access?</li><li>Does labeling synthetic content work when the label can be removed?</li><li>When is a simulation evidence and when is it illustration?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R7-1] Zeynep Tufekci, <em>Twitter and Tear Gas</em> (2017), ch. 2.</li><li>[R7-2] Shoshana Zuboff, <em>The Age of Surveillance Capitalism</em> (2019), ch. 8 or the conclusion.</li><li>[R7-3] Talia Stroud, <em>Niche News: The Politics of News Choice</em> (2011), ch. 1–2.</li></ul>
+<p>Technical and empirical:</p>
+<ul><li>[R7-4] Eytan Bakshy, Solomon Messing, Lada Adamic, "Exposure to Ideologically Diverse News and Opinion on Facebook" (<em>Science</em>, 2015).</li><li>[R7-5] Flaxman, Goel, Rao, "Filter Bubbles, Echo Chambers, and Online News Consumption" (<em>Public Opinion Quarterly</em>, 2016).</li><li>[R7-6] Ferenc Huszár et al., "Algorithmic Amplification of Politics on Twitter" (<em>PNAS</em>, 2022).</li><li>[R7-7] Manoel Ribeiro et al., "Auditing Radicalization Pathways on YouTube" (FAT* 2020).</li><li>[R7-8] Guess et al., "How Do Social Media Feed Algorithms Affect Attitudes and Behavior in an Election Campaign?" (<em>Science</em>, 2023).</li><li>[R7-9] C. Thi Nguyen, "Echo Chambers and Epistemic Bubbles" (<em>Episteme</em>, 2020).</li></ul>
+<p>Design, law, and synthetic media:</p>
+<ul><li>[R7-10] Arvind Narayanan and Sayash Kapoor, <em>AI Snake Oil</em> (2024), ch. on generative AI.</li><li>[R7-11] C2PA / Content Credentials specification, v1.x–2.x (read the overview).</li><li>[R7-12] EU AI Act, Article 50 (transparency for AI-generated content and recommender disclosures), as adopted.</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="71-the-content-pool">7.1 The content pool</h3>
+<p>Let <code>p(c)</code> be the fraction of items in the pool of type <code>c</code> (topic, source, quality, format, language). A feed produces an exposure distribution <code>q(c)</code>:</p>
+<pre><code>q(c) = Σ_u n_u · π(c | u) / N</code></pre>
+<p>The <strong>amplification ratio</strong> is:</p>
+<pre><code>A(c) = q(c) / p(c)</code></pre>
+<p><code>A = 1</code> means the feed preserves the pool mix; <code>A = 10</code> means it shows type <code>c</code> ten times more than chance. The ratio is a property of the recommender and the users together. It is not, by itself, a claim about harm or about preference.</p>
+<p>Three distinctions that the public debate habitually collapses:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Layer</th><th style="text-align:left">Question</th><th style="text-align:left">Evidence</th></tr></thead><tbody><tr><td style="text-align:left">Exposure</td><td style="text-align:left">What was shown?</td><td style="text-align:left">Logs, audits, scrapes</td></tr><tr><td style="text-align:left">Consumption</td><td style="text-align:left">What was attended to?</td><td style="text-align:left">Clicks, dwell, completion</td></tr><tr><td style="text-align:left">Effect</td><td style="text-align:left">What changed in belief or behavior?</td><td style="text-align:left">Experiments, causal designs</td></tr></tbody></table></div>
+<p>The 2023 <em>Science</em> papers on Facebook and Instagram are valuable precisely because they worked at the effect layer with randomization. Most public claims work at the exposure layer and infer the effect layer.</p>
+<h3 id="72-synthetic-content">7.2 Synthetic content</h3>
+<p>Generative models make the pool cheaper. Consequences:</p>
+<ul><li><strong>Pool inflation.</strong> More items per creator, more creators per topic. The head can be flooded faster than moderation can react.</li><li><strong>Provenance.</strong> C2PA Content Credentials attach a signed manifest to an asset. They are tamper-evident, not tamper-proof: a screenshot strips them, and most consumers do not check.</li><li><strong>Watermarking.</strong> Statistical watermarks (e.g., token-sampling schemes) can be detected by the model owner; they are fragile to paraphrase and absent when the model is open.</li><li><strong>The liar's dividend.</strong> Once fakes are common, a real image can be dismissed as fake. Detection technology does not solve this; institutional trust does.</li><li><strong>Training-data contamination.</strong> Synthetic text on the web enters future training sets. Model collapse is a debated risk; the honest statement is that the effect depends on filtering and mixing.</li><li><strong>Synthetic personas.</strong> Fake accounts with real-seeming histories are a pool-level attack, not a single-item problem.</li></ul>
+<p>The design question is not "can we detect it" but "what does a person need to decide whether to trust this, and who is accountable if they are wrong".</p>
+<h3 id="73-moderation">7.3 Moderation</h3>
+<p>A platform's policy stack:</p>
+<pre><code>legal removal (CSAM, terrorist content, copyright) -&gt; policy violation -&gt; borderline/reduced -&gt; quality/ranking</code></pre>
+<p>The scale problem: billions of items, millions of appeals, thousands of reviewers. Automated classifiers handle volume; humans handle context and appeals; both make errors. The asymmetry of costs (a false negative can harm a person; a false positive can silence one) is a normative choice encoded in a threshold.</p>
+<p>Moderation is also labor: outsourced reviewers exposed to traumatic content, with documented mental-health costs. Any serious treatment includes the people in the loop.</p>
+<h3 id="74-filter-bubbles-echo-chambers-and-what-the-evidence-says">7.4 Filter bubbles, echo chambers, and what the evidence says</h3>
+<p>Definitions matter:</p>
+<ul><li><strong>Filter bubble</strong> (Pariser, 2011): personalization narrows what you see.</li><li><strong>Echo chamber</strong> (Nguyen, 2020): a community that produces distrust of outsiders and makes beliefs resilient to correction.</li><li><strong>Epistemic bubble:</strong> a gap in information, without the adversarial structure.</li></ul>
+<p>The evidence is more nuanced than either pole:</p>
+<ul><li>Bakshy et al. (2015): friends' shares were the largest source of cross-cutting content, algorithmic ranking reduced cross-cutting exposure modestly, and individual choice reduced it more than the ranking did. The paper's decomposition is the important part.</li><li>Flaxman et al. (2016): search engines and social media can increase the ideological distance of news exposure; the largest factor is individual choice.</li><li>Huszár et al. (2022): Twitter's algorithm amplified right-leaning political content in most countries studied. An amplification finding, not a persuasion finding.</li><li>Guess et al. (2023): switching users to chronological or "friends" feeds changed what they saw and how much they used the product, with little detectable change in political attitudes over the study window.</li><li>YouTube: Ribeiro et al. found migration toward more extreme channels for some audiences; Ledwich and Zaitsev argued the opposite with different measures. Different data, different measures, different claims.</li></ul>
+<p>What to take: <strong>exposure effects are real and measurable; persuasion effects are smaller and harder; long-run and heterogeneous effects are genuinely uncertain.</strong> Say which layer your claim lives on.</p>
+<h3 id="75-auditing">7.5 Auditing</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Access</th><th style="text-align:left">Can show</th><th style="text-align:left">Cannot show</th></tr></thead><tbody><tr><td style="text-align:left">Black-box querying</td><td style="text-align:left">Public</td><td style="text-align:left">Outputs for chosen inputs</td><td style="text-align:left">Training data, weights</td></tr><tr><td style="text-align:left">Sock puppets</td><td style="text-align:left">Accounts</td><td style="text-align:left">Personalization differences</td><td style="text-align:left">Ground truth about a person</td></tr><tr><td style="text-align:left">Ad libraries</td><td style="text-align:left">Public</td><td style="text-align:left">Who paid, targeting ranges</td><td style="text-align:left">Organic ranking</td></tr><tr><td style="text-align:left">Researcher API (DSA Art. 40)</td><td style="text-align:left">Vetted</td><td style="text-align:left">Large-scale traces</td><td style="text-align:left">The model</td></tr><tr><td style="text-align:left">Platform code release</td><td style="text-align:left">Voluntary</td><td style="text-align:left">A snapshot</td><td style="text-align:left">Production parity</td></tr><tr><td style="text-align:left">Leak / litigation discovery</td><td style="text-align:left">Involuntary</td><td style="text-align:left">Internal claims</td><td style="text-align:left">Generalizability</td></tr><tr><td style="text-align:left">Participant experiment</td><td style="text-align:left">Users, consent</td><td style="text-align:left">Causal effects</td><td style="text-align:left">Platform-wide scale</td></tr></tbody></table></div>
+<p>Read every audit with the question "what would this method be unable to see". Then check whether the paper claims only what it can see.</p>
+<h3 id="76-simulation">7.6 Simulation</h3>
+<p>Simulations are cheap, controllable, and easy to overinterpret. Use them to:</p>
+<ul><li>explore mechanisms (does homophily alone produce polarization?),</li><li>generate hypotheses,</li><li>stress-test a policy before an experiment.</li></ul>
+<p>Do not use them to claim an effect in the world. Calibrate against a known measurement, report sensitivity to parameters, and label every output as conditional on the model.</p>
+<p>A minimal bounded-confidence model: agents hold opinions <code>x_i ∈ [0, 1]</code>; at each step two agents interact if <code>|x_i − x_j| &lt; ε</code>, and move toward each other by a rate <code>μ</code>:</p>
+<pre><code>x_i' = x_i + μ (x_j − x_i)
+x_j' = x_j + μ (x_i − x_j)</code></pre>
+<p>With <code>ε</code> small, clusters form; with <code>ε</code> large, consensus. A recommender changes <em>who meets whom</em>, not the update rule. That is the modeling insight: feed design is a matching policy.</p>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Amplification.</strong> <code>A(c) = q(c)/p(c)</code>; <code>Σ_c p(c) A(c) = 1</code> weighted by <code>p</code>, so amplification must be compensated by suppression somewhere. If a feed amplifies extreme content, it suppresses something else. <em>Proof:</em> <code>Σ_c q(c) = Σ_c p(c) A(c) = 1</code>. ∎</p>
+<p><strong>Effective number of items.</strong> With exposure shares <code>q_c</code>, the entropy is <code>H = −Σ q_c ln q_c</code> and the effective count is <code>exp(H)</code>. It ranges from 1 (all exposure on one item) to <code>N</code> (uniform). It is a better diversity summary than "unique items shown", which one outlier can inflate.</p>
+<p><strong>Worked example.</strong> Exposure shares <code>[0.5, 0.25, 0.25]</code>: <code>H = −(0.5 ln 0.5 + 0.25 ln 0.25 + 0.25 ln 0.25) = 0.347 + 0.347 + 0.347 = 1.040</code>; <code>exp(H) = 2.83</code> effective items. With <code>[0.34, 0.33, 0.33]</code>, <code>exp(H) ≈ 3</code>.</p>
+<p><strong>Calibrating an LLM judge.</strong> Agreement <code>a</code>, chance agreement <code>a_e</code>, Cohen's κ:</p>
+<pre><code>κ = (a − a_e) / (1 − a_e)</code></pre>
+<p>With 80% agreement and 50% chance, <code>κ = 0.6</code>: moderate. With 95% and 90%, <code>κ = 0.5</code>: less impressive than it looks. Always report the judge's agreement on a human-labeled sample, and its failure cases.</p>
+<p><strong>Importance sampling for a counterfactual pool.</strong> To estimate a metric under pool <code>p'</code> using data from <code>p</code>, weight each item by <code>p'(c)/p(c)</code> where the support allows. If <code>p'(c) &gt; 0</code> and <code>p(c) = 0</code>, no weight can help: you need new data.</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-71-the-facebook-files-2021">Case 7.1 · The Facebook Files (2021)</h3>
+<p><strong>What it is.</strong> Internal documents published by whistleblower Frances Haugen and reported by the <em>Wall Street Journal</em>.</p>
+<p><strong>Public record.</strong> The documents include internal research on teen mental health, on the "meaningful social interactions" change, and on moderation failures. The company disputed the framing and said the research was not representative.</p>
+<p><strong>Design lesson.</strong> A leak is evidence about what the company believed internally, at a time. It is not a controlled experiment. Read it as testimony, triangulate with external studies, and say which claim rests on which source.</p>
+<p><strong>What we do not know.</strong> The causal effects, and how representative the selected documents are.</p>
+<h3 id="case-72-the-youtube-rabbit-hole">Case 7.2 · The YouTube rabbit hole</h3>
+<p><strong>What it is.</strong> A disagreement about whether YouTube's recommendations push people toward extreme content.</p>
+<p><strong>Public record.</strong> Ribeiro et al. (FAT* 2020) audited channel-to-channel migration using public data and found paths from milder to more extreme channels in some communities. Ledwich and Zaitsev (2020) analyzed recommendation chains and argued there was no systematic rabbit hole. Tufekci's 2018 op-ed and Roose's 2019 "Rabbit Hole" documentary popularized the strong claim. YouTube has said it reduced borderline recommendations.</p>
+<p><strong>Design lesson.</strong> The studies differ in data, measures, and definitions of "extreme". A path exists does not mean people walk it; people walking it does not mean the recommendation caused it. The effect layer needs experiments or instruments.</p>
+<p><strong>What we do not know.</strong> The causal effect of recommendations on belief and behavior.</p>
+<h3 id="case-73-twitters-algorithm-release-and-amplification-audit">Case 7.3 · Twitter's algorithm release and amplification audit</h3>
+<p><strong>What it is.</strong> A rare combination: source code plus an independent audit.</p>
+<p><strong>Public record.</strong> The 2023 release of parts of the recommendation pipeline on GitHub; Huszár et al. (2022) measured algorithmic amplification by comparing algorithmic and chronological exposure in a controlled experiment. The audit found amplification of right-leaning political content in several countries.</p>
+<p><strong>Design lesson.</strong> The two sources are complementary: code tells you the mechanism, the audit tells you the effect. Neither alone is enough.</p>
+<p><strong>What we do not know.</strong> Production parity, and whether the finding generalizes to other platforms.</p>
+<h3 id="case-74-synthetic-media-in-elections">Case 7.4 · Synthetic media in elections</h3>
+<p><strong>What it is.</strong> The 2024–2026 election cycles with cheap image, audio, and video generation.</p>
+<p><strong>Public record.</strong> Documented incidents of cloned voices, AI images, and mislabeled content; platform policies; regulatory responses (AI Act Art. 50, state laws, campaign rules). The evidence on persuasive effect is mixed, and the evidence on spread is clearer than the evidence on belief change.</p>
+<p><strong>Design lesson.</strong> The first-order problem is provenance and trust, not detection. A label can help a person who checks; it cannot repair an institution that has lost trust.</p>
+<p><strong>What we do not know.</strong> The net effect of synthetic content on the information ecosystem.</p>
+<h2 id="studio-7-pool-simulation-consequence-memo">Studio 7 · Pool simulation + consequence memo</h2>
+<p><strong>Brief.</strong> Build a 30-item content pool (mix topics, sources, quality, and at least five synthetic items), run a simple ranking policy, and write a consequence memo.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>Pool table: id, type, source, quality, format, synthetic flag.</li><li>Policy: a score you can vary (relevance + a popularity term + a recency term).</li><li>Measure <code>p(c)</code>, <code>q(c)</code>, amplification <code>A(c)</code>, and effective items, for two policy settings.</li><li>Simulate a two-week loop where the policy's exposure changes the pool (popular items get more creators). Show the effect on diversity.</li><li>Memo: name one real-world consequence and one audit that would test it, with the audit's limit.</li></ul>
+<p><strong>Deliverables.</strong> Pool JSON, a script, a table of amplification ratios, and a 400-word memo.</p>
+<p><strong>Critique criteria.</strong> Distinguishes exposure from effect; measures the loop; states what the simulation cannot show.</p>
+<h2 id="problem-set-7">Problem set 7</h2>
+<p><strong>P7.1 (Amplification).</strong> Pool shares <code>[0.5, 0.3, 0.1, 0.1]</code>; exposure shares <code>[0.2, 0.3, 0.4, 0.1]</code>. Compute <code>A(c)</code> for each. Which category is amplified most? What must be suppressed to compensate?</p>
+<p><strong>P7.2 (Effective items).</strong> Compute <code>exp(H)</code> for <code>[0.7, 0.2, 0.1]</code> and for <code>[0.4, 0.35, 0.25]</code>. Which is more diverse, and by how much?</p>
+<p><strong>P7.3 (Bounded confidence).</strong> Five agents with opinions <code>[0.1, 0.3, 0.5, 0.7, 0.9]</code>, <code>ε = 0.35</code>, <code>μ = 0.5</code>. Run two synchronous steps. Which clusters form?</p>
+<p><strong>P7.4 (Judge calibration).</strong> An LLM judge agrees with humans on 90 of 100 items; the human labels are 60% positive, and the judge labels 55% positive. Compute chance agreement using <code>a_e = p_h(+)·p_j(+) + p_h(−)·p_j(−)</code> and κ.</p>
+<p><strong>P7.5 (Evidence appraisal).</strong> Compare Ribeiro et al. and Ledwich–Zaitsev: data, measure, claim, limitation. Write the sentence you would put in a news article that neither author would object to.</p>
+<p><strong>P7.6 (Provenance).</strong> Design a labeling scheme for synthetic media in a feed. What does it label, who signs it, what happens when it is stripped, and what is the fallback for unsourced content?</p>
+<p><strong>P7.7 (Moderation).</strong> A classifier has precision 0.9 and recall 0.6 at threshold <code>t</code>. Raising the threshold raises precision to 0.97 and lowers recall to 0.3. For a harm that can kill someone, which threshold do you choose, and what else must you build?</p>
+<p><strong>P7.8 (Essay, 700 words).</strong> "The filter bubble is a user problem, not an algorithm problem." Argue with at least two empirical studies, and answer the strongest counter-case.</p>
+<p><strong>Hints.</strong> P7.4: compute <code>a</code> first, then <code>a_e</code> from the marginals.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Tufekci wrote about protest movements before the algorithm debates. What does she see that a recommender engineer would miss?</li><li>Zuboff's "instrumentarian power" is a strong claim. Which part is testable and which is interpretive?</li><li>If amplification is a zero-sum mix, what should a platform amplify?</li><li>Guess et al. found small attitude effects in a campaign window. Does that settle the long-run question? Why not?</li><li>Should researchers have a legal right to platform data? What would they do with it, and what could go wrong?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: describe a time you changed your mind about a system's effect after reading evidence. What evidence would change it again?</p>
+<h2 id="assessment-rubric-studio-7">Assessment rubric (Studio 7)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Pool</td><td style="text-align:left">A list</td><td style="text-align:left">Typed and labeled</td><td style="text-align:left">Synthetic and real distinguished</td></tr><tr><td style="text-align:left">Measurement</td><td style="text-align:left">One number</td><td style="text-align:left">Amplification + effective items</td><td style="text-align:left">Both policy settings and the loop</td></tr><tr><td style="text-align:left">Consequence</td><td style="text-align:left">Generic</td><td style="text-align:left">Named</td><td style="text-align:left">Testable audit with a stated limit</td></tr><tr><td style="text-align:left">Simulation honesty</td><td style="text-align:left">Treats output as truth</td><td style="text-align:left">Reports parameters</td><td style="text-align:left">Sensitivity and what it cannot show</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Hard to reproduce</td><td style="text-align:left">Runnable</td><td style="text-align:left">Data and memo agree</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Sinan Aral, <em>The Hype Machine</em> (2020), for the business and social layers.</li><li>Sandra González-Bailón et al., "Asymmetric Ideological Segregation in Exposure to Political News on Facebook" (<em>Science</em>, 2023).</li><li>Brendan Nyhan et al., "Like-Changing Effects of Facebook's Algorithm" or the related 2023 <em>Science</em> papers, as a set.</li><li>Renée DiResta, <em>Invisible Rulers</em> (2024), on the synthetic ecosystem.</li><li>Solon Barocas, "Data Mining and the Discourse on Discrimination" (2014)? Optional.</li><li>Robyn Caplan, "Content or Context Moderation" (Data &amp; Society, 2018).</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Content pool · exposure distribution · amplification ratio · filter bubble · echo chamber · epistemic bubble · selective exposure · provenance · C2PA · watermark · liar's dividend · model collapse · synthetic persona · moderation stack · borderline content · researcher API · sock-puppet audit · ad library · agent-based simulation · bounded confidence · effective number of items · Cohen's κ · LLM judge</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

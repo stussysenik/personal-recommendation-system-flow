@@ -1,0 +1,263 @@
+# Glossary
+
+> Every term the course uses, defined once, with the unit where it is introduced. U1–U8 are the units; F is `foundations.md`. Cross-references are in italics.
+
+## A
+
+**A/B test** (F) · A randomized controlled experiment comparing two (or more) variants on a population, with one primary outcome pre-registered.
+**Affordance** (U1) · What an object can do given an actor's capabilities. Distinct from a *signifier*, which tells the actor it can.
+**Amplification ratio** (U7) · `A(c) = q(c) / p(c)`: the exposure share of content type `c` divided by its pool share. `A > 1` means over-shown.
+**Approximate nearest neighbor (ANN)** (U3) · A sub-linear search for the closest vectors, trading exactness for speed. *HNSW* and IVF-PQ are common indexes.
+**Attention budget** (U1, U8) · The bounded amount of attention a person can spend in a period; the resource a feed allocates.
+**Attention commons** (U8) · The framing of attention as a shared, depletable resource subject to congestion and enclosure.
+**AUC** (U5) · Area under the ROC curve: the probability a random positive ranks above a random negative. Insensitive to calibration.
+**Autonomy** (U8) · A person's capacity to act on their own considered reasons; a design goal and a normative concept.
+
+## B
+
+**Bandit** (F) · A sequential decision problem with options of unknown reward, balancing *exploration* and *exploitation*.
+**Bayes' rule** (F) · `P(θ|D) ∝ P(D|θ) P(θ)`: posterior ∝ likelihood × prior.
+**Bellman equation** (U6) · `V(s) = max_a [ r(s,a) + γ Σ P(s'|s,a) V(s') ]`; the optimality recursion for an *MDP*.
+**Bias term** (U3) · Per-user or per-item offsets in a rating model: `r̂ = μ + b_u + b_i + x_u·y_i`.
+**BPR** (U3) · Bayesian Personalized Ranking: a pairwise logistic loss that ranks observed items above unobserved ones.
+**Bounded confidence** (U7) · An opinion-dynamics model where agents update only toward agents within a threshold `ε`.
+
+## C
+
+**Calibration** (F, U5) · The agreement between predicted probabilities and observed frequencies. A model can rank well and be miscalibrated.
+**Calibration within groups** (U5) · A fairness criterion: among people scored `s`, the positive rate is equal across groups.
+**Candidate generation** (U1, U3) · Retrieval of a manageable subset of items for ranking. Its recall caps the whole system.
+**Capability approach** (U8) · Sen and Nussbaum: judge arrangements by what people are actually able to do and be.
+**Cascade model** (U2) · A click model in which examination depends on prior clicks and stops at the first click.
+**Case study** (all) · An account of a real system that separates documented record, mechanism, interpretation, and limit.
+**Clickbait gap** (U2) · The gap between click-through and post-click satisfaction; optimizing clicks alone widens it in the wrong direction.
+**Click model** (U2) · A probabilistic model of how examination, relevance, and clicks relate in a ranked list.
+**Cohen's κ** (U7) · Chance-corrected agreement, `(a − a_e)/(1 − a_e)`; used to validate an *LLM judge* against humans.
+**Cold start** (U3) · The new-user or new-item problem: no interaction history for a collaborative model.
+**Collaborative filtering** (U3) · Recommendation from the behavior of other people (user-user or item-item).
+**Completion** (U2) · The fraction of an item consumed; a stronger engagement signal than a click for short media.
+**Confidence weighting** (U3) · In implicit ALS, `c_ui = 1 + α r_ui`; more interaction means more confidence in the positive.
+**Confounding** (F) · A common cause of treatment and outcome that creates a spurious association.
+**Congestion externality** (U8) · The cost one feed's attention capture imposes on alternatives; the basis of the attention-commons argument.
+**Content-based filtering** (U3) · Recommendation from item features and a user profile.
+**Contextual integrity** (U2) · Nissenbaum's theory: privacy is the appropriateness of information flows to their context, not secrecy.
+**Content pool** (U7) · The distribution of available items by type, source, quality, format, language.
+**Counterfactual explanation** (U4) · The nearest change to the input that would change the outcome; actionable but possibly implausible.
+**Coverage** (U5) · The share of the catalog that is exposed; a supply-side diversity measure.
+**CUPED** (U5) · Variance reduction using a pre-period covariate: `Y − θ(X − E[X])`.
+
+## D
+
+**Data-oriented programming** (course-wide) · Separate code from data; represent state with generic immutable structures.
+**Deceptive pattern** (U1, U8) · An interface that makes a person do something they would not choose with full information. Also *dark pattern*.
+**Deep Q-learning (DQN)** (U6) · Q-learning with a neural function approximator and experience replay.
+**Differential privacy** (U2) · A randomized mechanism whose output distribution changes little when one person's data changes: `P[M(D) ∈ S] ≤ e^ε P[M(D') ∈ S] + δ`.
+**Default** (U4, U8) · The option in force without action; the most powerful control because most people never change it.
+**Design justice** (U8) · A practice-centered framework that centers people affected by design and attends to structural power.
+**Direct manipulation** (U4) · Shneiderman's principles: continuous representation, physical action, incremental reversible operations with visible effect.
+**Discount factor (γ)** (U6) · How much future reward counts relative to present reward.
+**Diversity** (U5, U6) · Variety within a slate or across exposures; measured by intra-list similarity, topic entropy, or effective items.
+**DP-SGD** (U2) · Differentially private stochastic gradient descent: clip per-example gradients, add Gaussian noise.
+**Doubly robust (DR)** (U5) · An OPE estimator combining a reward model with IPS correction; unbiased if either the model or the propensities are right.
+**Dynamic Bayesian network (DBN)** (U2) · A click model with latent examination states over time, fit by EM.
+
+## E
+
+**Echo chamber** (U7) · A community that makes beliefs resilient to outside correction and produces distrust of outsiders.
+**Eckart–Young** (F) · The truncated SVD is the best rank-`k` approximation in Frobenius norm.
+**ECE** (U5) · Expected calibration error: average |confidence − accuracy| over bins.
+**Effective number of items** (U7) · `exp(H)` of the exposure distribution; a diversity summary robust to a single outlier.
+**Effective sample size (ESS)** (U2, U5) · `(Σw)² / Σw²` for importance weights `w`; how much data you are effectively using.
+**Embedding** (U3) · A learned dense vector representation of a user or item.
+**Endogenous** (U7) · Caused within the system (the pool changes because the feed exposes it), as opposed to exogenous.
+**Equalized odds** (U5) · Equal true positive and false positive rates across groups.
+**Event schema** (U2) · The named fields and types of a logged interaction; a design decision about what can be learned later.
+**Examination probability (`e_p`)** (U2) · The chance a person examines the item at position `p`.
+**Explicit feedback** (U2) · Deliberate judgments: ratings, likes, saves, reports.
+**Exposure** (U7) · What was shown. The first of three evidence layers (*consumption*, *effect*).
+**Exposure bias** (U2) · The model learns only from what the old policy showed.
+**Exploration** (U6) · Choosing an action to learn, not only to earn.
+**Exploitation** (U6) · Choosing the action believed best now.
+
+## F
+
+**Fairness impossibility** (U5) · When base rates differ, calibration, equal FPR, and equal PPV cannot all hold.
+**Faithfulness** (U4) · Whether an explanation reflects the model that actually produced the output.
+**Fallback ranking** (U6) · What is served when ranking fails; popularity is a policy, not a neutral default.
+**Feature attribution** (U4) · Explaining a score by the contribution of its inputs.
+**Feed** (U1) · A stateful, ranked, presented stream of items; formally `(C, S, π, L, R)`.
+**Filter bubble** (U7) · Personalization narrowing what a person encounters.
+**Fitts's law** (U1) · Movement time grows with `log₂(2D/W)`: distance and target width.
+**Flip point** (U4) · The weight value at which two items swap order: `w·(φ(i) − φ(j)) = 0`.
+**FNR / FPR** (U5) · False negative rate and false positive rate.
+**Funnel** (U3) · The retrieval → ranking → re-ranking → slate architecture.
+**Future-aware** (U6) · The fact that a recommendation changes the user's future state, so a one-step reward is incomplete.
+
+## G
+
+**Goodhart's law** (U5) · When a measure becomes a target, it ceases to be a good measure.
+**Governance** (U8) · The mechanisms that decide who sets objectives, who audits, and how people exit.
+**Greedy submodular guarantee** (U6) · For monotone submodular `F`, greedy achieves at least `1 − 1/e` of the optimum.
+**Guardrail metric** (U5) · A metric that must not degrade while the primary metric is optimized.
+**Gulf of evaluation / execution** (U4) · Norman's two gaps between intention and action, and between action and understanding.
+
+## H
+
+**Habituation** (U6) · Reduced response to repeated content; a long-run effect a short experiment cannot see.
+**Hick–Hyman law** (U1) · Reaction time grows with the log of the number of choices.
+**HNSW** (U3) · Hierarchical navigable small-world graph; a common ANN index.
+**Holdout** (U5, U6) · A population or period kept untouched for long-term measurement.
+**Hybrid recommendation** (U3) · Combining content and collaborative signals.
+
+## I
+
+**Idempotency** (U6) · A request that can be replayed without duplicating effects; essential for refresh.
+**Implicit feedback** (U2) · Behavior (click, dwell, purchase) that is abundant and ambiguous.
+**Impression** (U1) · The event that an item was rendered in a slot; the denominator of most engagement metrics.
+**In-batch negatives** (U3) · Using other items in the batch as negatives for a softmax; efficient but biased toward popular items.
+**Inference (attribute)** (U2) · A predicted sensitive or personal attribute; powerful, unaccountable, often wrong.
+**Interference** (U5) · Treatment of one unit affects outcomes of another; breaks standard A/B independence.
+**Interleaving** (U5) · Mixing two rankers' results to compare them with less traffic.
+**IPS (inverse propensity scoring)** (U2, U5) · Reweighting logged events by `1/π` to estimate a target policy's value.
+**Item-item similarity** (U3) · Cosine or adjusted cosine between item interaction vectors.
+
+## J
+
+**Jaccard@k** (U4) · `|top_k(A) ∩ top_k(B)| / |top_k(A) ∪ top_k(B)|`; overlap between two rankings.
+**Judgment call** (U8) · A decision that mixes a factual claim and a value claim; the two should be separated before the choice.
+
+## K
+
+**k-anonymity** (U2) · Each record is indistinguishable from at least `k − 1` others on quasi-identifiers. Weak against attribute inference.
+**Kaldor–Hicks** (U8) · An improvement if winners could compensate losers, whether or not they do.
+**Knowledge graph** (U3) · Structured entities and relations used as features or candidates.
+
+## L
+
+**LambdaRank** (U3) · Pairwise gradients weighted by the NDCG change from swapping the pair.
+**Latent factor** (U3) · An unobserved dimension in a matrix factorization.
+**Liar's dividend** (U7) · The advantage that ubiquitous fakes give to deniers of real evidence.
+**LinUCB** (U6) · A contextual bandit with a ridge-regression mean and an exploration bonus.
+**Listwise loss** (U3) · A loss over the whole ranked list, e.g. softmax over positives and negatives.
+**Long-term holdout** (U5, U6) · A small untouched population measured over a long horizon to catch cumulative effects.
+**Log-Q correction** (U3) · Subtracting `ln q_j` when negatives are sampled with probability `q_j`, to recover the full-softmax logit.
+**LTV** (U8) · Lifetime value; the business construct that often sits behind retention metrics.
+
+## M
+
+**Manipulation** (U8) · Influence that bypasses a person's capacity for reflective choice; distinct from persuasion (reasons offered) and coercion (refusal removed).
+**Margin** (U4) · The score gap between adjacent items; the bound on how much a perturbation can change the top-k.
+**Matrix factorization** (U3) · Approximating the utility matrix as a low-rank product plus biases.
+**MDP** (U6) · Markov decision process: states, actions, rewards, transitions, discount.
+**Mean-matching** (U5) · Adjusting scores so groups have equal average exposure; a fairness intervention.
+**MDE** (U5) · Minimum detectable effect at a given power and sample size.
+**Mixed-initiative** (U4) · An interaction where both person and system propose and correct.
+**MMR** (U6) · Maximal marginal relevance: greedily trade relevance against similarity to the slate.
+**Model collapse** (U7) · Degradation from training on model-generated data; debated, depends on filtering and mixing.
+**Model card** (U8) · A short documented summary of a model's intent, performance, and limits.
+**Moderation stack** (U7) · The layered system of legal removal, policy enforcement, borderline demotion, and ranking.
+**MRR** (U5) · Mean reciprocal rank of the first relevant item.
+
+## N
+
+**NDCG** (F, U3) · Normalized discounted cumulative gain: graded relevance with a position discount, divided by the ideal.
+**Netflix Prize** (U3, U5) · The 2006–2009 RMSE competition whose accuracy gain did not translate into product value.
+**Non-personalized option** (U4, U8) · A feed that is not based on profiling, required for very large platforms by DSA Art. 38.
+**Normative framework** (U8) · A theory of what should be (welfare, autonomy, justice, capability) used to evaluate a design.
+**Novelty** (U5) · How new an item is to the person; not the same as quality or serendipity.
+
+## O
+
+**Offline–online gap** (U5) · The difference between offline metric gains and online outcomes, driven by distribution shift.
+**Off-policy evaluation (OPE)** (U5, U6) · Estimating a target policy's value from logs produced by another policy.
+**Operationalization** (U5) · The exact computation of a proxy: `7-day return rate`, not "retention".
+**Optimistic UI** (U1) · Rendering the expected result before the server confirms; hides latency, not work.
+**Ostrom's principles** (U8) · Design principles for governing commons: boundaries, fit, collective choice, monitoring, graduated sanctions, conflict resolution, rights, nesting.
+
+## P
+
+**Pairwise loss** (U3) · A loss over pairs of items, e.g. BPR.
+**Pareto efficiency** (U8) · No one can be made better off without making someone else worse off.
+**Personalization** (all) · Selecting items or presentation for a person from their signals.
+**Persuasion** (U8) · Influence by offering reasons the person can evaluate.
+**Policy (π)** (U6) · A mapping from states (or contexts) to actions (or distributions over actions).
+**Popularity bias** (U3) · The rich-get-richer skew toward already-popular items.
+**Position bias** (U1, U2) · Higher positions get more attention independent of relevance.
+**Position-based model (PBM)** (U2) · `P(click) = e_p · r_i`.
+**Power** (U5) · The probability of detecting an effect of a given size when it exists; `1 − β`.
+**Precision@k / Recall@k** (U5) · The fraction of the top-k that is relevant; the fraction of relevant items in the top-k.
+**Presentation** (U1) · The render layer: slots, gestures, labels, controls.
+**Present bias** (U8) · Overweighting immediate rewards relative to later ones.
+**Prior / posterior** (F) · Belief before and after evidence.
+**Propensity (`π`)** (U2) · The probability that the logging policy took the observed action in the observed context.
+**Provenance** (U7) · The origin and history of a piece of content; C2PA attaches a signed manifest.
+**Pseudo-policy** (U6) · Evaluating a scoring function rather than a specific slate policy, to reduce variance in slate OPE.
+**Proxy** (U5) · A measurable stand-in for a construct; every metric is one.
+
+## Q
+
+**Q-learning** (U6) · Off-policy value learning: `Q ← Q + α[r + γ max Q' − Q]`.
+**Query expansion** (U3) · Adding terms or vectors to a query to improve recall.
+
+## R
+
+**Ranking** (U1) · Ordering candidates by a score. The order is the product; only the order matters for top-k.
+**Reciprocal rank** (U5) · `1/rank` of the first relevant item.
+**Re-identification** (U2) · Linking supposedly anonymous records to identities. The Netflix Prize attack is the canonical case.
+**Relevance** (U2) · The probability a person who examines an item would engage with it, under the click model's assumptions.
+**Re-ranking** (U1) · Adjusting the ranked list for constraints: diversity, dedupe, policy, ads.
+**Reserve price** (U8) · A minimum bid in an auction; raising it can raise revenue and exclude low-value buyers.
+**Reward model** (U5, U6) · A learned predictor of the reward used in ranking or RL.
+
+## S
+
+**Sampled-metric trap** (U3) · Evaluating with a few sampled negatives, which inflates scores and can reverse model comparisons.
+**Sampled softmax** (U3) · A softmax over the positive plus sampled negatives for tractable training.
+**Scrutability** (U4) · A person's ability to inspect and edit the system's model of them.
+**Second-price auction** (U8) · The highest bidder pays the second-highest bid (or the reserve); truthful bidding is dominant.
+**Selective exposure** (U7) · People choosing congenial information; a pre-algorithmic phenomenon.
+**Self-normalized IPS (SNIPS)** (U2, U5) · IPS divided by the mean weight; lower variance, small bias.
+**Sensitivity** (U4) · How a ranking changes as a parameter changes; measured by flip points and top-k overlap.
+**Serendipity** (U5) · A surprising and useful recommendation; hard to define, easy to game.
+**Session state** (U6) · What the feed remembers within a session: seen items, cursor, recent actions, model state.
+**Signifier** (U1) · What communicates that an affordance exists.
+**Simpson's paradox** (F) · An association that reverses when data are aggregated or disaggregated.
+**Slate** (U6) · The set of items presented together; the action in slate-level MDPs.
+**Sock-puppet audit** (U4, U7) · Controlling accounts with specified histories to observe personalization differences.
+**Submodular** (U6) · Diminishing returns: `F(A∪{x}) − F(A) ≥ F(B∪{x}) − F(B)` for `A ⊆ B`.
+**Substituted attention** (U8) · Attention moved from one target to another; the externality of a feed's gain.
+
+## T
+
+**Temporal split** (U3) · Train on the past, test on the future; the minimum honest offline protocol.
+**Thompson sampling** (U6) · Sample from each arm's posterior, act greedily on the sample.
+**Training–serving skew** (U6) · A feature computed differently online and offline; a silent quality leak.
+**Transparency** (U4) · Visibility into the system; necessary but not sufficient for *scrutability*.
+**Two-tower model** (U3) · Separate user and item encoders trained for retrieval, served by ANN.
+
+## U
+
+**UCB1** (U6) · `μ̂_a + sqrt(2 ln t / n_a)`: optimism in the face of uncertainty.
+**Utility matrix** (U3) · Users × items of interactions or ratings, mostly empty.
+**User simulation** (U5, U6) · A model of user behavior used to test policies before deployment; only as good as its assumptions.
+
+## V
+
+**Validity** (U5) · Whether a metric or design measures what it claims: construct, internal, external, statistical.
+**Value-sensitive design** (U8) · Conceptual, empirical, and technical investigations of values in a system.
+**Variable ratio reinforcement** (U1) · Rewards on an unpredictable schedule; produces persistent behavior.
+**Variance reduction** (U5) · Techniques (CUPED, stratification, paired designs) that raise power without more traffic.
+**VC dimension** (F) · A capacity measure; related to generalization bounds.
+
+## W
+
+**Watch time** (U5) · Total minutes viewed; an engagement objective that rewards time, not necessarily value.
+**Watermark** (U7) · A statistical or embedded mark in generated content; fragile to editing, absent for open models.
+**Welfare metric** (U5) · A measure of what is good for people, as opposed to what is good for the platform.
+**Welfare** (U8) · The normative accounting of benefit and harm; utilitarian, capability-based, or otherwise.
+**Whistleblowing** (U8) · Disclosing wrongdoing after internal channels fail; protection varies by jurisdiction.
+**Word2vec** (U3) · Predictive embeddings from context; used for item embeddings from playlists or sessions.
+
+## Z
+
+**Zero-shot ranking** (U3) · Applying an LLM or another model to rank without task-specific training.

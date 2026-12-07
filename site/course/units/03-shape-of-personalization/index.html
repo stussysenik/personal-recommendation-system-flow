@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 · The Shape of Personalization · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#31-the-utility-matrix" class="toc-sub">3.1 The utility matrix</a><a href="#32-content-based-from-text-to-vectors" class="toc-sub">3.2 Content-based: from text to vectors</a><a href="#33-neighborhood-collaborative-filtering" class="toc-sub">3.3 Neighborhood collaborative filtering</a><a href="#34-matrix-factorization" class="toc-sub">3.4 Matrix factorization</a><a href="#35-ranking-losses" class="toc-sub">3.5 Ranking losses</a><a href="#36-two-tower-retrieval-and-the-funnel" class="toc-sub">3.6 Two-tower retrieval and the funnel</a><a href="#37-sequences-transformers-and-llms" class="toc-sub">3.7 Sequences, transformers, and LLMs</a><a href="#38-cold-start-popularity-and-the-evaluation-trap" class="toc-sub">3.8 Cold start, popularity, and the evaluation trap</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-31-the-netflix-prize-20062009" class="toc-sub">Case 3.1 · The Netflix Prize (2006–2009)</a><a href="#case-32-youtubes-two-stage-recommender-2016" class="toc-sub">Case 3.2 · YouTube's two-stage recommender (2016)</a><a href="#case-33-spotifys-playlist-embeddings" class="toc-sub">Case 3.3 · Spotify's playlist embeddings</a><a href="#case-34-amazon-item-to-item-2003" class="toc-sub">Case 3.4 · Amazon item-to-item (2003)</a><a href="#studio-3-rule-chain-scoring-notebook" class="">Studio 3 · Rule chain + scoring notebook</a><a href="#problem-set-3" class="">Problem set 3</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-3" class="">Assessment rubric (Studio 3)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/03-shape-of-personalization.md">
+        <h1 id="unit-3-the-shape-of-personalization">Unit 3 · The Shape of Personalization</h1>
+<blockquote><p>A recommender is a compression of other people's behavior into a guess about yours. The guess is a ranking, and the ranking is the product.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">5–6</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Rule chain + scoring notebook</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Unit 2; <code>foundations.md</code> §3–5, §7</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 3, Problem Set 1 (with Unit 2)</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>This is the technical spine of the course. We start from a utility matrix and build, in order: content-based similarity, neighborhood collaborative filtering, matrix factorization, pairwise and listwise ranking losses, two-tower retrieval, and sequence models. Every step is derived, not asserted, and every step is connected to what it costs at production scale.</p>
+<p>The organizing idea is the <strong>funnel</strong>. A large catalog cannot be scored exhaustively under a latency budget, so systems retrieve a few thousand candidates, rank them, re-rank a slate, and present a dozen. Each stage has a different objective and a different evaluation. Confusing the stages is the most common architectural error in student projects and in product debates.</p>
+<p>The applied thread: Netflix Prize, YouTube's 2016 two-stage system, Spotify's playlist embeddings, TikTok's For You, and Amazon's item-to-item graph.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Implement item-item cosine similarity, matrix factorization by SGD, and implicit ALS, and explain when each is appropriate.</li><li>Derive the ALS update for implicit feedback, including the Gram-matrix trick.</li><li>Write the BPR and sampled-softmax objectives, compute their gradients, and explain what each optimizes.</li><li>Diagram a two-stage retrieval–ranking system and state the metric for each stage.</li><li>Explain cold start, popularity bias, and the sampled-metric trap, with a mitigation for each.</li><li>Evaluate a recommender with the right offline protocol: temporal split, full ranking, and a baseline.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>Is collaborative filtering a theory of taste or a compression scheme?</li><li>Why does a model that wins the RMSE prize fail to ship?</li><li>What exactly is a "candidate", and what does it cost to retrieve one?</li><li>When does a sequence model beat a matrix factorization, and when is it just more parameters?</li><li>What does an LLM change about recommendation, and what does it not?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R3-1] Yehuda Koren, Robert Bell, Chris Volinsky, "Matrix Factorization Techniques for Recommender Systems" (<em>IEEE Computer</em>, 2009).</li><li>[R3-2] Jure Leskovec, Anand Rajaraman, Jeff Ullman, <em>Mining of Massive Datasets</em>, ch. 9 ("Recommendation Systems"). Free online.</li><li>[R3-3] Tarleton Gillespie, "The Relevance of Algorithms", in <em>Media Technologies</em> (MIT Press, 2014).</li></ul>
+<p>Technical:</p>
+<ul><li>[R3-4] Badrul Sarwar et al., "Item-Based Collaborative Filtering Recommendation Algorithms" (WWW 2001).</li><li>[R3-5] Steffen Rendle et al., "BPR: Bayesian Personalized Ranking from Implicit Feedback" (UAI 2009).</li><li>[R3-6] Paul Covington, Jay Adams, Emre Sargin, "Deep Neural Networks for YouTube Recommendations" (RecSys 2016).</li><li>[R3-7] Xiangnan He et al., "Neural Collaborative Filtering" (WWW 2017).</li><li>[R3-8] Wang-Cheng Kang and Julian McAuley, "Self-Attentive Sequential Recommendation" (ICDM 2018).</li><li>[R3-9] Walid Krichene and Steffen Rendle, "On Sampled Metrics for Item Recommendation" (KDD 2020).</li></ul>
+<p>Design and social science:</p>
+<ul><li>[R3-10] Jonathan Grudin, <em>From Tool to Partner: The Evolution of Human–Computer Interaction</em> (2017), ch. 1–2.</li><li>[R3-11] Taina Bucher, <em>If…Then</em>, ch. 1, for the "algorithm" as a socially constructed category.</li><li>[R3-12] Oscar Schwartz, "Can AI Be a Fair Judge in Court?" (<em>Wired</em>, 2019), as a caution on translating a model into a decision.</li></ul>
+<p>Optional:</p>
+<ul><li>Yehuda Koren, "The BellKor Solution to the Netflix Grand Prize" (2009).</li><li>Charu Aggarwal, <em>Recommender Systems: The Textbook</em> (2016), ch. 1–3.</li><li>Francesco Ricci, Lior Rokach, Bracha Shapira (eds.), <em>Recommender Systems Handbook</em> (3rd ed., 2022).</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="31-the-utility-matrix">3.1 The utility matrix</h3>
+<p>Users (rows) by items (columns), mostly empty:</p>
+<pre><code>        i1   i2   i3   i4
+  u1     5    3    ?    ?
+  u2     4    ?    2    ?
+  u3     ?    1    ?    5</code></pre>
+<p>The question "what goes in the <code>?</code>" has four classical answers:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Family</th><th style="text-align:left">Idea</th><th style="text-align:left">Strength</th><th style="text-align:left">Weakness</th></tr></thead><tbody><tr><td style="text-align:left">Content-based</td><td style="text-align:left">Similar items to what you liked</td><td style="text-align:left">Cold start for items; explainable</td><td style="text-align:left">Over-specializes; needs item features</td></tr><tr><td style="text-align:left">Collaborative</td><td style="text-align:left">Similar people liked it</td><td style="text-align:left">Discovers surprising items</td><td style="text-align:left">Cold start; popularity bias; sparse</td></tr><tr><td style="text-align:left">Hybrid</td><td style="text-align:left">Combine both</td><td style="text-align:left">Practical default</td><td style="text-align:left">More moving parts</td></tr><tr><td style="text-align:left">Learned ranking</td><td style="text-align:left">Optimize the order directly</td><td style="text-align:left">Matches the product metric</td><td style="text-align:left">Needs logs, labels, and care</td></tr></tbody></table></div>
+<p>The rest of the unit builds the third and fourth columns.</p>
+<h3 id="32-content-based-from-text-to-vectors">3.2 Content-based: from text to vectors</h3>
+<p>Represent each item by its features. For text, TF-IDF or BM25 (foundations §6); for images, audio, or video, an embedding from a pretrained model. Score with cosine:</p>
+<pre><code>s(u, i) = cos(profile(u), vec(i)),   profile(u) = Σ_{j ∈ liked(u)} w_uj · vec(j)</code></pre>
+<p>This is Rocchio relevance feedback with an embedding. It works on day one and it is legible ("because it is similar to X"). It fails by narrowing: the user's profile becomes a point, and the feed converges to the nearest neighbor of the nearest neighbor.</p>
+<p>The fix is not a bigger model; it is exploration and diversity (Unit 6).</p>
+<h3 id="33-neighborhood-collaborative-filtering">3.3 Neighborhood collaborative filtering</h3>
+<p>Item-item: precompute <code>sim(i, j)</code> from the columns, then score an item by the weighted sum of the user's interactions with its neighbors.</p>
+<p><strong>Worked example.</strong> Interaction matrix (users × items):</p>
+<pre><code>        i1  i2  i3
+  u1     1   1   0
+  u2     1   1   1
+  u3     0   1   1</code></pre>
+<p>Item vectors: <code>i1 = [1,1,0]</code>, <code>i2 = [1,1,1]</code>, <code>i3 = [0,1,1]</code>.</p>
+<pre><code>sim(1,2) = 2 / (√2 · √3) = 0.816
+sim(1,3) = 1 / (√2 · √2) = 0.500
+sim(2,3) = 2 / (√3 · √2) = 0.816</code></pre>
+<p>For <code>u3</code>, who interacted with <code>i2</code> and <code>i3</code>, the score for <code>i1</code> is <code>0.816 + 0.5 = 1.316</code> before normalization. Neighborhood methods are still strong baselines: they are cheap, incremental, and explainable. Their weakness is that similarity is local; they cannot represent "people who like A and B tend to like C even though C is unlike both".</p>
+<h3 id="34-matrix-factorization">3.4 Matrix factorization</h3>
+<p>Assume <code>r_ui ≈ x_u · y_i</code> with <code>x_u, y_i ∈ R^d</code>, <code>d ≪ min(|U|, |I|)</code>. With biases:</p>
+<pre><code>r̂_ui = μ + b_u + b_i + x_uᵀ y_i</code></pre>
+<p>The objective is regularized squared error over observed entries:</p>
+<pre><code>L = Σ_{(u,i) ∈ O} (r_ui − r̂_ui)² + λ(‖x_u‖² + ‖y_i‖² + b_u² + b_i²)</code></pre>
+<p>SGD updates, with error <code>e_ui = r_ui − r̂_ui</code>:</p>
+<pre><code>x_u ← x_u + η (e_ui y_i − λ x_u)
+y_i ← y_i + η (e_ui x_u − λ y_i)
+b_u ← b_u + η (e_ui − λ b_u)
+b_i ← b_i + η (e_ui − λ b_i)</code></pre>
+<p><strong>Why ALS.</strong> Alternating least squares fixes <code>Y</code> and solves for each <code>x_u</code> in closed form:</p>
+<pre><code>x_u = (Σ_{i ∈ I_u} y_i y_iᵀ + λI)⁻¹ Σ_{i ∈ I_u} r_ui y_i</code></pre>
+<p>Each step is a ridge regression, parallelizable across users. The biconvex objective decreases at every step and converges to a local optimum.</p>
+<p><strong>Implicit feedback.</strong> With <code>p_ui = 1[r_ui &gt; 0]</code> and confidence <code>c_ui = 1 + α r_ui</code>, minimize:</p>
+<pre><code>L = Σ_{u,i} c_ui (p_ui − x_uᵀ y_i)² + λ(Σ_u ‖x_u‖² + Σ_i ‖y_i‖²)</code></pre>
+<p>The solution for <code>x_u</code> uses <code>C^u = diag(c_ui)</code>:</p>
+<pre><code>x_u = (Yᵀ C^u Y + λI)⁻¹ Yᵀ C^u p_u</code></pre>
+<p>The Gram-matrix trick makes it tractable: <code>C^u = I + C^u − I</code>, and <code>C^u − I</code> is nonzero only for observed items, so:</p>
+<pre><code>Yᵀ C^u Y = YᵀY + Yᵀ (C^u − I) Y</code></pre>
+<p><code>YᵀY</code> is shared across all users and precomputed once per iteration. This is why implicit ALS was the workhorse of large-scale recommendation before deep retrieval.</p>
+<h3 id="35-ranking-losses">3.5 Ranking losses</h3>
+<p>Squared error optimizes rating prediction. Feeds optimize order. Three families:</p>
+<p><strong>Pointwise.</strong> Treat each <code>(user, item)</code> as a classification or regression example. Logistic loss:</p>
+<pre><code>L = −Σ [ y log σ(s) + (1 − y) log(1 − σ(s)) ]</code></pre>
+<p>Easy, but it treats unobserved items as negatives, which they are not.</p>
+<p><strong>Pairwise (BPR).</strong> For user <code>u</code>, a positive <code>i</code> and a negative <code>j</code>:</p>
+<pre><code>L = −Σ ln σ(ŝ_uij) + λ‖Θ‖²,   ŝ_uij = s(u,i) − s(u,j)
+∂L/∂θ = −(1 − σ(ŝ_uij)) · ∂ŝ_uij/∂θ</code></pre>
+<p>BPR says: rank observed items above unobserved ones. It is the Bayesian posterior under a preference likelihood, and it is the cleanest bridge from ratings to ranking.</p>
+<p><strong>Worked step.</strong> <code>x·i = 0.8</code>, <code>x·j = 0.3</code>, so <code>ŝ = 0.5</code>, <code>σ(0.5) = 0.622</code>, loss <code>= 0.475</code>. The gradient scale is <code>1 − 0.622 = 0.378</code>: confident pairs move less. That is the useful property of logistic losses.</p>
+<p><strong>Listwise / softmax.</strong> With one positive and many negatives:</p>
+<pre><code>L = −ln exp(s_i) / Σ_j exp(s_j)</code></pre>
+<p>Full softmax is expensive over a million items. Sampled softmax replaces the denominator with the positive plus <code>K</code> sampled negatives. The sample distribution matters: if negatives are sampled by popularity, correct with the log-Q correction:</p>
+<pre><code>s'_j = s_j − ln q_j</code></pre>
+<p>where <code>q_j</code> is the probability that <code>j</code> was sampled. Without it, the model learns popularity.</p>
+<p><strong>LambdaRank / LambdaNDCG.</strong> Pairwise gradients weighted by the change in NDCG from swapping the pair:</p>
+<pre><code>λ_ij = −σ/(1 + exp(σ(ŝ_ij))) · |ΔNDCG_ij|</code></pre>
+<p>The metric is not differentiable; the weighting is the heuristic that makes the gradient point toward the metric. It works, and it is worth knowing that the justification is empirical.</p>
+<h3 id="36-two-tower-retrieval-and-the-funnel">3.6 Two-tower retrieval and the funnel</h3>
+<p>At scale, scoring every item is impossible. The two-stage design:</p>
+<pre><code>millions of items -&gt; two-tower retrieval (100s-1000s) -&gt; ranker (10s) -&gt; re-ranker -&gt; slate</code></pre>
+<p>Two-tower: a user encoder <code>f(u)</code> and an item encoder <code>g(i)</code>, trained with:</p>
+<pre><code>p(i | u) = exp(f(u)·g(i)) / Σ_j exp(f(u)·g(j))</code></pre>
+<p>At serving time, <code>g(i)</code> is precomputed for every item and stored in an approximate nearest-neighbor index (HNSW, IVF-PQ). The dot product becomes a maximum inner product search. Recall@k of the index against exact search is a first-class metric: a perfect ranker cannot recover an item the retriever missed.</p>
+<p>The YouTube 2016 paper is the canonical description: candidate generation as extreme multiclass classification, ranking as a weighted logistic model, watch time as the objective. Its lesson is architectural: different stages optimize different things and are evaluated differently.</p>
+<h3 id="37-sequences-transformers-and-llms">3.7 Sequences, transformers, and LLMs</h3>
+<p>A session is a sequence. SASRec applies self-attention to the item sequence, predicting the next item; BERT4Rec masks items and predicts them; HSTU and generative recommenders treat the interaction stream as tokens. The empirical question is whether the extra capacity buys anything over a tuned MF or item-item baseline on your data. Often it does at large scale and does not on a small academic dataset.</p>
+<p>LLMs enter in three ways:</p>
+<ol><li><strong>As encoders.</strong> Semantic embeddings of items and queries, used in retrieval.</li><li><strong>As rankers.</strong> A prompt with user history and candidate items, ranked zero-shot or fine-tuned.</li><li><strong>As generators.</strong> Produce a recommendation, an explanation, or a whole slate.</li></ol>
+<p>What they do not change: the need for evaluation, the position bias in the logs, the cold-start problem for new items, and the cost of serving. What they do change: the cold-start problem for <em>language-shaped</em> preferences ("I want something like X but sadder"), and the possibility of explaining a recommendation in the user's own terms.</p>
+<h3 id="38-cold-start-popularity-and-the-evaluation-trap">3.8 Cold start, popularity, and the evaluation trap</h3>
+<ul><li><strong>Cold start.</strong> New user: ask, use content, or explore. New item: content features, contextual bandits, or a guaranteed slot.</li><li><strong>Popularity bias.</strong> The rich get richer. Mitigate in the data (propensity), the model (regularization, calibration), or the output (diversity, calibration constraints).</li><li><strong>The sampled-metric trap.</strong> Evaluating with 100 sampled negatives makes every model look good and can reverse the ranking of models. Krichene and Rendle show it. Use full ranking when you can, or report the sampling protocol and never compare across protocols.</li><li><strong>The temporal split.</strong> Random splits leak the future. Train on the past, test on the next period.</li></ul>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Definition (recommender).</strong> A function <code>s: U × I × C → R</code> plus a policy that selects the top <code>k</code>. Learning picks <code>s</code> from a hypothesis class <code>H</code> to minimize expected loss over the distribution of interactions induced by the policy.</p>
+<p><strong>Proposition 1 (SVD is optimal reconstruction, not optimal ranking).</strong> Among rank-<code>k</code> matrices, <code>A_k = U_k Σ_k V_kᵀ</code> minimizes <code>‖A − B‖_F</code> (Eckart–Young). But the top-<code>k</code> entries of <code>A_k</code> need not maximize ranking metrics such as NDCG on the observed entries. Reconstruction error and ranking loss are different objectives. ∎</p>
+<p><strong>Proposition 2 (BPR = pairwise logistic).</strong> With preference likelihood <code>P(i &gt;_u j) = σ(ŝ_uij)</code> and a Gaussian prior on parameters, the MAP estimate minimizes the BPR objective. <em>Proof sketch:</em> take <code>−log</code> of the posterior; the likelihood term is the log-sigmoid sum, the prior term is <code>λ‖Θ‖²</code>. ∎</p>
+<p><strong>Proposition 3 (sampled softmax bias).</strong> If negatives are drawn from <code>q</code> instead of the uniform/full distribution, the full-softmax logit can be recovered (up to a constant) by subtracting <code>ln q_j</code>. Without the correction, the learned score includes <code>ln q_j</code>, i.e., popularity. ∎</p>
+<p><strong>Complexity.</strong> Item-item scoring is <code>O(|I| · k)</code> for <code>k</code> neighbors per item; MF inference is <code>O(|I| d)</code> per user; two-tower retrieval is <code>O(log |I|)</code> with HNSW in expectation, at the cost of approximate recall.</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-31-the-netflix-prize-20062009">Case 3.1 · The Netflix Prize (2006–2009)</h3>
+<p><strong>What it is.</strong> A $1M open competition to improve Netflix's rating prediction by 10% in RMSE.</p>
+<p><strong>Public record.</strong> About 100 million ratings, 480,000 users, 17,770 movies. The winning team, BellKor's Pragmatic Chaos, reached the threshold with a large ensemble of models. Netflix later said that the winning complexity did not translate into a product gain, and the second competition was cancelled over privacy concerns. The Prize dataset was subject to the Narayanan–Shmatikov re-identification attack.</p>
+<p><strong>Mechanism.</strong> Bias models + latent factor models + neighborhood models + gradient-boosted combinations.</p>
+<p><strong>Design lesson.</strong> The metric defined the competition, and the metric was not the product. A 10% RMSE gain can be invisible in the experience of choosing a movie. It also created a privacy externality that the participants did not internalize.</p>
+<p><strong>What we do not know.</strong> How much of the ensemble was ever deployed; the exact product value. Netflix's public statements are the source.</p>
+<h3 id="case-32-youtubes-two-stage-recommender-2016">Case 3.2 · YouTube's two-stage recommender (2016)</h3>
+<p><strong>What it is.</strong> The paper most people mean when they say "industrial recommender".</p>
+<p><strong>Public record.</strong> Covington, Adams, Sargin describe candidate generation (a deep model over watch history and search tokens) and ranking (a weighted logistic model over richer features), with watch time as the objective and a careful treatment of position bias in training.</p>
+<p><strong>Mechanism.</strong> Funnel; embedding features; sampled softmax in candidate generation; weighted logistic loss in ranking; serving constraints.</p>
+<p><strong>Design lesson.</strong> The architecture, not the model, is the contribution: separate the recall problem from the precision problem, and choose an objective that reflects the product's theory of value.</p>
+<p><strong>What we do not know.</strong> The current system; the exact features; how watch time is combined with satisfaction today. The paper is a 2016 snapshot.</p>
+<h3 id="case-33-spotifys-playlist-embeddings">Case 3.3 · Spotify's playlist embeddings</h3>
+<p><strong>What it is.</strong> Music recommendation from listening and playlist co-occurrence.</p>
+<p><strong>Public record.</strong> Spotify's engineering blog describes embedding tracks with word2vec-style objectives over playlists, and later deep models for podcasts. Discover Weekly is a playlist product built on this class of method.</p>
+<p><strong>Mechanism.</strong> Items as words, playlists as sentences, co-occurrence as context; then ANN retrieval and ranking.</p>
+<p><strong>Design lesson.</strong> The product form (a weekly playlist) is part of the algorithm: it creates a bounded, reviewable, shareable artifact. A recommendation delivered as a list you can save is different from a stream you cannot inspect.</p>
+<p><strong>What we do not know.</strong> The current model; how much editorial curation remains.</p>
+<h3 id="case-34-amazon-item-to-item-2003">Case 3.4 · Amazon item-to-item (2003)</h3>
+<p><strong>What it is.</strong> The scalable "customers who bought X also bought Y" system.</p>
+<p><strong>Public record.</strong> Linden, Smith, and York described precomputing item-item similarities from co-purchase data and serving them in real time, which scaled better than user-user neighborhoods.</p>
+<p><strong>Mechanism.</strong> Item-based neighborhood; offline similarity; online lookup.</p>
+<p><strong>Design lesson.</strong> The offline/online split is the architecture that made personalization affordable. The algorithm was simple; the systems decision was the innovation.</p>
+<p><strong>What we do not know.</strong> How much of today's surface is organic vs sponsored.</p>
+<h2 id="studio-3-rule-chain-scoring-notebook">Studio 3 · Rule chain + scoring notebook</h2>
+<p><strong>Brief.</strong> Build a small recommender over the course's 20-item sample catalog (in <code>site/course/data/sample-catalog.json</code> once the site is built), with two scorers, and defend one recommendation.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>One content-based scorer (TF-IDF or embedding cosine).</li><li>One collaborative scorer (item-item or MF trained on the provided interaction log).</li><li>A combined ranker with one weight you can change.</li><li>Precision@5 and NDCG@5 on a temporal split, with a popularity baseline.</li><li>A one-paragraph explanation of one recommendation, in the user's terms, that cites the signals.</li></ul>
+<p><strong>Deliverables.</strong></p>
+<ol><li>Notebook or script, runnable end to end.</li><li>Results table: baseline, content, collaborative, hybrid.</li><li>The explanation, plus one case where the explanation would be wrong.</li></ol>
+<p><strong>Critique criteria.</strong> Correct split; baseline present; metric computed by hand-checkable code; explanation faithful to the model.</p>
+<h2 id="problem-set-3">Problem set 3</h2>
+<p><strong>P3.1 (Item-item, compute).</strong> For the matrix in §3.3, compute <code>sim(1,2)</code>, <code>sim(1,3)</code>, <code>sim(2,3)</code> with cosine, then score <code>i1</code> for a user who liked <code>i2</code> and <code>i3</code>.</p>
+<p><strong>P3.2 (MF, compute).</strong> One observed rating <code>r = 5</code>, prediction <code>x·y + b_u + b_i = 3.5</code>, <code>η = 0.05</code>, <code>λ = 0.1</code>, <code>x = [0.5, 1]</code>, <code>y = [1, 0.5]</code>. Do one SGD step for <code>x</code>, <code>y</code>, <code>b_u</code>, <code>b_i</code>.</p>
+<p><strong>P3.3 (ALS, derive).</strong> Starting from the implicit-feedback objective, derive <code>x_u = (YᵀC^uY + λI)⁻¹YᵀC^up_u</code>. Then show the Gram trick.</p>
+<p><strong>P3.4 (BPR vs logistic).</strong> Write both losses for the same positive/negative pair. When do they give the same gradient direction? When do they differ?</p>
+<p><strong>P3.5 (Cold start, design).</strong> A new user opens the app with no history. Design three interactions that produce usable signal in under a minute, and state what each one costs the user.</p>
+<p><strong>P3.6 (Sampling bias).</strong> A two-tower model is trained with in-batch negatives on a popular-item-heavy catalog. Explain why it over-recommends popular items and give two fixes.</p>
+<p><strong>P3.7 (NDCG, compute).</strong> Relevance <code>[2, 0, 3, 1]</code> at positions 1–4. Compute NDCG@4. Compare with the ideal order.</p>
+<p><strong>P3.8 (Essay, 600 words).</strong> "Collaborative filtering has no theory of taste; it has a theory of co-occurrence." Argue for or against, using one model from this unit and one design consequence.</p>
+<p><strong>Hints.</strong> P3.2: compute <code>e = r − r̂</code> first, then update each parameter with its own gradient. P3.6: think about what a batch of popular items shares.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Koren's MF is 2009. What has actually changed since: the model, the data, the compute, or the product?</li><li>Gillespie says "algorithm" is a label people use. Does that make the technical term useless?</li><li>The Netflix Prize optimized RMSE and produced an ensemble Netflix did not ship. What should a competition optimize?</li><li>Is a sequence model a better theory of preference or a better memory?</li><li>If an LLM can explain a recommendation perfectly, does that make the recommendation better? What is the difference between explanation quality and system quality?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: which model would you trust with your own feed, and what evidence would change your mind?</p>
+<h2 id="assessment-rubric-studio-3">Assessment rubric (Studio 3)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Correctness</td><td style="text-align:left">Runs on one split</td><td style="text-align:left">Temporal split, baseline, no leakage</td><td style="text-align:left">Reproducible; hand-checked metric</td></tr><tr><td style="text-align:left">Modeling</td><td style="text-align:left">One scorer</td><td style="text-align:left">Two, combined</td><td style="text-align:left">Each choice justified by a failure it fixes</td></tr><tr><td style="text-align:left">Interpretation</td><td style="text-align:left">Describes the output</td><td style="text-align:left">Explains a recommendation</td><td style="text-align:left">Names when the explanation would be false</td></tr><tr><td style="text-align:left">Comparison</td><td style="text-align:left">No baseline</td><td style="text-align:left">Popularity baseline</td><td style="text-align:left">Discusses the sampled-metric and popularity traps</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Notebook entropy</td><td style="text-align:left">Readable</td><td style="text-align:left">Another student can rerun it</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Hu, Koren, Volinsky, "Collaborative Filtering for Implicit Feedback Datasets" (ICDM 2008).</li><li>Liang et al., "Variational Autoencoders for Collaborative Filtering" (WWW 2018).</li><li>Steck, "Embarrassingly Shallow Autoencoders for Sparse Data" (WWW 2019).</li><li>He et al., "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation" (SIGIR 2020).</li><li>Yi et al., "Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations" (RecSys 2019).</li><li>Zhai et al., "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations" (ICML 2024), for the frontier.</li><li>Zhao et al., "RecBole: Towards a Unified, Comprehensive and Efficient Framework for Recommendation Algorithms" (CIKM 2021), for reproducible baselines.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Utility matrix · content-based filtering · collaborative filtering · hybrid · item-item similarity · matrix factorization · latent factor · bias term · ALS · implicit feedback · confidence weighting · BPR · pairwise loss · listwise loss · sampled softmax · log-Q correction · LambdaRank · NDCG · two-tower model · candidate generation · approximate nearest neighbor · HNSW · in-batch negatives · funnel · cold start · popularity bias · sampled-metric trap · temporal split</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2 · Signals and Feedback · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#21-from-behavior-to-signal" class="toc-sub">2.1 From behavior to signal</a><a href="#22-signal-taxonomy" class="toc-sub">2.2 Signal taxonomy</a><a href="#23-click-models" class="toc-sub">2.3 Click models</a><a href="#24-correcting-position-bias-with-inverse-propensity-scoring" class="toc-sub">2.4 Correcting position bias with inverse propensity scoring</a><a href="#25-dwell-completion-and-the-meaning-of-a-signal" class="toc-sub">2.5 Dwell, completion, and the meaning of a signal</a><a href="#26-feedback-loops" class="toc-sub">2.6 Feedback loops</a><a href="#27-privacy-and-consent" class="toc-sub">2.7 Privacy and consent</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-21-spotify-streams-skips-saves-playlists" class="toc-sub">Case 2.1 · Spotify: streams, skips, saves, playlists</a><a href="#case-22-tiktok-the-completion-loop" class="toc-sub">Case 2.2 · TikTok: the completion loop</a><a href="#case-23-netflix-from-stars-to-thumbs" class="toc-sub">Case 2.3 · Netflix: from stars to thumbs</a><a href="#case-24-amazon-purchases-are-not-preferences" class="toc-sub">Case 2.4 · Amazon: purchases are not preferences</a><a href="#studio-2-signal-inventory-and-event-schema" class="">Studio 2 · Signal inventory and event schema</a><a href="#problem-set-2" class="">Problem set 2</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-2" class="">Assessment rubric (Studio 2)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/02-signals-and-feedback.md">
+        <h1 id="unit-2-signals-and-feedback">Unit 2 · Signals and Feedback</h1>
+<blockquote><p>Every recommendation is a claim about a person, built from traces that the interface made easy to leave behind.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">3–4</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Signal inventory + event schema</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Unit 1; <code>foundations.md</code> §2, §7, §9</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 2, Problem Set 1 (second half)</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>A recommender learns from behavior, and behavior is a shadow. A click is not a preference. A long dwell is not satisfaction. A skip is not dislike. Each signal is produced by a person interacting with an interface, and the interface decides which signals are cheap to give and which are expensive.</p>
+<p>This unit builds three things. First, a <strong>signal vocabulary</strong> precise enough to write an event schema. Second, the <strong>click-model mathematics</strong> that separates relevance from position. Third, a <strong>privacy and consent</strong> stance that treats inferred attributes as data with consequences, not as free features.</p>
+<p>The applied thread is the same in every personal system: Spotify, TikTok, Netflix, YouTube, Amazon. All of them learn from traces. They differ in which traces the interface makes easy, and what they do with the inference.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Write an event schema with the fields needed to learn without leaking the label.</li><li>Distinguish explicit, implicit, contextual, social, content, and inferred signals, with examples from a real app.</li><li>Derive the position-based and cascade click models, and estimate their parameters from logged data.</li><li>Apply inverse propensity scoring to click data, and state its variance and support assumptions.</li><li>Identify three feedback-loop mechanisms in a deployed feed.</li><li>Run a privacy threat model on a feature set: what can be inferred, by whom, and what consent would be required.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>Which signals would a person endorse if they saw exactly how they were used?</li><li>When does a behavior measure the person, and when does it measure the interface?</li><li>Can a system learn relevance from clicks without randomizing anything?</li><li>What is the difference between a useful inference and a creepy one?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R2-1] Lucy Suchman, <em>Human–Machine Reconfigurations</em>, ch. 3. Plans and situated action: behavior is an artifact of the situation.</li><li>[R2-2] Kate Crawford, <em>Atlas of AI</em>, ch. 3 ("Data"). Data is not a natural resource; it is made.</li><li>[R2-3] Ben Shneiderman, "Human-Centered AI: Reliable, Safe and Trustworthy" (2020) or <em>Human-Centered AI</em> (2022), ch. 1–2.</li></ul>
+<p>Technical:</p>
+<ul><li>[R2-4] Thorsten Joachims et al., "Accurately Interpreting Clickthrough Data as Implicit Feedback" (SIGIR 2005).</li><li>[R2-5] Nick Craswell et al., "An Experimental Comparison of Click Position-Bias Models" (WSDM 2008).</li><li>[R2-6] Olivier Chapelle and Ya Zhang, "A Dynamic Bayesian Network Click Model for Web Search Ranking" (WWW 2009).</li></ul>
+<p>Design, ethics, privacy:</p>
+<ul><li>[R2-7] Helen Nissenbaum, <em>Privacy in Context</em> (2009), ch. 1–2. Contextual integrity.</li><li>[R2-8] Solon Barocas and Andrew Selbst, "Big Data's Disparate Impact" (<em>California Law Review</em>, 2016). Sections 1–2.</li><li>[R2-9] Arvind Narayanan and Vitaly Shmatikov, "Robust De-anonymization of Large Sparse Datasets" (IEEE S&amp;P 2008). The Netflix Prize attack.</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="21-from-behavior-to-signal">2.1 From behavior to signal</h3>
+<p>An event schema is a design decision. The minimum useful schema:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Field</th><th style="text-align:left">Type</th><th style="text-align:left">Why</th></tr></thead><tbody><tr><td style="text-align:left"><code>event_id</code></td><td style="text-align:left">string</td><td style="text-align:left">Dedupe retries</td></tr><tr><td style="text-align:left"><code>user_id</code></td><td style="text-align:left">hashed id</td><td style="text-align:left">Join without storing identity</td></tr><tr><td style="text-align:left"><code>item_id</code></td><td style="text-align:left">string</td><td style="text-align:left">The content</td></tr><tr><td style="text-align:left"><code>surface</code></td><td style="text-align:left">enum</td><td style="text-align:left">Feed, story, search, notification</td></tr><tr><td style="text-align:left"><code>slot</code></td><td style="text-align:left">int</td><td style="text-align:left">Position at render</td></tr><tr><td style="text-align:left"><code>rank_score</code></td><td style="text-align:left">float</td><td style="text-align:left">What the model believed</td></tr><tr><td style="text-align:left"><code>timestamp</code></td><td style="text-align:left">ms</td><td style="text-align:left">Sessionize</td></tr><tr><td style="text-align:left"><code>action</code></td><td style="text-align:left">enum</td><td style="text-align:left">Impression, click, dwell, save, skip, hide, report</td></tr><tr><td style="text-align:left"><code>dwell_ms</code></td><td style="text-align:left">int</td><td style="text-align:left">Only for dwell events</td></tr><tr><td style="text-align:left"><code>session_id</code></td><td style="text-align:left">string</td><td style="text-align:left">Sequence models</td></tr></tbody></table></div>
+<p>Two rules:</p>
+<ul><li><strong>Log the decision, not only the outcome.</strong> Without the score and slot, you cannot correct for position later.</li><li><strong>Log the absence.</strong> An item that was filtered out is a decision too. Store the reason, without storing the removed content forever.</li></ul>
+<h3 id="22-signal-taxonomy">2.2 Signal taxonomy</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Kind</th><th style="text-align:left">Examples</th><th style="text-align:left">Strength</th><th style="text-align:left">Failure mode</th></tr></thead><tbody><tr><td style="text-align:left">Explicit</td><td style="text-align:left">Rating, like, save, follow, report</td><td style="text-align:left">Intentional</td><td style="text-align:left">Rare, socially shaped, extreme</td></tr><tr><td style="text-align:left">Implicit</td><td style="text-align:left">Click, dwell, completion, skip, purchase</td><td style="text-align:left">Abundant</td><td style="text-align:left">Noisy, UI-shaped</td></tr><tr><td style="text-align:left">Contextual</td><td style="text-align:left">Time, device, session, locale</td><td style="text-align:left">Situational</td><td style="text-align:left">Proxy for protected attributes</td></tr><tr><td style="text-align:left">Social</td><td style="text-align:left">Follows, shares, co-likes</td><td style="text-align:left">Rich</td><td style="text-align:left">Popularity feedback</td></tr><tr><td style="text-align:left">Content</td><td style="text-align:left">Text, image, audio, embedding</td><td style="text-align:left">Cold-start</td><td style="text-align:left">Semantic but not personal</td></tr><tr><td style="text-align:left">Inferred</td><td style="text-align:left">Predicted age, mood, income, health</td><td style="text-align:left">Powerful</td><td style="text-align:left">Unaccountable, often wrong</td></tr></tbody></table></div>
+<p>The last row is the dangerous one. Inference is not observation. A model that predicts a sensitive attribute from behavior can reproduce discrimination without ever storing the attribute. Barocas and Selbst's point: intentional blindness is not fairness.</p>
+<h3 id="23-click-models">2.3 Click models</h3>
+<p>Let <code>e_p</code> be examination at position <code>p</code>, <code>r_i</code> the relevance of item <code>i</code>, and <code>c</code> a click indicator.</p>
+<p><strong>Position-based model (PBM).</strong></p>
+<pre><code>P(c = 1 | i, p) = e_p · r_i</code></pre>
+<p><strong>Cascade model.</strong> The person examines items in order and stops after a click:</p>
+<pre><code>P(examine p) = Π_{q &lt; p} (1 − c_q · r_{i_q})
+P(c_p = 1) = e_p · r_{i_p} · P(examine p)</code></pre>
+<p><strong>Dynamic Bayesian network (DBN).</strong> Examination depends on the previous examination and click, with parameters estimated by expectation–maximization. Chapelle and Zhang's result: the cascade family fits web search click logs better than PBM in their data. Your interface may differ; test.</p>
+<p>Why the models matter: each one encodes an assumption about what a person does after a click. A feed with infinite scroll and no page breaks behaves more like a cascade than a search results page. State the assumption, then fit.</p>
+<h3 id="24-correcting-position-bias-with-inverse-propensity-scoring">2.4 Correcting position bias with inverse propensity scoring</h3>
+<p>If the logging policy shows item <code>i</code> at position <code>p</code> with probability <code>π_p</code>, then:</p>
+<pre><code>IPS estimate of relevance:  r̂_i = (1/n) Σ_t  c_t(i) / π_{p_t(i)}</code></pre>
+<p>Unbiasedness: <code>E[c / π_p] = (π_p r_i) / π_p = r_i</code> when <code>π_p &gt; 0</code> for every position where the item can appear.</p>
+<p><strong>Worked example.</strong> Four slots with propensities <code>[0.4, 0.3, 0.2, 0.1]</code>. An item shown at slot 3 receives a click. Its IPS contribution is <code>1 / 0.2 = 5</code>. Across 100 impressions at slot 3 with 20 clicks: <code>(20/100) / 0.2 = 1.0</code>, which is the estimate of relevance. The single-click estimate <code>5</code> is unbiased but useless alone; variance is the price.</p>
+<p>Variance control:</p>
+<ul><li><strong>Clipping</strong> propensities at a floor: biased, lower variance.</li><li><strong>Self-normalized IPS (SNIPS):</strong> divide by the mean of <code>1/π</code>.</li><li><strong>Doubly robust:</strong> combine a model with the IPS correction (Unit 5).</li></ul>
+<p>Support matters: if the new policy shows an item where the logging policy never did, no reweighting can estimate it. Randomize somewhere, or accept the assumption.</p>
+<h3 id="25-dwell-completion-and-the-meaning-of-a-signal">2.5 Dwell, completion, and the meaning of a signal</h3>
+<p>Dwell time is a proxy for attention, not for satisfaction. Long dwell can mean reading, or leaving the phone on the table. Short dwell can mean a decisive skip or a fast read.</p>
+<p>Better practice is to combine:</p>
+<ul><li><strong>Directional pairs:</strong> save vs hide, follow vs report, completion vs early exit.</li><li><strong>Context:</strong> dwell relative to the item's length.</li><li><strong>Surveys:</strong> a sampled "was this useful?" probe, calibrated against behavior.</li><li><strong>Counterfactual checks:</strong> does changing the ranking change the judgment?</li></ul>
+<p>The <strong>clickbait gap</strong> is the gap between click-through and post-click satisfaction. A system optimizing clicks alone will cross it in the wrong direction.</p>
+<h3 id="26-feedback-loops">2.6 Feedback loops</h3>
+<p>Three mechanisms:</p>
+<ol><li><strong>Exposure bias.</strong> The model learns from what was shown. Items never shown have no data, so they stay unshown. Fix: exploration (Unit 6).</li><li><strong>Popularity feedback.</strong> Clicks make items rank higher, which makes them get more clicks. Fix: evaluation with propensity correction, or deliberate diversity.</li><li><strong>User adaptation.</strong> People change what they do in response to the feed. The distribution moves because the system acts. Fix: long-term holdouts and repeated measurement.</li></ol>
+<p>A model is not a mirror of the world. It is a participant.</p>
+<h3 id="27-privacy-and-consent">2.7 Privacy and consent</h3>
+<p><strong>Contextual integrity</strong> (Nissenbaum): a flow of information is private when it matches the norms of the context. "My friend saw my like" may violate a norm even if I posted publicly in another context.</p>
+<p><strong>Re-identification.</strong> The Netflix Prize dataset was released as anonymous ratings with scrambled ids. Narayanan and Shmatikov matched it against public IMDb ratings and identified users. Removing names is not anonymization.</p>
+<p><strong>Differential privacy.</strong> A randomized mechanism <code>M</code> is <code>(ε, δ)</code>-DP if for neighboring datasets <code>D, D'</code> and all outputs <code>S</code>:</p>
+<pre><code>P[M(D) ∈ S] ≤ e^ε P[M(D') ∈ S] + δ</code></pre>
+<p>The Laplace mechanism adds <code>Lap(Δ/ε)</code> noise for sensitivity <code>Δ</code>. DP-SGD clips per-example gradients and adds Gaussian noise. For recommendations, DP protects the interaction matrix during training, at a measurable cost in utility. That cost is a budget decision, not a binary.</p>
+<p><strong>Consent.</strong> A checkbox is not consent if the alternative is no service. The meaningful questions: what is collected, what is inferred, how long it is kept, who can see it, and can it be deleted.</p>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Definition (propensity).</strong> <code>π(a | x) = P(logging policy takes action a in context x)</code>. With <code>π(a | x) &gt; 0</code> wherever the evaluation policy acts, IPS is unbiased for the evaluation policy's value. <em>Proof:</em> <code>E_{a ~ π}[ (π_e(a|x)/π(a|x)) r(x,a) ] = Σ_a π(a|x) · (π_e(a|x)/π(a|x)) · r(x,a) = Σ_a π_e(a|x) r(x,a) = V(π_e)</code>. ∎</p>
+<p><strong>Variance.</strong> <code>Var(IPS) = (1/n) Var(π_e r / π)</code>. It explodes as <code>π → 0</code>. The effective sample size is roughly <code>(Σ w)² / Σ w²</code> with <code>w = π_e / π</code>.</p>
+<p><strong>Bayesian preference update.</strong> With a <code>Beta(α, β)</code> prior over "likes this category", a like updates to <code>(α+1, β)</code> and a skip to <code>(α, β+1)</code>. The posterior mean is <code>(α + likes) / (α + β + likes + skips)</code>. The prior is a regularizer and a statement about how much one action should move belief.</p>
+<p><strong>Label decomposition.</strong> An observed click is <code>c = e · r · u</code> (examined, relevant, clicked-anyway). The best you can identify from logs depends on which factors you assume.</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-21-spotify-streams-skips-saves-playlists">Case 2.1 · Spotify: streams, skips, saves, playlists</h3>
+<p><strong>What it is.</strong> Music and podcasts, with several recommender surfaces (home, radio, Discover Weekly, autoplay).</p>
+<p><strong>Public record.</strong> Spotify's engineering blog describes collaborative filtering and NLP over playlists, word2vec-style embedding of tracks, and deep models for podcast and music recommendation. Subscribers can inspect a "taste profile" from the privacy settings.</p>
+<p><strong>Signals.</strong> Streams, completion, skips (especially within the first 20 seconds), saves, playlist adds, repeats, follows, time of day.</p>
+<p><strong>Design lesson.</strong> A skip is ambiguous: the wrong song or the right song at the wrong moment. Contextual signals (time, device, activity) carry much of the meaning. The interface offers a small number of high-intent actions (save, add to playlist) that are worth more than many low-intent ones.</p>
+<p><strong>What we do not know.</strong> The current model, the weights, and how much the taste-profile view reflects the production model. Treat the blog as a description of a moment.</p>
+<h3 id="case-22-tiktok-the-completion-loop">Case 2.2 · TikTok: the completion loop</h3>
+<p><strong>What it is.</strong> Short vertical video with a For You page.</p>
+<p><strong>Public record.</strong> TikTok's own statements describe signals including likes, comments, shares, follows, watch completion, replays, skips, and device/language context. The 2022–2024 DSA transparency materials and the 2023 European Commission audits add regulator-visible claims.</p>
+<p><strong>Signals.</strong> Completion and rewatch are stronger than clicks, because the unit is short and the cost of a skip is low.</p>
+<p><strong>Design lesson.</strong> The feedback loop is tight: every swipe is a label, and the interface makes the label nearly free. The system's data advantage is the density of the loop, not a single model.</p>
+<p><strong>What we do not know.</strong> Weights, training data, the effect of the "not interested" control. The company's descriptions are corporate statements; independent audits are limited by black-box access.</p>
+<h3 id="case-23-netflix-from-stars-to-thumbs">Case 2.3 · Netflix: from stars to thumbs</h3>
+<p><strong>What it is.</strong> Video recommendation across rows and a top-10 list.</p>
+<p><strong>Public record.</strong> Netflix ran the Netflix Prize (2006–2009) for rating prediction, then concluded that the prize-winning accuracy gains did not translate into business value for their setting. In 2017 they replaced five-star ratings with thumbs up/down and later added "double thumbs". Their engineering blog describes two-stage ranking and contextual bandits for artwork selection.</p>
+<p><strong>Signals.</strong> Views, completion, thumbs, title-level browsing, time of day, device.</p>
+<p><strong>Design lesson.</strong> The rating interface is a model of the person's intent. Stars invited a <em>judgment of the film</em>; thumbs invite a <em>judgment of the fit for me</em>. The change in interface changed the meaning of the label. That is a signal-design decision, not a model improvement.</p>
+<p><strong>What we do not know.</strong> The current weights and the causal effect of the thumbs change. Netflix's public statements are the source, and they are interested parties.</p>
+<h3 id="case-24-amazon-purchases-are-not-preferences">Case 2.4 · Amazon: purchases are not preferences</h3>
+<p><strong>What it is.</strong> Product recommendations driven by purchase and browse data.</p>
+<p><strong>Public record.</strong> Amazon's 2003 item-to-item collaborative filtering paper (Linden, Smith, York) described the core: "customers who bought X also bought Y", precomputed for scale. The company now uses much richer models and ads.</p>
+<p><strong>Signals.</strong> Purchases, page views, searches, carts, returns.</p>
+<p><strong>Design lesson.</strong> A purchase is a high-intent signal but a poor satisfaction label: returns, regrets, and gifts all break it. The best signal for "show me something I might like" is often the <em>browse</em> sequence, not the purchase.</p>
+<p><strong>What we do not know.</strong> How much of the ranking is organic vs sponsored. On ad-funded surfaces, the incentive is to make the two indistinguishable.</p>
+<h2 id="studio-2-signal-inventory-and-event-schema">Studio 2 · Signal inventory and event schema</h2>
+<p><strong>Brief.</strong> For one app, produce a signal inventory and a minimal event schema that would let you estimate relevance without position bias.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>At least 12 signals across the six kinds.</li><li>For each: what it measures, what a person would think it means, how it could be wrong.</li><li>An event schema with 8–10 fields, a rationale for each, and one event that is deliberately <em>not</em> logged (with a privacy reason).</li><li>One paragraph on how you would estimate position propensities.</li></ul>
+<p><strong>Deliverables.</strong></p>
+<ol><li>Signal table with a "legibility" column (is this signal visible to the user?).</li><li>Event schema as a table or a short JSON schema.</li><li>One-page memo: the signal you would not collect, and why.</li></ol>
+<p><strong>Critique criteria.</strong> Precision of the schema; honest ambiguity; privacy reasoning; the not-collected signal is argued, not performed.</p>
+<h2 id="problem-set-2">Problem set 2</h2>
+<p><strong>P2.1 (IPS, compute).</strong> Slot propensities <code>[0.5, 0.25, 0.15, 0.1]</code> over 200 impressions. Slot 2 gets 30 clicks, slot 4 gets 5. Compute the IPS relevance estimate for each slot. Compare with the naive click rate. Which is biased, and in which direction?</p>
+<p><strong>P2.2 (Variance).</strong> For the same data, compute the effective sample size of the IPS estimator using <code>(Σ w)² / Σ w²</code> with weights <code>1/π</code>. What does it say about relying on slot 4?</p>
+<p><strong>P2.3 (Click model).</strong> Under the cascade model with <code>r = [0.5, 0.5, 0.5]</code> and all <code>e_p = 1</code>, compute the click probability at each of the three positions. Explain the shape.</p>
+<p><strong>P2.4 (Schema design).</strong> Add the minimum fields to this event to support both position-bias correction and a session-based sequence model: <code>{user, item, clicked, ts}</code>. Justify each added field.</p>
+<p><strong>P2.5 (Privacy threat model).</strong> A dating app logs precise location, swipe times, and message lengths. List three inferences an attacker could make, the harm of each, and one mitigation per inference. Distinguish re-identification from attribute inference.</p>
+<p><strong>P2.6 (Bayesian update).</strong> A <code>Beta(2, 8)</code> prior over "likes long reads". The user saves two long reads and skips one. Give the posterior mean before and after. How much should one skip move the belief?</p>
+<p><strong>Hints.</strong> P2.1: <code>(clicks / impressions) / π_p</code>. P2.3: first item is always examined; later items are examined only if nothing was clicked.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Suchman says action is situated, not planned. What does that imply for an event log that records only the plan?</li><li>Crawford calls data "captured". Which of your signals is captured and which is made?</li><li>Is dwell time a measure of attention or of the phone's position in the room?</li><li>If a model can predict a protected attribute from behavior, is it discrimination to use it? What if the model never sees the attribute?</li><li>What would a consent dialog have to say to be honest? Write the first sentence.</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: what did you choose <em>not</em> to collect, and what could you learn if you were wrong?</p>
+<h2 id="assessment-rubric-studio-2">Assessment rubric (Studio 2)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Signal inventory</td><td style="text-align:left">Obvious signals only</td><td style="text-align:left">Six kinds, with examples</td><td style="text-align:left">Describes what each signal would mean to a person</td></tr><tr><td style="text-align:left">Schema</td><td style="text-align:left">Missing fields</td><td style="text-align:left">Complete enough to learn</td><td style="text-align:left">Every field has a use and a privacy stance</td></tr><tr><td style="text-align:left">Bias plan</td><td style="text-align:left">"Just use clicks"</td><td style="text-align:left">Names position bias</td><td style="text-align:left">Describes a propensity estimate and its limits</td></tr><tr><td style="text-align:left">Privacy</td><td style="text-align:left">Generic concern</td><td style="text-align:left">Names inferences and harms</td><td style="text-align:left">Distinguishes re-identification, inference, and consent</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Hard to follow</td><td style="text-align:left">Clear</td><td style="text-align:left">Another team could implement it</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Kate Crawford and danah boyd, "Critical Questions for Big Data" (<em>Information, Communication &amp; Society</em>, 2012).</li><li>Arvind Narayanan, Yonatan Zunger, and others, <em>Bit by Bit</em> (2018), ch. on privacy, free online.</li><li>Thorsten Joachims, Adith Swaminathan, Tobias Schnabel, "Unbiased Learning-to-Rank with Biased Feedback" (WSDM 2017).</li><li>Cynthia Dwork and Aaron Roth, "The Algorithmic Foundations of Differential Privacy" (2014), ch. 2–3 for the formal core.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Event schema · impression · implicit feedback · explicit feedback · inferred attribute · position bias · examination probability · position-based model · cascade model · dynamic Bayesian network · propensity · inverse propensity scoring · self-normalized IPS · effective sample size · clickbait gap · exposure bias · popularity feedback · contextual integrity · re-identification · differential privacy · DP-SGD · k-anonymity</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

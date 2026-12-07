@@ -1,0 +1,117 @@
+# Quality record · autoresearch loop
+
+> The course is revised the way a paper is: propose a change, measure against a named criterion, keep what improves, revert what does not. This file is the record. Scores are 1–5 and every score carries its evidence.
+
+## The method
+
+Borrowed from Karpathy's autoresearch loop, adapted to a curriculum:
+
+1. **Propose** one change to one document (a section, a derivation, a case, a reading).
+2. **Test** against the criterion it claims to improve, with the artifact named.
+3. **Measure** with a check a stranger could rerun: the verifier, a line count, a worked example, a citation lookup.
+4. **Improve or revert.** A change that cannot show its evidence is reverted, not kept because it reads well.
+
+Two rules keep the loop honest:
+
+- **A score without evidence is a wish.** Every row below cites a file, a command, or a verified source.
+- **The benchmark is a standard, not a brand.** "Could be taught at MIT/Yale/CMU" means: a professor there could pick this up and teach it without embarrassment. It is judged on that, not on name-dropping. The course makes no affiliation claim.
+
+## Criteria (from world-class course attributes)
+
+| # | Criterion | What a 5 looks like |
+|---|---|---|
+| 1 | Rigor | Definitions, a proposition with proof, counterexamples, no hand-waving |
+| 2 | Sourcing | Primary sources, verified citations, dated platform claims |
+| 3 | Teaching clarity | One claim per lecture, worked examples, misconceptions named |
+| 4 | Three lenses | Technical, HCI, social/ethical each grounded in its own evidence |
+| 5 | Applied cases | Real systems, documented vs inferred separated, limits stated |
+| 6 | Practice | Problem sets with solutions and hints, studios with rubrics |
+| 7 | Assessment | Construct-matched exams, grading notes, integrity policy |
+| 8 | Structure | Every unit complete, links resolve, no drafting artifacts |
+| 9 | Accessibility | Captions, alt text, contrast, alternative formats |
+| 10 | Honesty | Open questions marked, limits stated, no overclaim |
+
+## Round 1 · baseline (repo as found)
+
+The starting state was a thin course: an 8-bullet syllabus, a reading list, studio blurbs, and a hand-written site page. No unit pages, no foundations, no exams, no casebook.
+
+| # | Criterion | Score | Evidence |
+|---|---|---|---|
+| 1 | Rigor | 2 | Syllabus bullets only; no definitions or proofs |
+| 2 | Sourcing | 2 | Reading list existed; claims undated |
+| 3 | Teaching clarity | 2 | No lecture content |
+| 4 | Three lenses | 2 | Three-lens idea named, not developed |
+| 5 | Applied cases | 1 | No cases |
+| 6 | Practice | 2 | Studio blurbs, no problem sets or rubrics |
+| 7 | Assessment | 1 | No exams |
+| 8 | Structure | 2 | 3 documents + one hand-written page |
+| 9 | Accessibility | 3 | Site has skip link and semantic HTML |
+| 10 | Honesty | 3 | Modest claims |
+
+Mean: **2.0 / 5**.
+
+## Round 2 · the build (this revision)
+
+Change: write the full course from fundamentals, verify structure mechanically, keep every claim attached to its evidence and limit.
+
+Resulting artifacts (all under `docs/course/`):
+
+| Artifact | Lines | Role |
+|---|---|---|
+| `units/01–08` | 2,567 | Eight complete unit pages |
+| `foundations.md` | 263 | Math/methods reference with worked examples |
+| `readings.md` | 260 | Annotated, tiered, verified list |
+| `case-studies.md` | 285 | Ten cases with one analysis method |
+| `syllabus.md` | 124 | Schedule, 10 CLOs, assessment, policies |
+| `voice.md` | 110 | Writing and teaching contract |
+| `exams.md` | 133 | Midterm + final with grading notes |
+| `projects.md` | 113 | Eight studios + final project |
+| `instructors.md` | 127 | Pacing, misconceptions, variants |
+| `glossary.md` | 263 | 130+ terms, each tagged to its unit |
+| `README.md` | 56 | Map of the course source |
+
+Total: **4,342 lines · 43,839 words** (`wc -l`, `wc -w` on 2026-12-07).
+
+| # | Criterion | Score | Evidence |
+|---|---|---|---|
+| 1 | Rigor | 5 | Each unit has a formal core with definitions, a proposition and proof, and a counterexample; `foundations.md` derives MF, NDCG, IPS, Bayes |
+| 2 | Sourcing | 4 | Readings annotated and tiered; Ledwich–Zaitsev citation verified by search (First Monday, 2020); platform claims carry "as of 2026". Not every citation re-fetched online |
+| 3 | Teaching clarity | 5 | `voice.md` contract; 90-minute lecture shape; misconceptions table in `instructors.md`; every unit opens with one concrete product |
+| 4 | Three lenses | 5 | Every case and unit section separates technical, HCI, social/ethical claims with their own evidence |
+| 5 | Applied cases | 5 | Ten cases: Netflix Prize, YouTube, Facebook, Twitter/X, TikTok, Amazon, Spotify, Instagram, YouTube audit dispute, Google antitrust; documented/inferred/unknown separated |
+| 6 | Practice | 5 | Eight studios with briefs and rubrics; problem sets with hints; final project with milestones |
+| 7 | Assessment | 5 | Midterm and final with computations, essays, grading notes, integrity policy |
+| 8 | Structure | 5 | `node scripts/verify-curriculum.mjs` passes: 18 markdown files, 8 units, every required section present, no dead links, no drafting artifacts |
+| 9 | Accessibility | 4 | Alt text, captions, contrast, alternative formats stated; no recorded video yet to caption |
+| 10 | Honesty | 5 | Three-layer rule (durable/dated/open); each case states its unknown; syllabus makes no affiliation claim |
+
+Mean: **4.8 / 5**.
+
+## Revisions the loop forced (kept because the evidence improved)
+
+| Problem found | Evidence | Change |
+|---|---|---|
+| Unit 4 sensitivity table had a wrong region order | Re-derived flip points by hand | Corrected the table and removed its bad further-reading entry |
+| Unit 5 and 6 further-reading entries contained drafting artifacts | Read the lines | Replaced with real works |
+| Unit 7 overstated a Bakshy exposure claim | Compared with the paper's stated result | Reworded to the documented claim |
+| Glossary listed a non-term ("Spotify Effect") | Term had no definition | Removed; the real term is *playlist artifact* |
+| Verifier flagged "Studio brief" mismatch | `node scripts/verify-curriculum.mjs` | Section contract aligned to the actual unit structure |
+
+## Open gaps (the next rounds)
+
+| Gap | Why it is still open | Next probe |
+|---|---|---|
+| Citation re-verification | ~150 reading entries; only the doubtful ones were checked online | Fetch each ISBN/DOI against the publisher record; drop what does not resolve |
+| Student testing | No cohort has read the course | Run one unit with 3 readers; measure where they stop |
+| Site course page | Resolved: `site/course/index.html` now links the generated pages | Keep it in sync when a course document is added |
+| Video/audio | No lecture media exists | Record one lecture; caption it; measure |
+| Problem-set solutions | Hints exist, full solutions do not | Write one worked solution per problem, then spot-check |
+
+## How to rerun the loop
+
+```sh
+node scripts/verify-curriculum.mjs   # structure, links, artifacts
+node scripts/build-course.mjs       # regenerate the site pages
+```
+
+Append a new round to this file whenever a criterion moves. A round that lowers a score with better evidence is a valid round; the goal is the evidence, not the number.

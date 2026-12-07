@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms of Attention · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#the-engineering-hci-and-ethics-of-personal-recommendation-systems" class="">The Engineering, HCI, and Ethics of Personal Recommendation Systems</a><a href="#course-description" class="">Course description</a><a href="#three-lenses-one-system" class="">Three lenses, one system</a><a href="#learning-outcomes" class="">Learning outcomes</a><a href="#schedule" class="">Schedule</a><a href="#assessment" class="">Assessment</a><a href="#weekly-rhythm" class="">Weekly rhythm</a><a href="#policies" class="">Policies</a><a href="#scope-and-level" class="">Scope and level</a><a href="#required-stance" class="">Required stance</a>
+      </nav>
+      <article class="prose" data-source="syllabus.md">
+        <h1 id="algorithms-of-attention">Algorithms of Attention</h1>
+<h2 id="the-engineering-hci-and-ethics-of-personal-recommendation-systems">The Engineering, HCI, and Ethics of Personal Recommendation Systems</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Level</td><td style="text-align:left">Advanced undergraduate / master's / PhD minor</td></tr><tr><td style="text-align:left">Format</td><td style="text-align:left">3 h seminar + 3 h studio per week, 16 weeks</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">One programming course; one course in probability or linear algebra (or the co-requisite below); writing-intensive course</td></tr><tr><td style="text-align:left">Co-requisite</td><td style="text-align:left">Foundations module (<code>foundations.md</code>) for students without both probability and linear algebra</td></tr><tr><td style="text-align:left">Workload</td><td style="text-align:left">~10 h/week outside class: 60–90 pages of reading, one problem set per two units, studio work</td></tr><tr><td style="text-align:left">Materials</td><td style="text-align:left">No paid textbook required. Readings are library or open-access. Python or JavaScript, no paid tools</td></tr><tr><td style="text-align:left">License</td><td style="text-align:left">MIT for the course text; readings remain under their own licenses</td></tr></tbody></table></div>
+<h2 id="course-description">Course description</h2>
+<p>A recommendation system is not a model that happens to have a screen. It is a loop: a person acts, a system records, a ranking is produced, an interface renders it, and the person's next action is shaped by what they saw. This course studies the whole loop with three lenses that are usually taught separately — machine learning, human-computer interaction and design, and social science and ethics.</p>
+<p>Students learn the technical machinery from first principles: similarity, matrix factorization, learning to rank, two-stage retrieval, contextual bandits, off-policy evaluation, and dynamic programming for slates. They apply it to real systems: Spotify, YouTube, TikTok, Netflix, Amazon, news feeds, dating apps, app stores, and search. And they design the human side: controls, explanations, honest states, and governance.</p>
+<p>The course is applied by construction. Every unit pairs a formal core with a real case, a studio that makes a decision visible, and a problem set. The final project is a small personal feed for a real person, defended live.</p>
+<h2 id="three-lenses-one-system">Three lenses, one system</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Lens</th><th style="text-align:left">Question it asks</th><th style="text-align:left">Canon in this course</th></tr></thead><tbody><tr><td style="text-align:left">Engineering and ML</td><td style="text-align:left">How does the ranking get produced, evaluated, and served?</td><td style="text-align:left">Koren, Rendle, Covington, Li, Joachims, Kohavi</td></tr><tr><td style="text-align:left">HCI and design</td><td style="text-align:left">How does a person perceive, understand, and steer it?</td><td style="text-align:left">Norman, Shneiderman, Tintarev, Bucher, Buxton</td></tr><tr><td style="text-align:left">Social science, ethics, law</td><td style="text-align:left">What does it do to attention, autonomy, equity, and public life?</td><td style="text-align:left">Noble, O'Neil, Zuboff, Williams, Costanza-Chock, Gillespie</td></tr></tbody></table></div>
+<p>A rigorous answer names all three. A unit is complete only when the technical claim, the interface claim, and the human consequence have been separated and then reconnected.</p>
+<h2 id="learning-outcomes">Learning outcomes</h2>
+<p>By the end of the course a student can:</p>
+<ol><li><strong>CLO-1 Explain</strong> a feed as an interface and a pipeline, naming retrieval, ranking, re-ranking, presentation, and logging.</li><li><strong>CLO-2 Derive</strong> the core recommendation models from first principles: item-item similarity, matrix factorization, BPR, softmax retrieval, NDCG.</li><li><strong>CLO-3 Measure</strong> a recommender honestly: offline metrics, counterfactual evaluation, A/B tests, power, guardrail metrics, and the offline–online gap.</li><li><strong>CLO-4 Design</strong> a legible control surface and defend every control against a real use case.</li><li><strong>CLO-5 Program</strong> a stateful feed: session state, freshness, diversity, exploration, refresh semantics.</li><li><strong>CLO-6 Simulate</strong> a content pool and reason about synthetic content, amplification, and distribution shift.</li><li><strong>CLO-7 Audit</strong> a deployed system using public evidence, and state clearly what the public record does and does not show.</li><li><strong>CLO-8 Evaluate</strong> human outcomes beyond engagement: satisfaction, autonomy, welfare, equity.</li><li><strong>CLO-9 Argue</strong> a normative position about attention and agency with the strongest counter-case answered.</li><li><strong>CLO-10 Build and defend</strong> a personal feed that a real user can understand, steer, and evaluate.</li></ol>
+<h2 id="schedule">Schedule</h2>
+<p>Sixteen weeks, two weeks per unit. The midterm sits after Unit 4; the final project defense is in finals week. A 10-week quarter pacing is in <code>instructors.md</code>.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Week</th><th style="text-align:left">Unit</th><th style="text-align:left">Seminar focus</th><th style="text-align:left">Studio</th><th style="text-align:left">Due</th></tr></thead><tbody><tr><td style="text-align:left">1–2</td><td style="text-align:left">1 Attention as interface</td><td style="text-align:left">The feed as designed object; attention economics; presentation effects</td><td style="text-align:left">Feed teardown</td><td style="text-align:left">Studio 1</td></tr><tr><td style="text-align:left">3–4</td><td style="text-align:left">2 Signals and feedback</td><td style="text-align:left">Explicit and implicit feedback; click models; position bias; consent</td><td style="text-align:left">Signal inventory + event schema</td><td style="text-align:left">Studio 2</td></tr><tr><td style="text-align:left">5–6</td><td style="text-align:left">3 The shape of personalization</td><td style="text-align:left">Content-based, collaborative, matrix factorization, two-tower retrieval, ranking losses</td><td style="text-align:left">Rule chain + scoring notebook</td><td style="text-align:left">Studio 3</td></tr><tr><td style="text-align:left">7–8</td><td style="text-align:left">4 Control surfaces</td><td style="text-align:left">Gulfs, direct manipulation, explanations, scrutability, sensitivity</td><td style="text-align:left">Parameter lab</td><td style="text-align:left">Studio 4</td></tr><tr><td style="text-align:left">9</td><td style="text-align:left">Midterm</td><td style="text-align:left">Feed critique</td><td style="text-align:left">Critique lab</td><td style="text-align:left">Problem Set 1–2, midterm</td></tr><tr><td style="text-align:left">10–11</td><td style="text-align:left">5 Metrics and meaning</td><td style="text-align:left">Offline metrics, A/B testing, counterfactual evaluation, Goodhart, welfare</td><td style="text-align:left">Metric audit</td><td style="text-align:left">Studio 5</td></tr><tr><td style="text-align:left">12–13</td><td style="text-align:left">6 Dynamic feed programming</td><td style="text-align:left">State, slates, MMR, bandits, RL, off-policy evaluation, serving</td><td style="text-align:left">Refreshable feed</td><td style="text-align:left">Studio 6</td></tr><tr><td style="text-align:left">14</td><td style="text-align:left">7 Synthetic content and consequence</td><td style="text-align:left">Content pools, generative media, provenance, amplification, audit evidence</td><td style="text-align:left">Pool simulation + consequence memo</td><td style="text-align:left">Studio 7, Problem Set 3–4</td></tr><tr><td style="text-align:left">15</td><td style="text-align:left">8 Agency, ethics, and attention</td><td style="text-align:left">Normative frameworks, governance, manipulation, professional ethics</td><td style="text-align:left">Design position + defense</td><td style="text-align:left">Studio 8</td></tr><tr><td style="text-align:left">16 / finals</td><td style="text-align:left">Project</td><td style="text-align:left">Open studio and critiques</td><td style="text-align:left">Final defense</td><td style="text-align:left">Final project</td></tr></tbody></table></div>
+<h2 id="assessment">Assessment</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Component</th><th style="text-align:left">Weight</th><th style="text-align:left">Evidence</th></tr></thead><tbody><tr><td style="text-align:left">Seminar participation and reading responses</td><td style="text-align:left">20%</td><td style="text-align:left">Weekly response (300–500 words) or seminar contribution</td></tr><tr><td style="text-align:left">Studio exercises (8)</td><td style="text-align:left">25%</td><td style="text-align:left">Artifact + ten-minute critique each</td></tr><tr><td style="text-align:left">Problem sets (4)</td><td style="text-align:left">15%</td><td style="text-align:left">Two units per set; proof, compute, design, critique</td></tr><tr><td style="text-align:left">Midterm feed critique</td><td style="text-align:left">10%</td><td style="text-align:left">1,500-word critique of a deployed feed with a public-evidence appendix</td></tr><tr><td style="text-align:left">Final project and defense</td><td style="text-align:left">30%</td><td style="text-align:left">Working feed, design rationale, evaluation, live defense</td></tr></tbody></table></div>
+<p>Letter grades follow the university's scale. The course rubric is in <code>projects.md</code>; studio rubrics are in each unit.</p>
+<h2 id="weekly-rhythm">Weekly rhythm</h2>
+<ul><li><strong>Seminar (3 h):</strong> close reading; one student presents the technical paper, one the design or social-science text; discussion targets the connection between them.</li><li><strong>Studio (3 h):</strong> build and test exactly one interface decision; critique in pairs; record the decision.</li><li><strong>Reflection (1 page):</strong> what the design communicates, what it hides, what changed.</li></ul>
+<h2 id="policies">Policies</h2>
+<ul><li><strong>Collaboration.</strong> Discuss readings and ideas freely. Code and written artifacts are individual unless a studio is assigned as a pair; name collaborators in a header.</li><li><strong>AI assistance.</strong> Allowed for drafts, code scaffolding, and critique, with a disclosure of what was used and a verification step. Fabricated citations are a failure regardless of tool. The final defense is oral and unaided.</li><li><strong>Human subjects.</strong> Any test with people outside the class needs consent and a one-page protocol approved by the instructor; no scraping classmates' private data.</li><li><strong>Accessibility.</strong> Materials are screen-reader-friendly, captioned where video exists, and available in alternative formats. Ask for accommodations through the standard office.</li><li><strong>Late work.</strong> Three free late days per term; beyond that, 10% per day, with the usual exceptions for documented reasons.</li><li><strong>Attribution.</strong> Every claim from a source is cited; every image is licensed or generated and labeled.</li></ul>
+<h2 id="scope-and-level">Scope and level</h2>
+<p>The course is designed to be teachable at the level of an advanced undergraduate or master's seminar in computer science, information science, media studies, design, or STS, and at the level of a senior studio in a design school. It makes no affiliation claim with any institution. The intended depth is set by the work, not by a logo: proofs are derived, papers are read in the original, systems are built, and claims are audited against public evidence.</p>
+<h2 id="required-stance">Required stance</h2>
+<ul><li>Every control earns its presence.</li><li>Every feed state tells the truth.</li><li>Every rule is legible to the person it shapes.</li><li>Every case states what the public record shows and what it does not.</li></ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

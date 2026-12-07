@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 · Attention as Interface · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#11-the-feed-is-an-interface-before-it-is-an-algorithm" class="toc-sub">1.1 The feed is an interface before it is an algorithm</a><a href="#12-attention-is-the-scarce-resource" class="toc-sub">1.2 Attention is the scarce resource</a><a href="#13-the-anatomy-of-a-feed-request" class="toc-sub">1.3 The anatomy of a feed request</a><a href="#14-presentation-effects" class="toc-sub">1.4 Presentation effects</a><a href="#15-persuasion-pattern-and-dark-pattern" class="toc-sub">1.5 Persuasion, pattern, and dark pattern</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-11-facebook-news-feed-and-the-shift-to-meaningful-social-interactions" class="toc-sub">Case 1.1 · Facebook News Feed and the shift to "meaningful social interactions"</a><a href="#case-12-twitterx-and-the-algorithmic-timeline" class="toc-sub">Case 1.2 · Twitter/X and the algorithmic timeline</a><a href="#case-13-instagram-following-vs-for-you" class="toc-sub">Case 1.3 · Instagram: Following vs For You</a><a href="#studio-1-feed-teardown" class="">Studio 1 · Feed teardown</a><a href="#problem-set-1" class="">Problem set 1</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-1" class="">Assessment rubric (Studio 1)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/01-attention-as-interface.md">
+        <h1 id="unit-1-attention-as-interface">Unit 1 · Attention as Interface</h1>
+<blockquote><p>A feed is not a list with a model behind it. It is a designed surface that allocates a scarce resource: the next minute of a person's life.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">1–2</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Feed teardown</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">None; read <code>voice.md</code> and §1–2 of <code>foundations.md</code></td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 1 (25% of studio total), Problem Set 1 (half of PS1)</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>Every recommendation system ends in the same place: a rectangle of pixels that a person can look at, skip, or touch. The model is invisible; the interface is the product. This unit builds the vocabulary for treating that interface as a designed object and for measuring attention honestly.</p>
+<p>We begin with a simple claim: <strong>the feed's job is to spend attention, and attention is finite.</strong> From that claim follow most of the interesting questions. Where does the eye go? What does a position mean? When does a control help? When does an animation take more than it gives? When is a "personalized" experience actually an editorial one in disguise?</p>
+<p>The unit also builds the pipeline vocabulary the rest of the course uses: candidates, ranking, re-ranking, presentation, logging. You will not train a model this week. You will learn to see the whole machine, and to say precisely which part you are looking at.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Draw the five-stage feed pipeline and name what crosses each boundary.</li><li>Explain position bias with a model, and design an experiment that estimates it.</li><li>Apply Hick–Hyman and Fitts's law to a concrete interface decision and state when they do not apply.</li><li>Distinguish an affordance, a signifier, and a dark pattern using evidence from a real app.</li><li>Write a teardown that separates what is documented, what is inferred, and what is unknown.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>Is a feed an interface, an editor, or a slot machine? What changes if you answer differently?</li><li>What does a position on the screen <em>mean</em>, and how would you know?</li><li>Which design choices inform a person, and which ones only move them?</li><li>What would an honest attention metric measure?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R1-1] Don Norman, <em>The Design of Everyday Things</em>, ch. 1–2. Affordances, signifiers, mapping, feedback.</li><li>[R1-2] Taina Bucher, <em>If…Then: Algorithmic Power and Politics</em>, ch. 2. The "algorithmic imaginary": how people imagine what the system knows.</li><li>[R1-3] Herbert A. Simon, "Designing Organizations for an Information-Rich World" (1971). The origin of "attention economy".</li></ul>
+<p>Technical:</p>
+<ul><li>[R1-4] Peter Pirolli and Stuart Card, "Information Foraging" (1999). Information scent as the reason a feed's first screen matters.</li><li>[R1-5] Thorsten Joachims et al., "Accurately Interpreting Clickthrough Data as Implicit Feedback" (SIGIR 2005). Why clicks are not relevance.</li></ul>
+<p>Design and critique:</p>
+<ul><li>[R1-6] Bill Buxton, <em>Sketching User Experiences</em>, ch. 4. The sketch as the record of a decision.</li><li>[R1-7] Harry Brignull et al., <em>Deceptive Patterns</em> (2023 update at deceptive.design). A taxonomy you will use in the studio.</li></ul>
+<p>Optional, for the long-horizon student:</p>
+<ul><li>Michael Goldhaber, "The Attention Economy and the Net" (<em>First Monday</em>, 1997).</li><li>Tim Wu, <em>The Attention Merchants</em> (2016), ch. 1–3.</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="11-the-feed-is-an-interface-before-it-is-an-algorithm">1.1 The feed is an interface before it is an algorithm</h3>
+<p>A feed has five stages, and each has a different owner:</p>
+<pre><code>candidates  -&gt;  ranking  -&gt;  re-ranking  -&gt;  presentation  -&gt;  logging
+(retrieval)     (score)      (constraints)    (slots, UI)      (events)</code></pre>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Stage</th><th style="text-align:left">Input</th><th style="text-align:left">Output</th><th style="text-align:left">Typical failure</th></tr></thead><tbody><tr><td style="text-align:left">Candidates</td><td style="text-align:left">Entire corpus</td><td style="text-align:left">A few thousand items</td><td style="text-align:left">The best item is never retrieved</td></tr><tr><td style="text-align:left">Ranking</td><td style="text-align:left">Candidates + user</td><td style="text-align:left">Ordered scores</td><td style="text-align:left">The score optimizes a proxy</td></tr><tr><td style="text-align:left">Re-ranking</td><td style="text-align:left">Ordered list</td><td style="text-align:left">Constrained slate</td><td style="text-align:left">Diversity or policy ignored</td></tr><tr><td style="text-align:left">Presentation</td><td style="text-align:left">Slate</td><td style="text-align:left">Pixels, slots, gestures</td><td style="text-align:left">The user cannot see the control</td></tr><tr><td style="text-align:left">Logging</td><td style="text-align:left">Interactions</td><td style="text-align:left">Events</td><td style="text-align:left">The log records what the UI made easy</td></tr></tbody></table></div>
+<p>The interfaces-to-algorithms distinction is not rhetorical. A ranking change and a presentation change can produce the same metric movement while doing different things to a person. "Show me more of what I linger on" is a ranking rule. "Make the like button bigger" is a presentation rule. Both raise likes. Only one is about what the person wants.</p>
+<p><strong>Affordance, signifier, feedback.</strong> Norman's vocabulary, used precisely:</p>
+<ul><li>An <strong>affordance</strong> is what an object can do with an actor's capabilities (a scrollable surface affords scrolling).</li><li>A <strong>signifier</strong> is what tells the actor it can (a cut-off card at the bottom edge).</li><li><strong>Feedback</strong> is what the object says after the action (the card snaps into place).</li></ul>
+<p>A feed with infinite content but no bottom cue has the affordance and hides the signifier. That is a design decision with measurable consequences.</p>
+<h3 id="12-attention-is-the-scarce-resource">1.2 Attention is the scarce resource</h3>
+<p>Herbert Simon's 1971 formulation is still the cleanest: a wealth of information creates a poverty of attention. The feed is an allocation mechanism over that poverty.</p>
+<p>Model attention as a budget. In a session of length <code>T</code>, a person can examine <code>N</code> items:</p>
+<pre><code>N ≈ T / (t_exam + t_decide)</code></pre>
+<p>If <code>t_exam</code> is 2 seconds and <code>t_decide</code> is 1, a ten-minute session can examine about 200 items. A feed that serves 2,000 cards has served 1,800 that cannot be examined. They still cost retrieval, ranking, and render. They also cost the person the <em>feeling</em> of a backlog.</p>
+<p>Three consequences:</p>
+<ol><li><strong>Ranking is allocation.</strong> The top slot is a decision about a scarce resource, not a neutral sort.</li><li><strong>More supply is not more attention.</strong> Beyond the budget, additional items only increase the cost of stopping.</li><li><strong>The stopping rule is the product.</strong> Infinite scroll removes the natural stopping cue (the end of the page). The cost is paid by the person; the benefit is captured by the session metric.</li></ol>
+<h3 id="13-the-anatomy-of-a-feed-request">1.3 The anatomy of a feed request</h3>
+<p>A request is a distributed system with a latency budget. A typical mobile budget is 200–300 ms before the first screen feels instant, and a p99 budget of about 1 second before abandonment rises.</p>
+<pre><code>total = network_rtt + queue + retrieval + rank + rerank + render</code></pre>
+<p>Amdahl's law: if ranking is 20% of the time, optimizing it to zero buys at most 20%. The first place to look is the largest term, not the most interesting one.</p>
+<p>Two engineering facts to carry forward:</p>
+<ul><li><strong>Impression logging is part of the algorithm.</strong> If the client logs a card as seen when it enters the viewport for 500 ms, the training data is a measurement of the UI, not of the person.</li><li><strong>Optimistic UI hides latency, not work.</strong> The card appears before the server answers; the answer still has to arrive before the next page.</li></ul>
+<p>Exercise: measure a real app's time from tap to first content using a screen recording and count the frames. You will often find the perceived speed comes from a skeleton, not from the server.</p>
+<h3 id="14-presentation-effects">1.4 Presentation effects</h3>
+<p>The same item, in a different position, gets a different response. The <strong>position-based model</strong> (PBM) writes the click probability as:</p>
+<pre><code>P(click | item i, position p) = e_p · r_i</code></pre>
+<p>where <code>e_p</code> is the examination probability at position <code>p</code> and <code>r_i</code> is the relevance of the item (the probability a person who examines it clicks). <code>e_p</code> usually decreases with <code>p</code>. The <strong>cascade model</strong> makes examination depend on the previous click; the truth is between the two and depends on the interface.</p>
+<p>Why this matters:</p>
+<ul><li>Offline data is contaminated by the old ranking. A model trained on clicks learns "what was shown high", not "what is good".</li><li>The naive fix, "just ignore position", does not work. The documented fix is randomization or inverse-propensity weighting (Unit 2).</li><li>Presentation effects are larger than most model gains. A 10% ranking improvement evaluated under a 50% position bias can lose to a button change.</li></ul>
+<p><strong>Worked example.</strong> Ten slots, <code>e_p = 1 / (1 + 0.3(p − 1))</code>. Two items with relevance 0.9 and 0.5. If the 0.9 item is first: expected clicks <code>1·0.9 + 0.769·0.5 = 1.285</code>. If the 0.5 item is first: <code>1·0.5 + 0.769·0.9 = 1.192</code>. The ranking that maximizes expected clicks puts the more relevant item first, but the difference is only 8%, while the difference between slot 1 and slot 5 for the same item is 55%. Position is the bigger lever.</p>
+<p>The other classic effects:</p>
+<ul><li><strong>Serial position.</strong> Primacy and recency; the middle is forgotten.</li><li><strong>Hick–Hyman.</strong> Reaction time grows with <code>log₂(n + 1)</code> choices. Eight equal choices are slower than two groups of four with clear labels.</li><li><strong>Fitts's law.</strong> Time to a target grows with <code>log₂(2D / W)</code>. Thumb-reach zones are not decorative.</li><li><strong>Variable ratio reinforcement.</strong> Rewards on an unpredictable schedule produce persistent behavior. A pull-to-refresh is a lever; the question is whether the reward is information or merely novelty.</li></ul>
+<h3 id="15-persuasion-pattern-and-dark-pattern">1.5 Persuasion, pattern, and dark pattern</h3>
+<p>A <strong>deceptive pattern</strong> (dark pattern) is an interface that makes a person do something they would not choose with full information. Brignull's taxonomy includes:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Pattern</th><th style="text-align:left">Example in a feed</th><th style="text-align:left">The honest alternative</th></tr></thead><tbody><tr><td style="text-align:left">Roach motel</td><td style="text-align:left">Easy to enter, hard to leave</td><td style="text-align:left">One-tap exit next to one-tap entry</td></tr><tr><td style="text-align:left">Forced action</td><td style="text-align:left">Must accept personalization to read</td><td style="text-align:left">A plain chronological or non-personalized mode</td></tr><tr><td style="text-align:left">Nagging</td><td style="text-align:left">Repeated "turn on notifications"</td><td style="text-align:left">Ask once, remember the no</td></tr><tr><td style="text-align:left">Privacy Zuckering</td><td style="text-align:left">Sharing defaults that exceed intent</td><td style="text-align:left">Least-privilege defaults</td></tr><tr><td style="text-align:left">Confirmshaming</td><td style="text-align:left">"No thanks, I like missing out"</td><td style="text-align:left">Neutral decline</td></tr><tr><td style="text-align:left">Disguised ads</td><td style="text-align:left">Ad styled exactly as an item</td><td style="text-align:left">Labeled, visually distinct</td></tr></tbody></table></div>
+<p>The test is not "did it work" but "would the person endorse the action if they saw the mechanism". That is a normative question, and Unit 8 gives it a framework.</p>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Definition (feed).</strong> A feed is a tuple <code>(C, S, π, L, R)</code> where <code>C</code> is the candidate set, <code>S</code> is the scoring function, <code>π</code> is the presentation policy, <code>L</code> is the logging function, and <code>R</code> is the render function. A recommendation system is the whole tuple; a model is only <code>S</code>.</p>
+<p><strong>Proposition 1 (order invariance).</strong> If <code>φ</code> is strictly increasing, ranking by <code>φ(s(u, i))</code> gives the same order as ranking by <code>s(u, i)</code>. Only the order matters for top-k; only calibration matters for thresholds. <em>Proof:</em> <code>s(i) &gt; s(j) ⇔ φ(s(i)) &gt; φ(s(j))</code> for strictly increasing <code>φ</code>. ∎</p>
+<p>Consequence: "our model outputs a 0–1 score" is not a claim about probability. If the score is used for a threshold ("show only above 0.8"), calibration is required; if it is used for a sort, it is not.</p>
+<p><strong>Proposition 2 (position-bias identifiability).</strong> Under PBM, clicks are <code>e_p r_i</code>. With a single ranking, <code>e_p</code> and <code>r_i</code> are confounded: any <code>(e_p / c, c r_i)</code> gives the same clicks. <em>Proof:</em> the product is unchanged for any <code>c &gt; 0</code>. ∎</p>
+<p>Consequence: you cannot estimate position bias from one ranking. You need randomized positions, multiple rankings, or a click model with assumptions. This is the bridge to Unit 2.</p>
+<p><strong>Attention metric (proposed).</strong> <code>A = Σ_p e_p · d_p</code>, where <code>d_p</code> is dwell at position <code>p</code>. It is honest only if <code>e_p</code> is estimated, <code>d_p</code> is measured, and the product is not replaced by a proxy like "impressions".</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-11-facebook-news-feed-and-the-shift-to-meaningful-social-interactions">Case 1.1 · Facebook News Feed and the shift to "meaningful social interactions"</h3>
+<p><strong>What it is.</strong> The feed that made the algorithmic feed the default interface of the 2010s.</p>
+<p><strong>Public record.</strong> News Feed launched in September 2006. Facebook engineers described EdgeRank (affinity, weight, time decay) around 2010. In January 2018 Mark Zuckerberg announced a shift toward "meaningful social interactions" and away from passive consumption of public content. The 2021 "Facebook Files" (<em>Wall Street Journal</em>) reported internal research on teen well-being and on the effects of engagement-based ranking.</p>
+<p><strong>Mechanism.</strong> A ranked list of posts from a social graph, with distribution, engagement, and recency features; the weights changed over time.</p>
+<p><strong>Design lesson.</strong> The product's stated goal, its measured proxy, and its experienced effect are three different things. A company can change the first and the second without changing the third, and the public can see only the first.</p>
+<p><strong>What we do not know.</strong> The exact features and weights at any date; the internal decision process; the size of causal effects on well-being. Say "reported" for the leaks, "published" for the blog posts, and "unknown" for the weights.</p>
+<h3 id="case-12-twitterx-and-the-algorithmic-timeline">Case 1.2 · Twitter/X and the algorithmic timeline</h3>
+<p><strong>What it is.</strong> A reverse-chronological feed that became ranked, then partly open-sourced.</p>
+<p><strong>Public record.</strong> Twitter introduced "while you were away" (2015), an algorithmic timeline (2016), and later tabbed "For You" / "Following" surfaces. In 2023 the company published parts of its recommendation pipeline on GitHub (<code>twitter/the-algorithm</code>). Blog posts describe candidate sourcing, ranking models, and filters.</p>
+<p><strong>Mechanism.</strong> Candidate generation from follows and engagement-based sources, a ranking model over engagement probabilities, then heuristics and filters.</p>
+<p><strong>Design lesson.</strong> "Chronological" is also a ranking: it optimizes recency, not relevance, and it has its own biases (it rewards posting volume). The interesting comparison is between objectives, not between "algorithm" and "no algorithm".</p>
+<p><strong>What we do not know.</strong> Whether the published code matches production; the training data; the weights. The repository is a mirror of a moment, not a specification of the live system.</p>
+<h3 id="case-13-instagram-following-vs-for-you">Case 1.3 · Instagram: Following vs For You</h3>
+<p><strong>What it is.</strong> A photo feed that moved from follows to recommendations and now presents two explicit modes.</p>
+<p><strong>Public record.</strong> Instagram announced an algorithmic feed in 2016. In 2023 it introduced separate "Following" and "For You" surfaces. Adam Mosseri's public statements describe ranking around interest and recency.</p>
+<p><strong>Mechanism.</strong> Graph-based candidates, embedding retrieval, engagement prediction, and a re-ranking layer with policy constraints.</p>
+<p><strong>Design lesson.</strong> Two tabs are an interface response to an algorithmic complaint: they make the choice visible instead of asking the person to trust a hidden default. Whether the choice is real depends on what each tab contains.</p>
+<p><strong>What we do not know.</strong> How different the two tabs actually are, and how much of the "Following" tab is still ranked.</p>
+<h2 id="studio-1-feed-teardown">Studio 1 · Feed teardown</h2>
+<p><strong>Brief.</strong> Choose a feed you use every day. Produce a one-page annotated screen and a 300-word memo.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>Annotate at least ten interface elements: what it is, what it affords, what it signals, what feedback it gives.</li><li>Mark every signal the system could plausibly be reading (content, behavior, time, social, device).</li><li>Name one thing the feed hides about itself and one thing it shows honestly.</li><li>Classify one persuasive element using the deceptive-pattern taxonomy, with evidence.</li><li>State what you can and cannot conclude from the outside.</li></ul>
+<p><strong>Deliverables.</strong></p>
+<ol><li>Annotated screenshot (or a hand-drawn wireframe with labels).</li><li>Signal table: signal · where it could come from · what the user would think it means.</li><li>300-word memo: describe, interpret, evaluate against one criterion, propose one change.</li></ol>
+<p><strong>Critique criteria.</strong> Observation over opinion; specificity of evidence; a change that is testable; honest limits.</p>
+<h2 id="problem-set-1">Problem set 1</h2>
+<p><strong>P1.1 (PBM, compute).</strong> Ten slots, <code>e_p = 0.9^(p−1)</code>. Items with relevance <code>[0.8, 0.6, 0.4]</code>. Compute expected clicks for the order given and for the reversed order. Which is better and by how much?</p>
+<p><strong>P1.2 (Hick–Hyman, apply).</strong> A settings screen offers 12 equally weighted options. Redesign it as three groups of four with labels. Estimate the change in reaction time using <code>RT = a + b log₂(n + 1)</code> with <code>b = 0.15 s</code>. State two reasons the estimate could be wrong.</p>
+<p><strong>P1.3 (Latency, compute).</strong> A request spends 40 ms queuing, 120 ms retrieving, 80 ms ranking, 20 ms re-ranking, 60 ms network, and 30 ms render. What fraction of the total would ranking have to shrink by to cut total latency 20%? Is that plausible?</p>
+<p><strong>P1.4 (Measurement design).</strong> You want to estimate <code>e_p</code> for slots 1–10 without changing the product's ranking. Describe one randomization you could run, its cost, and the assumption it needs. What would you do if randomization is impossible?</p>
+<p><strong>P1.5 (Critique).</strong> Find two feeds that both show "recommended" items. Compare how each one labels, explains, and lets you dismiss an item. Use describe–interpret–evaluate–propose. No praise sandwich.</p>
+<p><strong>P1.6 (Essay, 500 words).</strong> "The feed is the editorial page of the 21st century." Argue for or against, using at least one technical fact from this unit and one design fact. Answer the strongest counter-case.</p>
+<p><strong>Hints.</strong> P1.1: multiply position probability by relevance and sum. P1.3: compute the total first, then solve for the required ranking time. P1.4: think about what randomization breaks.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Bucher argues that people imagine the algorithm and act on that imagination. Where in your teardown does the interface invite a wrong imagination?</li><li>Simon's attention economy is from 1971. What changed: the scarcity, the allocation, or the speed?</li><li>Is a chronological feed more honest than a ranked one? More useful? What does "honest" mean here?</li><li>Which of the presentation effects is an ethical issue and which is only a usability issue? Defend the line.</li><li>If position bias is confounded, what does that imply about the published click-through numbers in product blog posts?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: what did the feed communicate that you could not see until you annotated it? What did your annotation communicate to someone else?</p>
+<h2 id="assessment-rubric-studio-1">Assessment rubric (Studio 1)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Observation</td><td style="text-align:left">Generic labels</td><td style="text-align:left">Specific elements and states</td><td style="text-align:left">Sees what the app does not say</td></tr><tr><td style="text-align:left">Signal analysis</td><td style="text-align:left">Names obvious signals</td><td style="text-align:left">Distinguishes plausible from legible</td><td style="text-align:left">Ties a signal to a specific UI affordance</td></tr><tr><td style="text-align:left">Critique</td><td style="text-align:left">Opinion</td><td style="text-align:left">Criterion stated, evidence given</td><td style="text-align:left">Proposes a testable alternative with a trade-off</td></tr><tr><td style="text-align:left">Honesty about limits</td><td style="text-align:left">Conflates known and guessed</td><td style="text-align:left">Separates them</td><td style="text-align:left">Names what evidence would settle it</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Hard to read</td><td style="text-align:left">Clear</td><td style="text-align:left">A stranger can navigate the page</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Norman, <em>The Design of Everyday Things</em> (rev. ed. 2013), ch. 3–4 for mapping and feedback before Unit 4.</li><li>Eytan Bakshy et al., "Social Influence in Social Advertising" (EC 2012), an early example of large-scale feed experiments.</li><li>Nielsen Norman Group, "Scrolling and Attention" (2018), for eye-tracking evidence on scanning.</li><li>Kate Eichhorn, <em>The End of Forgetting</em> (2019), for what a feed does to memory rather than attention.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Feed · slot · candidate generation · ranking · re-ranking · presentation · impression · affordance · signifier · feedback · position bias · examination probability · click model · attention budget · Hick–Hyman law · Fitts's law · variable ratio reinforcement · deceptive pattern · optimistic UI · p99 latency</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

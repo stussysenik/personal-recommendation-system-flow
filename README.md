@@ -1,6 +1,6 @@
 # Flow
 
-An open-source, node-based personal recommendation system builder, plus a hands-on course on the HCI of feeds.
+An open-source, node-based personal recommendation system builder, plus a full course on the engineering, HCI, and ethics of personal recommendation systems.
 
 **Live:** https://personal-recommendation-system-flow.vercel.app
 
@@ -10,10 +10,11 @@ An open-source, node-based personal recommendation system builder, plus a hands-
 |---|---|
 | `site/` | The product website: landing, course, lab, builder |
 | `site/index.html` | Idea and entry points |
-| `site/course/` | *Algorithms of Attention: The HCI of Personal Feeds* — syllabus, readings, studios |
+| `site/course/` | *Algorithms of Attention* — the course site: eight units, readings, cases, exams, glossary |
 | `site/lab/` | Attention Lab — an editorial feed you can rewire |
 | `site/flow/` | Builder — draggable nodes, inspector, sample run |
-| `docs/course/` | Source markdown for the course |
+| `docs/course/` | Source markdown for the course, plus its eval record |
+| `scripts/` | Zero-dependency Node tools: build the course pages, verify the curriculum |
 | `docs/mocks/` | Design mocks kept as the record of the working method |
 | `JOURNAL.md` | Decision log |
 
@@ -25,7 +26,14 @@ python3 -m http.server 4173
 # open http://localhost:4173
 ```
 
-The site is static. No build step, no dependencies. Images load from Unsplash and need network access; the logic runs in the page.
+The site is static. No runtime dependencies. Images load from Unsplash and need network access; the logic runs in the page.
+
+Course pages are generated from `docs/course/`:
+
+```sh
+node scripts/build-course.mjs      # render course markdown into site/course/
+node scripts/verify-curriculum.mjs # structure, links, glossary, drafting artifacts
+```
 
 ## Deploy
 

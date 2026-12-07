@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 · Control Surfaces · Algorithms of Attention</title>
+  <meta name="description" content="| | |">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#overview" class="">Overview</a><a href="#learning-objectives" class="">Learning objectives</a><a href="#key-questions" class="">Key questions</a><a href="#reading-map" class="">Reading map</a><a href="#lecture" class="">Lecture</a><a href="#41-the-two-gulfs" class="toc-sub">4.1 The two gulfs</a><a href="#42-direct-manipulation-and-its-limits" class="toc-sub">4.2 Direct manipulation and its limits</a><a href="#43-what-a-control-must-show" class="toc-sub">4.3 What a control must show</a><a href="#44-explanations" class="toc-sub">4.4 Explanations</a><a href="#45-scrutability-and-mixed-initiative" class="toc-sub">4.5 Scrutability and mixed-initiative</a><a href="#46-defaults-friction-and-attention-settings" class="toc-sub">4.6 Defaults, friction, and attention settings</a><a href="#47-auditing-a-control-from-outside" class="toc-sub">4.7 Auditing a control from outside</a><a href="#48-sensitivity-when-a-control-actually-controls" class="toc-sub">4.8 Sensitivity: when a control actually controls</a><a href="#formal-core" class="">Formal core</a><a href="#applied-case-studies" class="">Applied case studies</a><a href="#case-41-spotifys-taste-profile" class="toc-sub">Case 4.1 · Spotify's taste profile</a><a href="#case-42-youtubes-not-interested-and-dont-recommend-channel" class="toc-sub">Case 4.2 · YouTube's "Not interested" and "Don't recommend channel"</a><a href="#case-43-instagrams-following-for-you-tabs" class="toc-sub">Case 4.3 · Instagram's Following / For You tabs</a><a href="#case-44-netflixs-profile-and-viewing-controls" class="toc-sub">Case 4.4 · Netflix's profile and viewing controls</a><a href="#case-45-the-dsas-non-personalized-option" class="toc-sub">Case 4.5 · The DSA's non-personalized option</a><a href="#studio-4-parameter-lab" class="">Studio 4 · Parameter lab</a><a href="#problem-set-4" class="">Problem set 4</a><a href="#seminar-discussion" class="">Seminar discussion</a><a href="#reflection" class="">Reflection</a><a href="#assessment-rubric-studio-4" class="">Assessment rubric (Studio 4)</a><a href="#further-reading" class="">Further reading</a><a href="#terms-introduced" class="">Terms introduced</a>
+      </nav>
+      <article class="prose" data-source="units/04-control-surfaces.md">
+        <h1 id="unit-4-control-surfaces">Unit 4 · Control Surfaces</h1>
+<blockquote><p>A control is a promise: if I change this, something I can see will change. A control that cannot keep that promise is a lie with a slider attached.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody><tr><td style="text-align:left">Weeks</td><td style="text-align:left">7–8</td></tr><tr><td style="text-align:left">Seminar</td><td style="text-align:left">3 h + 3 h studio</td></tr><tr><td style="text-align:left">Studio</td><td style="text-align:left">Parameter lab</td></tr><tr><td style="text-align:left">Prerequisites</td><td style="text-align:left">Units 1–3; Norman ch. 1–2</td></tr><tr><td style="text-align:left">Assessment</td><td style="text-align:left">Studio 4, midterm feed critique</td></tr></tbody></table></div>
+<h2 id="overview">Overview</h2>
+<p>This unit is the hinge of the course: the model meets the person. We study the interface elements through which a user can inspect, understand, and steer a recommender, and we test them honestly. Most personalization interfaces fail in one of three ways: the control changes nothing visible, the explanation is decorative, or the default is the only real choice.</p>
+<p>The technical content is sensitivity analysis. If a control changes a weight, does the ranking change? By how much? Which items flip, and at what threshold? A control whose range never crosses a decision boundary is theater. A control whose effect is non-monotonic is confusing unless the preview shows it. We will compute both.</p>
+<p>The applied thread: Spotify's taste profile, YouTube's "Not interested", Instagram's Following/For You tabs, Netflix's profile controls, iOS Screen Time, and the DSA's non-personalized option.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>By the end of this unit you can:</p>
+<ol><li>Apply Norman's gulfs of execution and evaluation to a real feed control and name which gulf it fails.</li><li>Distinguish transparency, scrutability, and explainability, and say which one a given UI provides.</li><li>Compute ranking sensitivity to a weight change, including the flip thresholds and the top-k Jaccard.</li><li>Design a "why am I seeing this" panel with honest fields and named failure modes.</li><li>Design an audit of a control from the outside, with a stated limit on what the audit can conclude.</li><li>Remove a control that does not survive a real use case, and defend the removal.</li></ol>
+<h2 id="key-questions">Key questions</h2>
+<ul><li>What does a person need to see in order to <em>steer</em> a feed rather than merely adjust it?</li><li>Is an explanation that changes nothing better than no explanation?</li><li>Which controls should exist, which should be defaults, and which should be absent?</li><li>Can an outside researcher ever know whether "Not interested" works?</li></ul>
+<h2 id="reading-map">Reading map</h2>
+<p>Required:</p>
+<ul><li>[R4-1] Don Norman, <em>The Design of Everyday Things</em>, ch. 4. Mapping, constraints, discoverability, feedback.</li><li>[R4-2] Ben Shneiderman, "Direct Manipulation: A Step Beyond Programming Languages" (<em>IEEE Computer</em>, 1983).</li></ul>
+<p>Technical and HCI:</p>
+<ul><li>[R4-3] Nava Tintarev and Judith Masthoff, "A Survey of Explanations in Recommender Systems" (2007).</li><li>[R4-4] Jonathan Herlocker, Joseph Konstan, John Riedl, "Explaining Collaborative Filtering Recommendations" (CSCW 2000).</li><li>[R4-5] Mike Ananny and Kate Crawford, "Seeing Without Knowing: Limitations of the Transparency Ideal" (<em>New Media &amp; Society</em>, 2018).</li><li>[R4-6] Christian Sandvig et al., "Auditing Algorithms: Research Methods for Detecting Discrimination on Internet Platforms" (ICA 2014).</li></ul>
+<p>Law and design:</p>
+<ul><li>[R4-7] Sandra Wachter, Brent Mittelstadt, Chris Russell, "Counterfactual Explanations Without Opening the Black Box" (<em>Harvard Journal of Law &amp; Technology</em>, 2018).</li><li>[R4-8] Harry Brignull et al., <em>Deceptive Patterns</em> (2023), ch. on privacy and consent.</li><li>[R4-9] EU Digital Services Act, Articles 27, 28, 38 (recommender transparency, advertising transparency, non-personalized option). Read the articles, not only the commentary.</li></ul>
+<h2 id="lecture">Lecture</h2>
+<h3 id="41-the-two-gulfs">4.1 The two gulfs</h3>
+<p>Norman's model of action:</p>
+<pre><code>goal -&gt; intention -&gt; action sequence -&gt; execution
+        (gulf of execution)          (gulf of evaluation)
+        &lt;- perception &lt;- interpretation &lt;-</code></pre>
+<p>For a feed control:</p>
+<ul><li><strong>Gulf of execution:</strong> I want fewer upsetting posts. Where is the control? What is it called? Does "Show fewer like this" mean the topic, the author, or the format?</li><li><strong>Gulf of evaluation:</strong> I moved a slider. Did the feed change? How would I know? The preview, the count, the before/after list are the answer.</li></ul>
+<p>A control fails if it does not name its scope (execution) or does not show its effect (evaluation). The commonest failure is a settings page with a toggle and no feedback.</p>
+<h3 id="42-direct-manipulation-and-its-limits">4.2 Direct manipulation and its limits</h3>
+<p>Shneiderman's principles: continuous representation of the object, physical actions instead of complex syntax, rapid incremental reversible operations whose effect is immediately visible.</p>
+<p>A feed is not a document, but the principles apply:</p>
+<ul><li><strong>Continuous representation:</strong> the ranked list is the object; show it.</li><li><strong>Physical action:</strong> drag to reorder, swipe to dismiss.</li><li><strong>Immediate, reversible feedback:</strong> the item moves now; undo is one tap.</li></ul>
+<p>The limit: the object is a model of taste, not a geometric figure. You can drag a card, but you cannot drag "less of this but keep my friends". Direct manipulation works for the <em>slate</em>, not for the <em>model</em>. Model control needs language, examples, and comparison.</p>
+<h3 id="43-what-a-control-must-show">4.3 What a control must show</h3>
+<p>A defensible control has four parts:</p>
+<ol><li><strong>Current value.</strong> Not "balanced" but <code>novelty 0.3, depth 0.7</code>.</li><li><strong>Effect.</strong> What changes in the next refresh, ideally a preview.</li><li><strong>Reason.</strong> Why this control exists and what it trades off.</li><li><strong>Reversibility.</strong> Undo, reset, and a record of what changed.</li></ol>
+<p>The anti-pattern: a slider labeled "Recommended for you" from "Less" to "More". Less what? More of what? At what cost? It changes a number nobody can see and produces an outcome nobody can attribute.</p>
+<h3 id="44-explanations">4.4 Explanations</h3>
+<p>Tintarev and Masthoff list seven aims: transparency, scrutability, trust, effectiveness, persuasiveness, efficiency, satisfaction. They conflict. A persuasive explanation is not a transparent one.</p>
+<p>Four explanation types, with honest strengths:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Type</th><th style="text-align:left">Example</th><th style="text-align:left">Strength</th><th style="text-align:left">Failure</th></tr></thead><tbody><tr><td style="text-align:left">Feature attribution</td><td style="text-align:left">"Because you watched sci-fi"</td><td style="text-align:left">Concrete</td><td style="text-align:left">Correlational; can be wrong</td></tr><tr><td style="text-align:left">Example-based</td><td style="text-align:left">"Because you liked X"</td><td style="text-align:left">Verifiable by the user</td><td style="text-align:left">Reveals the neighbor, not the reason</td></tr><tr><td style="text-align:left">Counterfactual</td><td style="text-align:left">"If you had skipped X, Y would be first"</td><td style="text-align:left">Actionable</td><td style="text-align:left">Implausible worlds; hard to compute</td></tr><tr><td style="text-align:left">Conversational</td><td style="text-align:left">"Why this?" → a dialogue</td><td style="text-align:left">Flexible</td><td style="text-align:left">Unfaithful rationalization; cost</td></tr></tbody></table></div>
+<p><strong>Faithfulness</strong> is the technical question: does the explanation reflect the model that produced the ranking? An explanation generated by a different model, or by an LLM that was not shown the weights, may be fluent and false. Test by perturbation: change the cited feature and see whether the score changes as claimed.</p>
+<h3 id="45-scrutability-and-mixed-initiative">4.5 Scrutability and mixed-initiative</h3>
+<p>Scrutability: the person can inspect and <em>edit</em> the system's model of them. Examples: Spotify's taste profile, Netflix's viewing history, YouTube's watch history. The design questions:</p>
+<ul><li>Can I see the model, or only my raw history?</li><li>Can I delete one entry, correct one entry, or only clear everything?</li><li>Does the change persist, and does it affect the next session?</li><li>Is the displayed model the one that actually ranks me, or a summary?</li></ul>
+<p>Mixed-initiative: the system proposes, the person disposes. A good control sequences this: the system shows its guess, the person corrects it, the system shows the corrected result.</p>
+<h3 id="46-defaults-friction-and-attention-settings">4.6 Defaults, friction, and attention settings</h3>
+<p>Defaults are the most powerful control because most people never change them. The ethical test: would the person choose the default if they saw it?</p>
+<p>Attention settings (notification controls, time limits, quiet modes) are controls over the <em>session</em>, not the <em>ranking</em>. They matter because the feed's cost is paid in time. Apple Screen Time and Android Digital Wellbeing are the mainstream implementations. Their critique: the app that is limited also controls the limit screen, and the friction is often one tap away from removal.</p>
+<h3 id="47-auditing-a-control-from-outside">4.7 Auditing a control from outside</h3>
+<p>Sandvig et al. catalog audit methods:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">How</th><th style="text-align:left">Limit</th></tr></thead><tbody><tr><td style="text-align:left">Code audit</td><td style="text-align:left">Read the source</td><td style="text-align:left">Only if published; may not match production</td></tr><tr><td style="text-align:left">Scraping audit</td><td style="text-align:left">Collect outputs at scale</td><td style="text-align:left">Personalization requires many personas</td></tr><tr><td style="text-align:left">Sock-puppet audit</td><td style="text-align:left">Controlled accounts</td><td style="text-align:left">Needs accounts, violates ToS in some cases</td></tr><tr><td style="text-align:left">Field experiment</td><td style="text-align:left">Real users, randomized</td><td style="text-align:left">Costly; consent</td></tr><tr><td style="text-align:left">Crowdsourced audit</td><td style="text-align:left">Many volunteers</td><td style="text-align:left">Heterogeneous behavior</td></tr><tr><td style="text-align:left">Noninvasive</td><td style="text-align:left">User-side data donation</td><td style="text-align:left">Self-selection</td></tr></tbody></table></div>
+<p>For "Not interested", the outside audit is genuinely hard: you must control for history, position, time, and the item's own popularity. State the limit instead of overclaiming.</p>
+<h3 id="48-sensitivity-when-a-control-actually-controls">4.8 Sensitivity: when a control actually controls</h3>
+<p>Let items have feature vectors <code>φ(i)</code> and the score be <code>s_w(i) = w·φ(i)</code>. The order of <code>i</code> and <code>j</code> flips exactly when:</p>
+<pre><code>w · (φ(i) − φ(j)) = 0</code></pre>
+<p>That is a hyperplane through the origin in weight space. A slider traces a line through that space. The control changes the ranking only where the line crosses a hyperplane.</p>
+<p><strong>Worked example.</strong> Items <code>i1 = [1, 0]</code>, <code>i2 = [0, 1]</code>, <code>i3 = [0.8, 0.4]</code>, slider <code>w = [t, 1 − t]</code>, <code>t ∈ [0, 1]</code>.</p>
+<pre><code>s1 = t,  s2 = 1 − t,  s3 = 0.8t + 0.4(1 − t) = 0.4 + 0.4t</code></pre>
+<p>Flip points:</p>
+<pre><code>i1 = i2   at t = 0.5
+i1 = i3   at t = 2/3
+i2 = i3   at t = 3/7 ≈ 0.429</code></pre>
+<p>The order regions:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left"><code>t</code> range</th><th style="text-align:left">Order</th><th style="text-align:left">Check at a point</th></tr></thead><tbody><tr><td style="text-align:left"><code>[0, 0.429)</code></td><td style="text-align:left">i2 &gt; i3 &gt; i1</td><td style="text-align:left"><code>t = 0.3</code>: 0.7 &gt; 0.52 &gt; 0.3</td></tr><tr><td style="text-align:left"><code>(0.429, 0.5)</code></td><td style="text-align:left">i3 &gt; i2 &gt; i1</td><td style="text-align:left"><code>t = 0.45</code>: 0.58 &gt; 0.55 &gt; 0.45</td></tr><tr><td style="text-align:left"><code>(0.5, 0.667)</code></td><td style="text-align:left">i3 &gt; i1 &gt; i2</td><td style="text-align:left"><code>t = 0.6</code>: 0.64 &gt; 0.6 &gt; 0.4</td></tr><tr><td style="text-align:left"><code>(0.667, 1]</code></td><td style="text-align:left">i1 &gt; i3 &gt; i2</td><td style="text-align:left"><code>t = 0.8</code>: 0.8 &gt; 0.72 &gt; 0.2</td></tr></tbody></table></div>
+<p>The middle item wins only in the middle. A user who drags to an extreme gets a specialist, not a "more balanced" feed.</p>
+<p>Top-k overlap measures the same thing for <code>k &gt; 1</code>:</p>
+<pre><code>Jaccard@k(A, B) = |top_k(A) ∩ top_k(B)| / |top_k(A) ∪ top_k(B)|</code></pre>
+<p>Plot <code>Jaccard@k</code> against the slider. A flat line means the control does nothing visible.</p>
+<h2 id="formal-core">Formal core</h2>
+<p><strong>Definition (sensitivity).</strong> The flip set of weights <code>w</code> for pair <code>(i, j)</code> is <code>{w : w·(φ(i) − φ(j)) = 0}</code>. The ranking is locally constant on each open region of weight space cut by these hyperplanes.</p>
+<p><strong>Proposition 1 (margin bound).</strong> If <code>|w·(φ(i) − φ(j))| ≥ m</code> for all adjacent pairs in the top-k, a perturbation <code>Δw</code> with <code>‖Δw‖·max_ij ‖φ(i) − φ(j)‖ &lt; m</code> cannot change the top-k. <em>Proof:</em> the score change is at most <code>‖Δw‖·‖φ(i) − φ(j)‖</code> by Cauchy–Schwarz, which is below the margin. ∎</p>
+<p>Consequence: report the margin. A slider whose entire range produces <code>Δscore &lt; m</code> is inert.</p>
+<p><strong>Counterfactual explanation as optimization.</strong></p>
+<pre><code>min_δ ‖δ‖  subject to  s(i + δ) &gt; s(j + δ) + margin</code></pre>
+<p>For a linear score, the closed form is <code>δ = (margin + s(j) − s(i)) · w / ‖w‖²</code>. It is the nearest point on the separating hyperplane. Two cautions: the nearest counterfactual may be implausible (change an immutable feature), and the explanation is only as faithful as the model.</p>
+<p><strong>Worked counterfactual.</strong> At <code>w = [0.5, 0.5]</code>, <code>i1</code> scores 0.5 and <code>i3</code> scores 0.6. To make <code>i1</code> beat <code>i3</code> with margin 0, move <code>i1</code> by <code>δ = 0.1 · [0.5, 0.5] / 0.5 = [0.1, 0.1]</code>, giving <code>i1 = [1.1, 0.1]</code> with score <code>0.6</code>. Ties are fragile; use a margin.</p>
+<p><strong>Calibration of confidence displays.</strong> If a UI shows "72% match", it must be calibrated on held-out data, or it must say "score" rather than "probability". A probability that is a monotone transform of a score is not a probability.</p>
+<h2 id="applied-case-studies">Applied case studies</h2>
+<h3 id="case-41-spotifys-taste-profile">Case 4.1 · Spotify's taste profile</h3>
+<p><strong>What it is.</strong> A privacy-page view of inferred music preferences, derived from listening history.</p>
+<p><strong>Public record.</strong> Spotify's privacy documentation describes categories inferred from content consumed and states whether they are used for personalization or ads. The exact taxonomy changes.</p>
+<p><strong>Design lesson.</strong> Showing a <em>summary</em> is not scrutability. If I cannot correct an inference ("I listened to that once for a class"), the display is transparency without control. The next design step is editability, not more charts.</p>
+<p><strong>What we do not know.</strong> Whether the displayed profile is the model that ranks, or a post-hoc summary. That distinction is the whole question.</p>
+<h3 id="case-42-youtubes-not-interested-and-dont-recommend-channel">Case 4.2 · YouTube's "Not interested" and "Don't recommend channel"</h3>
+<p><strong>What it is.</strong> Two granularity levels of negative feedback.</p>
+<p><strong>Public record.</strong> YouTube's help documentation describes both controls and states that they affect recommendations. The 2016 recommender paper describes a ranking model over watch history; it predates these controls.</p>
+<p><strong>Design lesson.</strong> The pair is a model of intent: dislike this <em>video</em> vs dislike this <em>source</em>. Good controls offer the right granularity. Missing granularities ("not at this time of day", "not in this context") are the next design space.</p>
+<p><strong>What we do not know.</strong> The effect size, the time constant, and whether the control is honored across surfaces. Independent audits are limited.</p>
+<h3 id="case-43-instagrams-following-for-you-tabs">Case 4.3 · Instagram's Following / For You tabs</h3>
+<p><strong>What it is.</strong> An explicit two-mode interface: people you follow vs recommendations.</p>
+<p><strong>Public record.</strong> The company announced the tabs in 2023 and describes For You as recommendations based on interests. The Following tab is still ordered in some way; "chronological" is not the same as "unranked".</p>
+<p><strong>Design lesson.</strong> A tab is a control over <em>provenance</em>, not over <em>parameters</em>. It answers "where did this come from?" and leaves "why this order?" unanswered.</p>
+<p><strong>What we do not know.</strong> How much ranking remains in Following, and how distinct the two candidate pools are.</p>
+<h3 id="case-44-netflixs-profile-and-viewing-controls">Case 4.4 · Netflix's profile and viewing controls</h3>
+<p><strong>What it is.</strong> Profiles, viewing history, "Remove from Continue Watching", thumbs.</p>
+<p><strong>Public record.</strong> Netflix's help center describes each. The thumbs replaced stars in 2017.</p>
+<p><strong>Design lesson.</strong> The most effective personalization control is often <em>data correction</em> (remove a title you watched for a friend), not <em>model tuning</em>. People understand "that isn't me" better than "increase diversity weight".</p>
+<p><strong>What we do not know.</strong> How strongly each correction propagates.</p>
+<h3 id="case-45-the-dsas-non-personalized-option">Case 4.5 · The DSA's non-personalized option</h3>
+<p><strong>What it is.</strong> Article 38 of the EU Digital Services Act requires very large platforms to offer a recommender option that is not based on profiling.</p>
+<p><strong>Public record.</strong> The regulation's text is public. Implementations vary by platform and are audited by the Commission and vetted researchers.</p>
+<p><strong>Design lesson.</strong> A legal right to an alternative creates a design question: how good is the non-profiled feed? If it is deliberately worse, the "choice" is coerced. Regulation of a control is not regulation of its quality.</p>
+<p><strong>What we do not know.</strong> The comparative quality of the two modes on each platform, and how many people use the alternative.</p>
+<h2 id="studio-4-parameter-lab">Studio 4 · Parameter lab</h2>
+<p><strong>Brief.</strong> Build one control that changes a feed visibly, and defend its existence.</p>
+<p><strong>Constraints.</strong></p>
+<ul><li>The control must show its current value, its effect (a live preview or before/after), and one sentence of reason.</li><li>It must be reversible, with a reset.</li><li>Compute or measure the sensitivity: which items flip, at what values, and the top-5 Jaccard across the range.</li><li>Include one control you removed and why.</li></ul>
+<p><strong>Deliverables.</strong></p>
+<ol><li>Working page or prototype (can be static HTML + JS).</li><li>Sensitivity table: weight values, order, Jaccard@5.</li><li>300-word rationale: the use case, the trade-off, the removal.</li></ol>
+<p><strong>Critique criteria.</strong> Does the control change what it claims? Is the effect attributable? Is the removal argued, not performed?</p>
+<h2 id="problem-set-4">Problem set 4</h2>
+<p><strong>P4.1 (Sensitivity, compute).</strong> Items <code>i1 = [1, 0]</code>, <code>i2 = [0, 1]</code>, <code>i3 = [0.8, 0.4]</code>, <code>w = [t, 1 − t]</code>. Find all flip points and the order in each region. Where is <code>i3</code> first?</p>
+<p><strong>P4.2 (Jaccard, compute).</strong> Ranking A top-5 = {1, 2, 3, 4, 5}, B = {2, 3, 5, 6, 7}. Compute Jaccard@5. Interpret it for a user who moved a slider.</p>
+<p><strong>P4.3 (Counterfactual, compute).</strong> <code>w = [0.6, 0.4]</code>, <code>i = [0.5, 0.5]</code>, <code>j = [1, 0]</code>. Find the nearest <code>δ</code> (L2) such that <code>s(i + δ) &gt; s(j)</code>. Is the counterfactual plausible as advice?</p>
+<p><strong>P4.4 (Critique a control).</strong> Screenshot three controls from one app's settings. For each: current value shown? effect shown? reason given? reversible? Which gulf does it fail?</p>
+<p><strong>P4.5 (Design a "why" panel).</strong> For the course builder demo, design the panel that appears when a person taps "Why this?". List every field, the data source, and one way each field could be wrong.</p>
+<p><strong>P4.6 (Audit design).</strong> Design an external audit of whether "Not interested" changes future recommendations. State the personas, the randomization, the outcome, the confounds, and what you could still not conclude.</p>
+<p><strong>P4.7 (Essay, 500 words).</strong> "Transparency is not scrutability." Argue with one example from this unit and one counterexample where transparency was enough.</p>
+<p><strong>Hints.</strong> P4.1: solve each pairwise equality. P4.3: project the gap onto <code>w</code>.</p>
+<h2 id="seminar-discussion">Seminar discussion</h2>
+<ol><li>Shneiderman wrote about direct manipulation of documents. What is the "object" in a feed, and can it be manipulated directly?</li><li>Ananny and Crawford argue transparency is limited. What would a <em>useful</em> explanation look like given their critique?</li><li>Which is more honest: no control, or a control that does little? Defend.</li><li>Should the DSA require not just a non-profiled option but a <em>good</em> one? What would "good" mean, and who decides?</li><li>Is a taste profile that you cannot edit a mirror or a verdict?</li></ol>
+<h2 id="reflection">Reflection</h2>
+<p>One page: describe a control you use that you now believe is theater. What evidence changed your mind?</p>
+<h2 id="assessment-rubric-studio-4">Assessment rubric (Studio 4)</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Criterion</th><th style="text-align:left">Emerging</th><th style="text-align:left">Competent</th><th style="text-align:left">Strong</th></tr></thead><tbody><tr><td style="text-align:left">Control</td><td style="text-align:left">Moves a number</td><td style="text-align:left">Changes the feed</td><td style="text-align:left">Effect is attributable and reversible</td></tr><tr><td style="text-align:left">Sensitivity</td><td style="text-align:left">One setting</td><td style="text-align:left">Range with flips</td><td style="text-align:left">Jaccard curve and margin bound</td></tr><tr><td style="text-align:left">Explanation</td><td style="text-align:left">A label</td><td style="text-align:left">Value + effect + reason</td><td style="text-align:left">Names what it cannot explain</td></tr><tr><td style="text-align:left">Removal</td><td style="text-align:left">Not addressed</td><td style="text-align:left">One removed</td><td style="text-align:left">Argued with a real use case and a cost</td></tr><tr><td style="text-align:left">Craft</td><td style="text-align:left">Broken states</td><td style="text-align:left">Honest states</td><td style="text-align:left">Empty, loading, error, and undo all honest</td></tr></tbody></table></div>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Ben Shneiderman et al., "Human-Centered AI" (2022), ch. on control and oversight.</li><li>F. Maxwell Harper and Joseph Konstan, "The MovieLens Datasets: History and Context" (2015), for how to run a controlled study.</li><li>Saleema Amershi et al., "Guidelines for Human-AI Interaction" (CHI 2019), the 18 guidelines.</li><li>Jonathan Dodge et al., "Explaining Models: An Empirical Study of How Explanations Impact Justification" (IUI 2019).</li><li>Guy Shani and Asela Gunawardana, "Evaluating Recommendation Systems", in the <em>Recommender Systems Handbook</em>, for study and evaluation design.</li></ul>
+<h2 id="terms-introduced">Terms introduced</h2>
+<p>Gulf of execution · gulf of evaluation · affordance · mapping · direct manipulation · incremental reversible action · transparency · scrutability · explainability · feature attribution · example-based explanation · counterfactual explanation · faithfulness · mixed-initiative · default · friction · attention setting · code audit · scraping audit · sock-puppet audit · field experiment · sensitivity · flip point · Jaccard@k · margin · calibration</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundations · Algorithms of Attention</title>
+  <meta name="description" content="A compact reference for the math, methods, and frameworks used across the">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/">Flow<span>.</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Idea</a>
+      <a href="/course/" aria-current="page">Course</a>
+      <a href="/lab/">Lab</a>
+      <a href="/flow/">Builder</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn gh" href="https://github.com/stussysenik/personal-recommendation-system-flow">GitHub</a>
+      <a class="btn primary" href="/flow/">Open builder</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap course-body">
+      <nav class="toc" aria-label="On this page">
+        <div class="toc-head">On this page</div>
+        <a href="/course/">Course home</a>
+        <a href="/course/materials/">All materials</a>
+        <a href="#1-notation" class="">1. Notation</a><a href="#2-probability-and-bayes" class="">2. Probability and Bayes</a><a href="#3-estimation" class="">3. Estimation</a><a href="#4-linear-algebra" class="">4. Linear algebra</a><a href="#5-optimization" class="">5. Optimization</a><a href="#6-information-retrieval" class="">6. Information retrieval</a><a href="#7-ranking-metrics" class="">7. Ranking metrics</a><a href="#8-online-evaluation" class="">8. Online evaluation</a><a href="#9-causal-inference" class="">9. Causal inference</a><a href="#10-bandits" class="">10. Bandits</a><a href="#11-learning-theory-in-practice" class="">11. Learning theory, in practice</a><a href="#12-hci-research-methods" class="">12. HCI research methods</a><a href="#13-normative-frameworks" class="">13. Normative frameworks</a><a href="#14-self-check" class="">14. Self-check</a>
+      </nav>
+      <article class="prose" data-source="foundations.md">
+        <h1 id="foundations">Foundations</h1>
+<p>A compact reference for the math, methods, and frameworks used across the eight units. Read the section a unit assigns; skip the rest until it is assigned. Every formula states its assumptions, and every metric has a worked example.</p>
+<p>If you already have probability and linear algebra, this is review. If you have one but not the other, do the missing sections before Unit 3. The self-check at the end tells you where you stand.</p>
+<h2 id="1-notation">1. Notation</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Symbol</th><th style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left"><code>u</code>, <code>i</code>, <code>c</code></td><td style="text-align:left">user, item, context</td></tr><tr><td style="text-align:left"><code>U</code>, <code>I</code></td><td style="text-align:left">set of users, set of items</td></tr><tr><td style="text-align:left"><code>R</code></td><td style="text-align:left">interaction matrix, <code>r_ui</code> = 1 if observed</td></tr><tr><td style="text-align:left"><code>x_u</code>, <code>y_i</code></td><td style="text-align:left">user and item embedding vectors, dimension <code>d</code></td></tr><tr><td style="text-align:left"><code>s(u, i, c)</code></td><td style="text-align:left">score of item <code>i</code> for user <code>u</code> in context <code>c</code></td></tr><tr><td style="text-align:left"><code>π_k</code></td><td style="text-align:left">ranking policy that returns the top <code>k</code></td></tr><tr><td style="text-align:left"><code>π_0</code>, <code>π_e</code></td><td style="text-align:left">logging policy, evaluation policy</td></tr><tr><td style="text-align:left"><code>p</code></td><td style="text-align:left">probability; <code>E[·]</code> expectation; <code>1[·]</code> indicator</td></tr><tr><td style="text-align:left"><code>σ(z)</code></td><td style="text-align:left">logistic function <code>1 / (1 + e^-z)</code></td></tr><tr><td style="text-align:left"><code>‖x‖</code></td><td style="text-align:left">Euclidean norm; <code>⟨x, y⟩</code> inner product</td></tr></tbody></table></div>
+<h2 id="2-probability-and-bayes">2. Probability and Bayes</h2>
+<p>A recommender is a conditional distribution over items, <code>p(i | u, c)</code>, estimated from data. Bayes' rule is the update rule for beliefs about a person:</p>
+<pre><code>p(θ | data) ∝ p(data | θ) p(θ)</code></pre>
+<p><strong>Worked example.</strong> A spam filter flags 1% prevalence spam, catches 99% of spam, and falsely flags 5% of non-spam. The probability a flagged message is spam:</p>
+<pre><code>p(spam | flag) = (0.01 · 0.99) / (0.01 · 0.99 + 0.99 · 0.05)
+               = 0.0099 / 0.0594
+               ≈ 0.167</code></pre>
+<p>Most flagged mail is not spam. The base rate dominates. The same arithmetic governs "the system predicted you would like it": precision at a fixed threshold depends on prevalence, so a classifier's precision does not transfer across populations with different base rates.</p>
+<p><strong>Beta–Bernoulli update.</strong> With prior <code>Beta(α, β)</code> and <code>c</code> successes in <code>c + s</code> trials, the posterior is <code>Beta(α + c, β + s)</code>. The posterior mean is <code>(α + c) / (α + β + c + s)</code>. This is Thompson sampling's engine in Unit 6.</p>
+<h2 id="3-estimation">3. Estimation</h2>
+<p><strong>Maximum likelihood.</strong> For independent observations, maximize <code>Σ log p(x_n | θ)</code>. For a Bernoulli with parameter <code>p</code>, the MLE is the empirical mean. For a Gaussian with known variance, it is the empirical mean too; with unknown variance, the MLE variance divides by <code>n</code> and is biased.</p>
+<p><strong>Logistic regression.</strong> <code>p(y = 1 | x) = σ(w·x + b)</code>. The loss is cross-entropy:</p>
+<pre><code>L(w) = -Σ [ y_n log σ(w·x_n) + (1 - y_n) log(1 - σ(w·x_n)) ]</code></pre>
+<p>Its gradient is <code>Σ (σ(w·x_n) - y_n) x_n</code>: prediction error times input. Every neural ranker in Unit 3 is this idea with a learned representation.</p>
+<p><strong>Calibration.</strong> A model is calibrated if among items scored <code>0.8</code>, about 80% are positive. Ranking only needs order; decisions need calibration. Report a reliability diagram or the expected calibration error:</p>
+<pre><code>ECE = Σ_b (n_b / n) · | accuracy(b) − confidence(b) |</code></pre>
+<h2 id="4-linear-algebra">4. Linear algebra</h2>
+<ul><li><strong>Inner product and cosine.</strong> <code>⟨x, y⟩ = Σ x_j y_j</code>; <code>cos(x, y) = ⟨x,y⟩ / (‖x‖ ‖y‖)</code>. Cosine ignores magnitude, which is why it is the default for embeddings.</li><li><strong>Norms.</strong> <code>‖x‖_1 = Σ |x_j|</code> (sparsity), <code>‖x‖_2 = sqrt(Σ x_j²)</code> (smoothness), <code>‖x‖_∞ = max |x_j|</code>.</li><li><strong>Rank.</strong> The number of independent directions in a matrix. A user–item matrix of 100 million cells is usually low rank in practice: taste has few effective dimensions.</li><li><strong>SVD.</strong> Any real matrix <code>A</code> factors as <code>A = U Σ Vᵀ</code>, with orthogonal <code>U</code>, <code>V</code> and non-negative singular values on the diagonal of <code>Σ</code>.</li><li><strong>Eckart–Young.</strong> The best rank-<code>k</code> approximation in Frobenius norm is <code>A_k = U_k Σ_k V_kᵀ</code>. This is why truncated SVD is the cleanest derivation of latent-factor recommendation.</li><li><strong>Worked example.</strong> <code>A = [[3, 0], [0, 2]]</code> has singular values 3 and 2. The best rank-1 approximation is <code>[[3, 0], [0, 0]]</code>, with error 2. For <code>A = [[1, 2], [2, 4]]</code>, the rows are dependent: singular values <code>√25 = 5</code> and <code>0</code>, and rank 1 is exact.</li></ul>
+<h2 id="5-optimization">5. Optimization</h2>
+<p><strong>Least squares.</strong> Minimize <code>‖Ax − b‖²</code>. The normal equations are <code>AᵀA x = Aᵀ b</code>; the closed form is <code>x = (AᵀA)⁻¹ Aᵀ b</code> when <code>AᵀA</code> is invertible. Ridge adds <code>λI</code>: <code>x = (AᵀA + λI)⁻¹ Aᵀ b</code>, which trades a little bias for stability.</p>
+<p><strong>Gradient descent.</strong> <code>θ ← θ − η ∇L(θ)</code>. For <code>L(θ) = (θ − 3)²</code>, the gradient is <code>2(θ − 3)</code>; with <code>η = 0.1</code> from <code>θ = 0</code> the iterates are 0, 0.6, 1.08, 1.464, … converging to 3. Too large an <code>η</code> diverges; too small wastes the session.</p>
+<p><strong>Stochastic gradient descent.</strong> Replace the full gradient with a mini-batch estimate. Unbiased but noisy; the noise is what lets it escape bad regions and what makes the learning-rate schedule matter.</p>
+<p><strong>Regularization.</strong> <code>L + λ‖θ‖²</code> penalizes complexity. In recommendation it also handles the implicit-feedback case where unobserved pairs are not negative examples but missing data.</p>
+<h2 id="6-information-retrieval">6. Information retrieval</h2>
+<p><strong>TF-IDF.</strong> <code>tf(t, d) · log(N / df(t))</code>. A term that is frequent in a document and rare in the corpus is informative.</p>
+<p><strong>BM25.</strong> The default lexical ranker:</p>
+<pre><code>score(q, d) = Σ_t IDF(t) · ( f(t,d) · (k₁ + 1) ) /
+              ( f(t,d) + k₁ · (1 − b + b · |d| / avgdl) )
+IDF(t) = ln( 1 + (N − n(t) + 0.5) / (n(t) + 0.5) )</code></pre>
+<p><code>k₁</code> controls term-frequency saturation (default 1.2–2.0), <code>b</code> controls length normalization (default 0.75). BM25 is still the honest baseline for "does the fancy ranker actually help".</p>
+<p><strong>Inverted index.</strong> For each term, the list of documents containing it. Query time is proportional to the postings touched, not the corpus.</p>
+<h2 id="7-ranking-metrics">7. Ranking metrics</h2>
+<p>Fix a user and a ranked list of length <code>k</code>.</p>
+<ul><li><strong>Precision@k</strong> = relevant in top k / k.</li><li><strong>Recall@k</strong> = relevant in top k / all relevant.</li><li><strong>Average precision</strong> = mean of precision at each relevant position.</li><li><strong>MRR</strong> = mean of <code>1 / rank of first relevant item</code>.</li><li><strong>NDCG@k</strong> = <code>DCG@k / IDCG@k</code>, with <code>DCG = Σ rel_i / log₂(i + 1)</code> (1-based) and <code>IDCG</code> the DCG of the ideal ordering.</li></ul>
+<p><strong>Worked example.</strong> Graded relevance <code>[3, 2, 0]</code> in that order:</p>
+<pre><code>DCG = 3/log₂2 + 2/log₂3 + 0 = 3 + 1.262 = 4.262</code></pre>
+<p>The ideal order is already <code>[3, 2, 0]</code>, so <code>IDCG = 4.262</code> and <code>NDCG = 1</code>. If the system returns <code>[2, 3, 0]</code>:</p>
+<pre><code>DCG = 2/1 + 3/log₂3 = 2 + 1.893 = 3.893
+NDCG = 3.893 / 4.262 = 0.913</code></pre>
+<p>NDCG rewards putting the <em>most</em> relevant item first, not merely including it. It is the default offline metric for graded relevance; it says nothing about whether the relevance labels are right.</p>
+<h2 id="8-online-evaluation">8. Online evaluation</h2>
+<p><strong>A/B test.</strong> Randomize users, compare a primary metric, pre-register one primary metric and a small set of guardrails. The difference in means has standard error <code>sqrt(σ_A²/n_A + σ_B²/n_B)</code>.</p>
+<p><strong>Power.</strong> For a two-sided test at <code>α = 0.05</code> and 80% power, the required sample per arm is roughly <code>n ≈ 16 σ² / Δ²</code>. With <code>σ = 0.2</code> and a minimum detectable effect <code>Δ = 0.02</code>, <code>n ≈ 1600</code> per arm.</p>
+<p><strong>Traps.</strong></p>
+<ul><li>Peeking: checking repeatedly inflates false positives; use a sequential test or a fixed horizon.</li><li>Multiple comparisons: Bonferroni or FDR control.</li><li>Interference: one user's feed affects another's (social products); cluster randomization.</li><li>Novelty and primacy: the first week is not the steady state.</li><li>Survivorship: users who leave stop contributing to the metric.</li><li>CUPED: use a pre-period covariate to reduce variance without bias.</li></ul>
+<p><strong>Long-term holdouts</strong> measure effects that a four-week test cannot see. Keep one untouched population for a quarter and compare it to the fully launched population.</p>
+<h2 id="9-causal-inference">9. Causal inference</h2>
+<p><strong>Potential outcomes.</strong> <code>Y_i(1), Y_i(0)</code>; the effect is <code>Y_i(1) − Y_i(0)</code>, of which we observe one. The average treatment effect is <code>E[Y(1) − Y(0)]</code>.</p>
+<p><strong>Confounding.</strong> Treatment and outcome share a cause. Randomization breaks the link; observation does not.</p>
+<p><strong>Simpson's paradox.</strong> The classic kidney-stone data: treatment B has the higher overall success rate (83% vs 78%) while treatment A wins in both strata (small stones 93% vs 87%; large stones 73% vs 69%). B was given more often to the easier small-stone cases. The stratified effect and the aggregate effect answer different questions; state which one you mean.</p>
+<p><strong>Identification strategies.</strong></p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Design</th><th style="text-align:left">Assumption</th><th style="text-align:left">Use in this course</th></tr></thead><tbody><tr><td style="text-align:left">RCT / A-B</td><td style="text-align:left">Random assignment</td><td style="text-align:left">Launch decisions</td></tr><tr><td style="text-align:left">Propensity weighting</td><td style="text-align:left">No unmeasured confounding, overlap</td><td style="text-align:left">Observational logs</td></tr><tr><td style="text-align:left">Instrumental variable</td><td style="text-align:left">Instrument affects outcome only through treatment</td><td style="text-align:left">Policy changes</td></tr><tr><td style="text-align:left">Difference-in-differences</td><td style="text-align:left">Parallel trends</td><td style="text-align:left">Feature rollouts</td></tr><tr><td style="text-align:left">Regression discontinuity</td><td style="text-align:left">Continuity at a threshold</td><td style="text-align:left">Ranking cutoffs</td></tr><tr><td style="text-align:left">Mediation</td><td style="text-align:left">Sequential ignorability</td><td style="text-align:left">Why an effect happens</td></tr></tbody></table></div>
+<p><strong>Counterfactuals in recommendations.</strong> "What would this user have clicked under a different ranking?" is a causal question. Off-policy evaluation (Unit 5) is the attempt to answer it from logged data, and it is only as good as the overlap assumption: the new policy must not take actions the logging policy never took.</p>
+<h2 id="10-bandits">10. Bandits</h2>
+<p>An agent chooses among <code>K</code> actions, observes a reward, and wants low regret: <code>R_T = T μ* − Σ_t μ_{a_t}</code>.</p>
+<ul><li><strong>ε-greedy:</strong> explore with probability <code>ε</code>. Simple; regret linear in the worst case.</li><li><strong>UCB1:</strong> choose <code>argmax_a [ μ̂_a + sqrt(2 ln t / n_a) ]</code>. Regret <code>O(√(KT ln T))</code> for bounded rewards.</li><li><strong>Thompson sampling:</strong> sample <code>θ ~ posterior</code>, act greedily. Strong empirical performance; the Beta–Bernoulli case is exact.</li></ul>
+<p>Bandits are the right frame when the feed must learn while it serves. They are the wrong frame when the reward is delayed, non-stationary, or harmful to explore (a recommendation can cost a person, not just a click).</p>
+<h2 id="11-learning-theory-in-practice">11. Learning theory, in practice</h2>
+<ul><li><strong>Bias–variance.</strong> Expected error = bias² + variance + irreducible noise. More capacity lowers bias and raises variance.</li><li><strong>Generalization.</strong> Train on past, validate on the next period, test on a held-out future. A random split of interactions leaks the future into the past.</li><li><strong>Leakage.</strong> Features computed with the label, items that appear in both train and test with their future interactions, or normalization fitted on the test set. The most common failure in student projects.</li><li><strong>Distribution shift.</strong> Users, items, and culture drift. A model that wins offline can lose online because the offline data came from the old policy.</li><li><strong>Baselines.</strong> Popularity, random, and the previous production model. A result without a baseline is a demo.</li></ul>
+<h2 id="12-hci-research-methods">12. HCI research methods</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Answer it gives</th><th style="text-align:left">Cost</th></tr></thead><tbody><tr><td style="text-align:left">Semi-structured interview</td><td style="text-align:left">Why people interpret a feed as they do</td><td style="text-align:left">Low</td></tr><tr><td style="text-align:left">Diary study</td><td style="text-align:left">Behavior over days, in context</td><td style="text-align:left">Medium</td></tr><tr><td style="text-align:left">Log analysis</td><td style="text-align:left">What happened, at scale</td><td style="text-align:left">Medium</td></tr><tr><td style="text-align:left">Usability test</td><td style="text-align:left">Where the interface fails</td><td style="text-align:left">Low</td></tr><tr><td style="text-align:left">In-the-wild deployment</td><td style="text-align:left">Whether it survives real life</td><td style="text-align:left">High</td></tr><tr><td style="text-align:left">Research through design</td><td style="text-align:left">What a possible future feels like</td><td style="text-align:left">Medium</td></tr><tr><td style="text-align:left">Algorithm audit</td><td style="text-align:left">What a system does under controlled inputs</td><td style="text-align:left">Medium–high</td></tr></tbody></table></div>
+<p>Qualitative work is not a smaller version of quantitative work. It answers questions numbers cannot: what a control means to the person using it, and why they stopped trusting it.</p>
+<h2 id="13-normative-frameworks">13. Normative frameworks</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Framework</th><th style="text-align:left">Core question</th><th style="text-align:left">Strength</th><th style="text-align:left">Weakness</th></tr></thead><tbody><tr><td style="text-align:left">Consequentialism</td><td style="text-align:left">What outcome is best?</td><td style="text-align:left">Clear trade-offs</td><td style="text-align:left">Can justify sacrificing a minority</td></tr><tr><td style="text-align:left">Deontology</td><td style="text-align:left">What duties and rights bind us?</td><td style="text-align:left">Protects persons</td><td style="text-align:left">Conflicting duties</td></tr><tr><td style="text-align:left">Virtue ethics</td><td style="text-align:left">What would a good practitioner do?</td><td style="text-align:left">Character and judgment</td><td style="text-align:left">Hard to operationalize</td></tr><tr><td style="text-align:left">Capabilities (Sen, Nussbaum)</td><td style="text-align:left">What can people actually do and be?</td><td style="text-align:left">Plural, human-centered</td><td style="text-align:left">Needs a list</td></tr><tr><td style="text-align:left">Design justice</td><td style="text-align:left">Who is excluded by this design?</td><td style="text-align:left">Centers power and participation</td><td style="text-align:left">Can be hard to measure</td></tr><tr><td style="text-align:left">Value-sensitive design</td><td style="text-align:left">Whose values are inscribed?</td><td style="text-align:left">Method, not just critique</td><td style="text-align:left">Slow</td></tr></tbody></table></div>
+<p>Every unit asks for at least two frameworks, because a single framework always flatters its own assumptions.</p>
+<h2 id="14-self-check">14. Self-check</h2>
+<ol><li>A test has 2% prevalence, 95% sensitivity, 90% specificity. What is <code>p(disease | positive)</code>? <em>(≈ 0.162)</em></li><li>For <code>A = [[2, 0], [0, 1]]</code>, what is the best rank-1 approximation? <em>([[2, 0], [0, 0]])</em></li><li>A ranking returns relevance <code>[0, 1, 3]</code>. Compute NDCG@3. <em>(DCG = 0 + 0.631 + 1.5 = 2.131; ideal <code>[3,1,0]</code> = 1.5 + 0.631 = 2.131; NDCG = 1)</em></li><li>With <code>σ = 0.5</code> and <code>Δ = 0.05</code>, how many users per arm for 80% power? <em>(≈ 1,600)</em></li><li>UCB1 with means <code>[0.5, 0.6]</code>, counts <code>[100, 4]</code>, <code>t = 104</code>. Which arm? <em>(arm 2: 0.6 + sqrt(2 ln 104 / 4) ≈ 0.6 + 1.52 = 2.12 vs 0.5 + 0.30 = 0.80)</em></li><li>Name one metric that improves while the user experience gets worse. <em>(watch time with autoplay; click-through with clickbait; retention by removing an exit)</em></li></ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Flow · MIT</span>
+    <span>Algorithms of Attention</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/stussysenik/personal-recommendation-system-flow">Source</a>
+    <a href="/lab/">Lab</a>
+    <a href="/flow/">Builder</a>
+  </footer>
+</body>
+</html>

@@ -49,3 +49,12 @@
 - Repo: https://github.com/stussysenik/personal-recommendation-system-flow (private, `main`)
 - Verified live: `/, /course/, /lab/, /flow/, /favicon.svg, /assets/site.css` all HTTP 200 with expected titles.
 - Verified live interaction: lab preset changes strongest signal `novelty -> depth`; builder run returns 5 rows and 5 trace lines; zero console errors.
+
+## 2026-12-07 — Full curriculum build
+
+- Context: owner asked for the most rigorous open-source curriculum on personal recommendation systems, judged against university courses, with applied cases, all perspectives, verified resources, and an autoresearch loop.
+- Decision: keep the identity `Algorithms of Attention`, retitle the subtitle to `The Engineering, HCI, and Ethics of Personal Recommendation Systems`.
+- Decision: one source of truth in `docs/course/` markdown; `scripts/build-course.mjs` renders the site pages so no content is duplicated in hand-written HTML.
+- Decision: `scripts/verify-curriculum.mjs` is the mechanical gate (structure, links, drafting artifacts, glossary tags); `docs/course/eval/scorecard.md` records the propose → test → measure → improve loop.
+- Evidence: 20 markdown files, 8 unit pages, 188 glossary terms; verifier OK; 18 course pages built; served locally at :8412, page and unit both HTTP 200, zero console messages.
+- Next: re-verify every reading citation against its publisher record; run one unit with real readers; record and caption one lecture.
